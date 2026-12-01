@@ -1,0 +1,1205 @@
+{
+  "method": "One explicit, non-blind, evidence-based grading pass over the frozen top-five lists using the prewritten criteria: 2 fully supported, 1 partially supported, 0 off topic/contradicted, null not inspected. Native judgments use the saved combined FishBase/accepted-Wikipedia evidence, not live facts. The first five cases reuse the previously assessed source reasons where the same criterion and species recur; the other fifteen extend the assessed workload. All native result records were inspected. Generic group names, bibliography-only matches and unconfirmed presumptions are partial when they do not establish the requested species fact; a clear contradiction is zero. These labels are reviewable project judgments, not independent expert ground truth or held-out relevance judgments. Website claims were assessed for task usefulness, not independently validated as biological truth.",
+  "labels": [
+    {
+      "case_id": "g01",
+      "item": "google:1",
+      "grade": 1,
+      "reason": "The publisher PDF abstract reviews marine diversity and subtropical Southwest Pacific islands. The inspected abstract supplies the regional topic but does not identify a particular qualifying fish species."
+    },
+    {
+      "case_id": "g01",
+      "item": "google:2",
+      "grade": 2,
+      "reason": "The catalogue is explicitly for the Western Tropical Pacific Ocean and lists named marine fishes including Balistapus undulatus and Balistoides conspicillum. The regional catalogue title supplies the climate and ocean context."
+    },
+    {
+      "case_id": "g01",
+      "item": "google:3",
+      "grade": 1,
+      "reason": "The open article studies tropical marine herbivore catches across the Indo-Pacific and Atlantic and names representative species in figure captions. The inspected text does not tie one named example explicitly to a western-Pacific range."
+    },
+    {
+      "case_id": "g01",
+      "item": "google:4",
+      "grade": 2,
+      "reason": "The public abstract identifies Katsuwonus pelamis and examines its reproductive traits in subtropical western Pacific ocean waters, directly supporting the requested marine range and climate."
+    },
+    {
+      "case_id": "g01",
+      "item": "google:5",
+      "grade": 1,
+      "reason": "The general-information page concerns tropical Eastern Pacific habitats and biogeography. Its inspected western-Pacific mention describes an equatorial current, not the requested range of a particular named fish."
+    },
+    {
+      "case_id": "g01",
+      "item": "local:64628",
+      "grade": 2,
+      "reason": "FishBase Environment is marine/tropical and Distribution places the species at western Pacific hydrothermal vents."
+    },
+    {
+      "case_id": "g01",
+      "item": "local:59379",
+      "grade": 2,
+      "reason": "FishBase Environment is marine/subtropical and Distribution is western Pacific; the Wikipedia lead independently repeats these conditions."
+    },
+    {
+      "case_id": "g01",
+      "item": "local:59828",
+      "grade": 2,
+      "reason": "FishBase Environment is marine/tropical and Distribution is the South China Sea, western Pacific."
+    },
+    {
+      "case_id": "g01",
+      "item": "local:189",
+      "grade": 2,
+      "reason": "FishBase Environment is marine/subtropical and Distribution explicitly places the species in the western Pacific."
+    },
+    {
+      "case_id": "g01",
+      "item": "local:59376",
+      "grade": 2,
+      "reason": "FishBase Environment is marine/tropical and Distribution is western Pacific; the Wikipedia lead corroborates both."
+    },
+    {
+      "case_id": "g02",
+      "item": "google:1",
+      "grade": null,
+      "reason": "The WWF report was identified in the publisher search results, but the selected PDF body could not be fetched for inspection. Companion-page information is not substituted for the ranked PDF."
+    },
+    {
+      "case_id": "g02",
+      "item": "google:2",
+      "grade": null,
+      "reason": "Only the Google title and snippet of the IUCN Asia Facebook post were captured. The corresponding post body was not resolved to inspectable content during this assessment."
+    },
+    {
+      "case_id": "g02",
+      "item": "google:3",
+      "grade": 1,
+      "reason": "The programme page names Pangasianodon gigas in the Mekong and Chao Phraya setting and describes it as endangered. The inspected passage does not provide a formal CR, EN or VU conservation assessment."
+    },
+    {
+      "case_id": "g02",
+      "item": "google:4",
+      "grade": 2,
+      "reason": "The actual species account identifies freshwater Pangasius sanitwongsei, explicitly gives historical Chao Phraya and Mekong basin range, and states its IUCN Critically Endangered status. These conditions concern the same species."
+    },
+    {
+      "case_id": "g02",
+      "item": "google:5",
+      "grade": 2,
+      "reason": "The accessible abstract and introduction identify freshwater Pangasianodon gigas in the Mekong/Chao Phraya basins and explicitly state that IUCN lists the species as Critically Endangered."
+    },
+    {
+      "case_id": "g02",
+      "item": "local:14154",
+      "grade": 2,
+      "reason": "FishBase lists freshwater occurrence in the Mekong, Chao Phraya and Maeklong basins, with an Endangered assessment (EN)."
+    },
+    {
+      "case_id": "g02",
+      "item": "local:6194",
+      "grade": 2,
+      "reason": "FishBase lists freshwater occurrence, the Chao Phraya and Mekong basins, and an Endangered assessment (EN)."
+    },
+    {
+      "case_id": "g02",
+      "item": "local:27041",
+      "grade": 2,
+      "reason": "FishBase lists freshwater occurrence, the Mekong and Chao Phraya basins, and a Vulnerable assessment (VU)."
+    },
+    {
+      "case_id": "g02",
+      "item": "local:10910",
+      "grade": 2,
+      "reason": "FishBase lists freshwater occurrence, the Chao Phraya and Mekong basins, and an Endangered assessment (EN)."
+    },
+    {
+      "case_id": "g02",
+      "item": "local:16239",
+      "grade": 2,
+      "reason": "FishBase lists freshwater occurrence in the Mekong and a Critically Endangered assessment (CR); the Wikipedia lead also states the threat status."
+    },
+    {
+      "case_id": "g03",
+      "item": "google:1",
+      "grade": 1,
+      "reason": "The page explains reef biodiversity and several feeding relationships, but the inspected body does not identify a particular reef fish that eats crustaceans or mollusks; some prey terms describe invertebrate consumers instead."
+    },
+    {
+      "case_id": "g03",
+      "item": "google:2",
+      "grade": 1,
+      "reason": "The ecosystem explanation describes larger reef fishes eating crustaceans and lists individual inhabitants separately. It does not explicitly attach that diet to a named qualifying fish in the inspected text."
+    },
+    {
+      "case_id": "g03",
+      "item": "google:3",
+      "grade": 2,
+      "reason": "The reef-fish catalogue identifies Carangoides ruber and describes it preying on small fishes and crustaceans around marine underwater sculptures, supplying a named reef-associated example."
+    },
+    {
+      "case_id": "g03",
+      "item": "google:4",
+      "grade": 1,
+      "reason": "The marine-habitat page names reef predators such as black cod and bream but does not state crustacean or mollusk feeding for those named reef fish. Its crab case study is not a fish diet example."
+    },
+    {
+      "case_id": "g03",
+      "item": "google:5",
+      "grade": 2,
+      "reason": "The article explicitly discusses named reef fish including Synchiropus splendidus, clown triggerfish and bluestripe snapper with crustacean or mollusk diets in its feeding and colouration sections."
+    },
+    {
+      "case_id": "g03",
+      "item": "local:12587",
+      "grade": 2,
+      "reason": "FishBase Biology describes habitat near coral reefs and a diet including crustaceans and molluscs; Environment is marine."
+    },
+    {
+      "case_id": "g03",
+      "item": "local:4276",
+      "grade": 2,
+      "reason": "FishBase Biology explicitly describes rocky reefs and feeding on small crustaceans and mollusks; Environment is marine."
+    },
+    {
+      "case_id": "g03",
+      "item": "local:1898",
+      "grade": 2,
+      "reason": "FishBase Biology describes adults over rocky reefs feeding on fishes and crustaceans; Environment includes marine occurrence. Wikipedia also describes the diet."
+    },
+    {
+      "case_id": "g03",
+      "item": "local:978",
+      "grade": 2,
+      "reason": "FishBase Biology places the species around coral reefs and says it feeds on small fishes, crustaceans and octopuses; Environment is marine."
+    },
+    {
+      "case_id": "g03",
+      "item": "local:7934",
+      "grade": 2,
+      "reason": "FishBase Biology describes rocky-reef occurrence and feeding mainly on crustaceans and mollusks; Environment is marine."
+    },
+    {
+      "case_id": "g04",
+      "item": "google:1",
+      "grade": 2,
+      "reason": "The article identifies Astyanax mexicanus as freshwater and describes cave populations with lost or degenerated eyes in subterranean streams and caverns."
+    },
+    {
+      "case_id": "g04",
+      "item": "google:2",
+      "grade": 2,
+      "reason": "The species page names Astyanax mexicanus, places it in dark caves of freshwater rivers, lakes or pools, and explains its lack of sight and scale-covered eye sockets."
+    },
+    {
+      "case_id": "g04",
+      "item": "google:3",
+      "grade": null,
+      "reason": "The National Aquarium Facebook post was visible as a Google result, but its landing content was not available as an inspected article. No grade is inferred from the snippet."
+    },
+    {
+      "case_id": "g04",
+      "item": "google:4",
+      "grade": 2,
+      "reason": "The article names the Mexican tetra, describes the blind cave form without eyes, and explicitly states that these are freshwater fish."
+    },
+    {
+      "case_id": "g04",
+      "item": "google:5",
+      "grade": null,
+      "reason": "The exact Reddit discussion could not be resolved to an inspectable result in the focused title lookup. The Google snippet alone is not used as a full-content relevance judgment."
+    },
+    {
+      "case_id": "g04",
+      "item": "local:70951",
+      "grade": 2,
+      "reason": "FishBase Short description explicitly states absent eyes; the accepted Wikipedia lead describes an eyeless freshwater cavefish."
+    },
+    {
+      "case_id": "g04",
+      "item": "local:6305",
+      "grade": 2,
+      "reason": "FishBase describes subterranean waters and no externally visible eyes, and records freshwater/brackish occurrence. Its common name and Wikipedia lead also identify a blind cave eel."
+    },
+    {
+      "case_id": "g04",
+      "item": "local:71133",
+      "grade": 2,
+      "reason": "Although the Wikipedia blind-cave-eel phrase refers to another species, FishBase Short description independently states atrophied eyes and absence of externally visible eyes in adults. Its Biology and Environment establish freshwater cave habitat."
+    },
+    {
+      "case_id": "g04",
+      "item": "local:47647",
+      "grade": 2,
+      "reason": "FishBase Biology describes limestone caves and sinkholes. The accepted Wikipedia lead explicitly states loss of external eyes; FishBase records freshwater occurrence."
+    },
+    {
+      "case_id": "g04",
+      "item": "local:6181",
+      "grade": 2,
+      "reason": "FishBase Biology explicitly identifies this species as a blind cave fish; freshwater occurrence is recorded."
+    },
+    {
+      "case_id": "g05",
+      "item": "google:1",
+      "grade": 1,
+      "reason": "The indexed first page reviews seasonal and reproductive migrations in the Romanian Danube, but its accessible abstract and introduction do not identify a particular qualifying non-marine species. The PDF body was not available for further inspection."
+    },
+    {
+      "case_id": "g05",
+      "item": "google:2",
+      "grade": 2,
+      "reason": "The article explicitly identifies ship sturgeon and sterlet as Danube potamodromous fishes migrating within freshwater, alongside contrasting anadromous species."
+    },
+    {
+      "case_id": "g05",
+      "item": "google:3",
+      "grade": null,
+      "reason": "The DANUBElifelines Facebook result is recorded in its original rank, but no inspected post body was available. Its snippet is not promoted to a full relevance judgment."
+    },
+    {
+      "case_id": "g05",
+      "item": "google:4",
+      "grade": 1,
+      "reason": "The project description concerns Danube fish migration and names Danube salmon, Pontic shad and sturgeons. It does not explicitly distinguish a qualifying non-marine or potamodromous example in the inspected text."
+    },
+    {
+      "case_id": "g05",
+      "item": "google:5",
+      "grade": null,
+      "reason": "The Authorea item could not be resolved to inspected content in the focused title lookup. The result remains unverified rather than being scored as irrelevant."
+    },
+    {
+      "case_id": "g05",
+      "item": "local:4662",
+      "grade": 2,
+      "reason": "FishBase records freshwater/brackish, potamodromous occurrence and European/Danube distribution, with explicit spawning migration."
+    },
+    {
+      "case_id": "g05",
+      "item": "local:5473",
+      "grade": 2,
+      "reason": "FishBase records freshwater/brackish potamodromy, European distribution, and upstream spawning migration. Brackish occurrence is permitted by this criterion."
+    },
+    {
+      "case_id": "g05",
+      "item": "local:2801",
+      "grade": 2,
+      "reason": "FishBase records freshwater/brackish potamodromy and northern European distribution, with migration to spawning tributaries."
+    },
+    {
+      "case_id": "g05",
+      "item": "local:4472",
+      "grade": 2,
+      "reason": "FishBase records freshwater potamodromy, European/Danube distribution, and upriver migration before spawning."
+    },
+    {
+      "case_id": "g05",
+      "item": "local:4783",
+      "grade": 2,
+      "reason": "FishBase records freshwater/brackish, potamodromous occurrence and European/Danube distribution, with upstream spawning migration. No marine habitat is listed."
+    },
+    {
+      "case_id": "g06",
+      "item": "google:1",
+      "grade": 2,
+      "reason": "The epipelagic and forage-fish sections name Atlantic bluefin tuna and Atlantic herring and describe their pelagic ocean habitat and North Atlantic occurrence."
+    },
+    {
+      "case_id": "g06",
+      "item": "google:2",
+      "grade": 2,
+      "reason": "The pelagic-fisheries overview explicitly lists named pelagic species including Atlantic herring, Atlantic mackerel and Pacific herring in its main-species table and surrounding discussion."
+    },
+    {
+      "case_id": "g06",
+      "item": "google:3",
+      "grade": 2,
+      "reason": "The chapter defines benthopelagic fishes and describes named deep-water Atlantic/Pacific fisheries and their species, including roundnose grenadier Coryphaenoides rupestris in the North Atlantic."
+    },
+    {
+      "case_id": "g06",
+      "item": "google:4",
+      "grade": null,
+      "reason": "The HAL document address is visible in the Google result path, but opening it returned an Anubis Access Denied page. The paper body was not inspected."
+    },
+    {
+      "case_id": "g06",
+      "item": "google:5",
+      "grade": 1,
+      "reason": "The page explains demersal, benthic and benthopelagic categories and names cod, haddock and flatfishes. The inspected explanation does not tie one named benthopelagic example to an Atlantic or Pacific distribution."
+    },
+    {
+      "case_id": "g06",
+      "item": "local:3611",
+      "grade": 2,
+      "reason": "FishBase Environment classifies Pentaceros richardsoni as pelagic-oceanic; Distribution explicitly includes the southeast Atlantic and south Pacific."
+    },
+    {
+      "case_id": "g06",
+      "item": "local:2576",
+      "grade": 2,
+      "reason": "FishBase Environment and Biology describe Pteroplatytrygon violacea as pelagic/open-ocean; Distribution includes the eastern Pacific and western/eastern Atlantic."
+    },
+    {
+      "case_id": "g06",
+      "item": "local:492",
+      "grade": 2,
+      "reason": "FishBase Environment classifies Peprilus triacanthus as benthopelagic and Distribution explicitly gives the western Atlantic."
+    },
+    {
+      "case_id": "g06",
+      "item": "local:1486",
+      "grade": 2,
+      "reason": "FishBase Biology explicitly calls Opisthonema oglinum pelagic and Distribution gives the western Atlantic."
+    },
+    {
+      "case_id": "g06",
+      "item": "local:11770",
+      "grade": 2,
+      "reason": "FishBase Environment describes Leptostomias haplocaulus as pelagic-oceanic and Distribution explicitly gives eastern and western Atlantic occurrences."
+    },
+    {
+      "case_id": "g07",
+      "item": "google:1",
+      "grade": 2,
+      "reason": "The experiment directly identifies larval/juvenile Engraulis japonicus and juvenile Scomber japonicus feeding on wild-caught zooplankton, including selective consumption of copepods."
+    },
+    {
+      "case_id": "g07",
+      "item": "google:2",
+      "grade": 2,
+      "reason": "The article describes cod larvae eating progressively larger plankton and explicitly describes feeding herring larvae with zooplankton, including copepods and rotifers."
+    },
+    {
+      "case_id": "g07",
+      "item": "google:3",
+      "grade": 1,
+      "reason": "The chapter body explains plankton as live food for marine fish larvae but does not attach that relationship to a named fish species in the inspected sections. Named seabream and sea-bass feeding studies appear in the bibliography; bibliographic titles alone were not treated as verified species accounts."
+    },
+    {
+      "case_id": "g07",
+      "item": "google:4",
+      "grade": 1,
+      "reason": "The introduction explains larval feeding on smaller plankton and zooplankton in general, while named-fish examples concern dispersal, egg predation or gallery images. The inspected article does not explicitly attach the requested diet to a named larval or juvenile fish."
+    },
+    {
+      "case_id": "g07",
+      "item": "google:5",
+      "grade": null,
+      "reason": "The exact NOAA technical report was identified, but the available indexed extract exposed its title/front matter rather than the substantive feeding evidence. The body remains unverified."
+    },
+    {
+      "case_id": "g07",
+      "item": "local:46156",
+      "grade": 1,
+      "reason": "FishBase Biology and the accepted Wikipedia lead say juvenile Leptonotus elevatus were collected in surface plankton tows. This is a sampling/habitat statement, not evidence that the juveniles feed on plankton."
+    },
+    {
+      "case_id": "g07",
+      "item": "local:362",
+      "grade": 1,
+      "reason": "The accepted Wikipedia lead says the larval diet of Lopholatilus chamaeleonticeps is unknown and only presumed to consist of zooplankton. The age and diet terms are connected, but the explicit uncertainty prevents a fully supported feeding answer."
+    },
+    {
+      "case_id": "g07",
+      "item": "local:243",
+      "grade": 2,
+      "reason": "FishBase Biology describes young Oncorhynchus nerka feeding on plankton offshore in lakes and mainly zooplankton during early seaward migration. The accepted Wikipedia lead corroborates juvenile zooplankton feeding."
+    },
+    {
+      "case_id": "g07",
+      "item": "local:1735",
+      "grade": 2,
+      "reason": "FishBase Biology explicitly states that juvenile Chelon auratus feed only on zooplankton. This directly supports the requested stage-specific feeding relationship."
+    },
+    {
+      "case_id": "g07",
+      "item": "local:8147",
+      "grade": 1,
+      "reason": "FishBase Biology and the Wikipedia lead establish plankton feeding for Benthochromis melanoides but do not attach it to larvae or juveniles. The generic navigation list is not species-specific early-life evidence."
+    },
+    {
+      "case_id": "g08",
+      "item": "google:1",
+      "grade": 1,
+      "reason": "The research summary contrasts herbivores and omnivores in freshwater and marine ecosystems, but it does not identify a particular Asian or African freshwater species with the requested diet."
+    },
+    {
+      "case_id": "g08",
+      "item": "google:2",
+      "grade": 1,
+      "reason": "The abstract describes African freshwater herbivorous tilapias as a group and discusses their diets, but the inspected landing page does not name one particular species among its approximately seventy examples."
+    },
+    {
+      "case_id": "g08",
+      "item": "google:3",
+      "grade": null,
+      "reason": "The focused publisher lookup returned a related WWF newsletter rather than the ranked WWF news article. Content from that different page is not substituted for the original result."
+    },
+    {
+      "case_id": "g08",
+      "item": "google:4",
+      "grade": 1,
+      "reason": "The body discusses herbivorous/omnivorous freshwater cichlids from African lakes but does not name a particular qualifying freshwater species. Its named blue-tang example is marine, and Tropheus occurs only in a bibliography entry."
+    },
+    {
+      "case_id": "g08",
+      "item": "google:5",
+      "grade": null,
+      "reason": "The Facebook question is preserved in the Google list, but its underlying post body was not inspected. A species description visible only in the search snippet is not assigned a full score."
+    },
+    {
+      "case_id": "g08",
+      "item": "local:4818",
+      "grade": 2,
+      "reason": "FishBase Environment identifies freshwater habitat, Distribution gives the native Orange-Vaal system in South Africa, and Biology explicitly calls Labeobarbus aeneus an omnivorous bottom feeder."
+    },
+    {
+      "case_id": "g08",
+      "item": "local:3",
+      "grade": 2,
+      "reason": "FishBase Environment includes freshwater, Distribution gives the native southeastern African range, and Biology explicitly describes Oreochromis mossambicus as omnivorous, with adults tending toward herbivory or detritus feeding."
+    },
+    {
+      "case_id": "g08",
+      "item": "local:4439",
+      "grade": 2,
+      "reason": "FishBase Environment includes freshwater, Distribution gives the native South Asian countries, and Biology explicitly describes Labeo catla as mainly omnivorous."
+    },
+    {
+      "case_id": "g08",
+      "item": "local:17460",
+      "grade": 2,
+      "reason": "FishBase Environment is freshwater, Distribution is Asian, and Biology describes Puntioplites waandersi as primarily herbivorous, including macrophytes and algae in its diet."
+    },
+    {
+      "case_id": "g08",
+      "item": "local:498",
+      "grade": 2,
+      "reason": "FishBase Environment includes freshwater, Distribution gives the Southeast Asian native range, and Biology explicitly calls Osphronemus goramy omnivorous with plant and animal food examples."
+    },
+    {
+      "case_id": "g09",
+      "item": "google:1",
+      "grade": null,
+      "reason": "The publisher lookup returned an ARKA catalogue describing the product, not the ranked product landing page. The different catalogue page is not treated as verified content of that result."
+    },
+    {
+      "case_id": "g09",
+      "item": "google:2",
+      "grade": null,
+      "reason": "The focused lookup did not expose the Fort Fisher aquarium Facebook post body. Its promising nocturnal-feeding snippet is retained as unverified, not scored as irrelevant."
+    },
+    {
+      "case_id": "g09",
+      "item": "google:3",
+      "grade": 1,
+      "reason": "The chapter names marine fishes caught with traps and lists shrimps and crabs as other catches. It does not establish that one named fish is nocturnal and eats those crustaceans."
+    },
+    {
+      "case_id": "g09",
+      "item": "google:4",
+      "grade": 0,
+      "reason": "The discussion asks how to feed aquarium shrimp and hermit crabs. They are the animals receiving food, rather than prey of a named nocturnal marine fish."
+    },
+    {
+      "case_id": "g09",
+      "item": "google:5",
+      "grade": null,
+      "reason": "The NOAA Facebook result body was not inspected. The title appears to describe a crab feeding, but that snippet is not used as a substitute for an accessible landing-page judgment."
+    },
+    {
+      "case_id": "g09",
+      "item": "local:6573",
+      "grade": 2,
+      "reason": "FishBase Environment identifies Sargocentron ittodai as marine and Biology explicitly calls it nocturnal and feeding mainly on benthic crabs and shrimps."
+    },
+    {
+      "case_id": "g09",
+      "item": "local:7311",
+      "grade": 2,
+      "reason": "FishBase Environment identifies Sargocentron tiereoides as marine and Biology explicitly states that it feeds on benthic crabs and shrimps at night."
+    },
+    {
+      "case_id": "g09",
+      "item": "local:758",
+      "grade": 2,
+      "reason": "FishBase Environment identifies Orectolobus maculatus as marine and Biology explicitly describes nocturnal activity and a diet including crabs."
+    },
+    {
+      "case_id": "g09",
+      "item": "local:8270",
+      "grade": 0,
+      "reason": "FishBase Biology and the accepted Wikipedia lead say Bodianus diplotaenia eats crabs but gathers in crevices at night to sleep. This contradicts the required nocturnal activity; the word night is not evidence of night feeding."
+    },
+    {
+      "case_id": "g09",
+      "item": "local:47000",
+      "grade": 2,
+      "reason": "FishBase Environment is marine; Biology describes nocturnal Pempheris adspersa and observed night entry into rivers to feed on crab larvae and shrimps."
+    },
+    {
+      "case_id": "g10",
+      "item": "google:1",
+      "grade": 2,
+      "reason": "The organism profile explicitly identifies Toxotes jaculatrix as a fish of brackish coastal mangrove estuaries, and provides additional named fish examples in the same exhibit."
+    },
+    {
+      "case_id": "g10",
+      "item": "google:2",
+      "grade": 1,
+      "reason": "The page explains brackish estuaries, mangroves and their importance to fish, but the inspected body describes habitat and fish diversity generally without a named qualifying species."
+    },
+    {
+      "case_id": "g10",
+      "item": "google:3",
+      "grade": null,
+      "reason": "The matched ResearchGate landing page exposes bibliographic metadata and a request-full-text notice, but no substantive article abstract or body to inspect."
+    },
+    {
+      "case_id": "g10",
+      "item": "google:4",
+      "grade": null,
+      "reason": "The Facebook result about brackish estuaries was captured in the Google ranking, but its landing content was not inspected. The snippet is not assigned a content grade."
+    },
+    {
+      "case_id": "g10",
+      "item": "google:5",
+      "grade": 2,
+      "reason": "The page defines the estuarine setting as brackish and identifies fish using its saltmarsh habitats, including yellowfin bream and Galaxias maculatus."
+    },
+    {
+      "case_id": "g10",
+      "item": "local:9930",
+      "grade": 1,
+      "reason": "FishBase Environment and the accepted Wikipedia lead establish brackish occurrence of Barbodes cataractae in Murcielagos Bay, but the saved account does not explicitly identify a mangrove or estuarine habitat."
+    },
+    {
+      "case_id": "g10",
+      "item": "local:8036",
+      "grade": 2,
+      "reason": "FishBase Environment includes brackish water and Biology explicitly places Butis koilomatodon in estuaries and mangrove creeks. The accepted Wikipedia lead corroborates the habitat combination."
+    },
+    {
+      "case_id": "g10",
+      "item": "local:26605",
+      "grade": 2,
+      "reason": "FishBase Biology explicitly places Marilyna meraukensis in brackish mangrove estuaries. The accepted Wikipedia lead repeats this habitat relationship."
+    },
+    {
+      "case_id": "g10",
+      "item": "local:25083",
+      "grade": 2,
+      "reason": "FishBase Environment includes brackish water and Biology places Periophthalmodon septemradiatus in rivers and estuaries; the accepted Wikipedia lead also states the estuarine occurrence."
+    },
+    {
+      "case_id": "g10",
+      "item": "local:26515",
+      "grade": 2,
+      "reason": "FishBase Biology explicitly connects Periophthalmus novaeguineaensis to brackish mangrove areas, estuarine margins and tidal creeks."
+    },
+    {
+      "case_id": "g11",
+      "item": "google:1",
+      "grade": 2,
+      "reason": "The freshwater electrogenic-fish article describes Electrophorus electricus in the Amazon basin producing powerful discharges and names Malapterurus electricus among strongly electrogenic freshwater fishes."
+    },
+    {
+      "case_id": "g11",
+      "item": "google:2",
+      "grade": null,
+      "reason": "The ranked ScienceDirect article is identified in the observed result as Nelson (2011), Electric fish. Focused title/publisher searches returned a different paper citing it; that paper was not substituted. The ranked content was not inspected."
+    },
+    {
+      "case_id": "g11",
+      "item": "google:3",
+      "grade": null,
+      "reason": "The result is a six-page Kramer electric-field entry at the University of Regensburg. Focused title and displayed-filename lookups did not resolve the ranked PDF, so its body was not inspected."
+    },
+    {
+      "case_id": "g11",
+      "item": "google:4",
+      "grade": 2,
+      "reason": "The article links freshwater South American ghost knifefishes to electric-organ discharges and explicitly describes the electric organ and continuous discharges of Apteronotus albifrons."
+    },
+    {
+      "case_id": "g11",
+      "item": "google:5",
+      "grade": null,
+      "reason": "The observed Springer reference-work entry was not resolved by focused title/publisher lookup. No substantive content of that ranked entry was inspected."
+    },
+    {
+      "case_id": "g11",
+      "item": "local:62284",
+      "grade": 1,
+      "reason": "FishBase establishes freshwater river habitat and the Wikipedia lead identifies Malapterurus occidentalis as an electric catfish, but the saved text does not explicitly describe electric-field or discharge production."
+    },
+    {
+      "case_id": "g11",
+      "item": "local:62736",
+      "grade": 1,
+      "reason": "FishBase establishes freshwater habitat and the Wikipedia lead identifies Malapterurus punctatus as an electric catfish, but no explicit discharge-producing behaviour or organ is described in the saved account."
+    },
+    {
+      "case_id": "g11",
+      "item": "local:62737",
+      "grade": 1,
+      "reason": "FishBase establishes freshwater habitat and the Wikipedia lead identifies Malapterurus barbatus as an electric catfish, but the required electric-field/discharge production is not explicitly explained in the saved account."
+    },
+    {
+      "case_id": "g11",
+      "item": "local:62286",
+      "grade": 1,
+      "reason": "FishBase establishes freshwater Kogon River habitat and the Wikipedia lead calls Malapterurus teugelsi an electric catfish, but the saved text does not explicitly state electric-field or discharge production."
+    },
+    {
+      "case_id": "g11",
+      "item": "local:62283",
+      "grade": 1,
+      "reason": "FishBase establishes freshwater Congo basin habitat and the Wikipedia lead calls Malapterurus melanochir an electric catfish, but the saved account does not explicitly describe discharge production."
+    },
+    {
+      "case_id": "g12",
+      "item": "google:1",
+      "grade": 2,
+      "reason": "The article defines deep-sea marine fishes and explicitly includes the cookiecutter shark among named deep-sea examples; the sea habitat and depth context are in the same introduction."
+    },
+    {
+      "case_id": "g12",
+      "item": "google:2",
+      "grade": 2,
+      "reason": "The deepwater-fisheries chapter names Hoplostethus atlanticus in marine slope and seamount fisheries, explicitly with catches deeper than 800 metres; named marine species are tied to the deepwater habitat."
+    },
+    {
+      "case_id": "g12",
+      "item": "google:3",
+      "grade": 2,
+      "reason": "The deep-sea marine-fish introduction explicitly lists the cookiecutter shark in the dark ocean habitat below the photic zone and explains the bathypelagic depth zones."
+    },
+    {
+      "case_id": "g12",
+      "item": "google:4",
+      "grade": 1,
+      "reason": "The NOAA account explains bathypelagic fish adaptations in detail but the inspected text names families and the genus Pseudoscopelus rather than an identifiable species example. It supports the habitat condition without a specific species."
+    },
+    {
+      "case_id": "g12",
+      "item": "google:5",
+      "grade": null,
+      "reason": "This is the same HAL PDF as g06 rank 4. The direct document returned an Anubis Access Denied page; its substantive text was not inspected."
+    },
+    {
+      "case_id": "g12",
+      "item": "local:58251",
+      "grade": 2,
+      "reason": "FishBase Environment explicitly classifies Apristurus pinguis as marine and bathypelagic with a 200-1000 metre depth range and deep-water climate."
+    },
+    {
+      "case_id": "g12",
+      "item": "local:65926",
+      "grade": 2,
+      "reason": "FishBase establishes marine occurrence and the accepted Wikipedia lead explicitly states that Scorpaenopsis crenulata inhabits unusually deep habitats for its genus. This is a habitat claim beyond the common name alone."
+    },
+    {
+      "case_id": "g12",
+      "item": "local:14560",
+      "grade": 1,
+      "reason": "Anoplocapros lenticularis is marine with a 10-220 metre shelf range, but deepwater occurs in the family description deepwater boxfishes. The saved species account does not explicitly classify its own habitat as deep water or bathypelagic."
+    },
+    {
+      "case_id": "g12",
+      "item": "local:814",
+      "grade": 2,
+      "reason": "FishBase Environment explicitly identifies Bythaelurus alcockii as marine, deep-water and bathydemersal at 1134-1263 metres. Biology places it on the continental slope."
+    },
+    {
+      "case_id": "g12",
+      "item": "local:10184",
+      "grade": 1,
+      "reason": "Pontinus nigropunctatus is marine with a 146-183 metre range. Deepwater appears in common names, without a separate species habitat statement establishing deep water or bathypelagic occurrence."
+    },
+    {
+      "case_id": "g13",
+      "item": "google:1",
+      "grade": 2,
+      "reason": "The Arapaima article identifies freshwater fishes native to the Amazon and Essequibo basins and explains their air breathing; named species are listed in the taxonomy section. The statements concern the arapaima group itself."
+    },
+    {
+      "case_id": "g13",
+      "item": "google:2",
+      "grade": null,
+      "reason": "Only the observed Facebook result and its snippet were available to this assessment. The underlying post was not inspected; its apparent topical match was not treated as verified content."
+    },
+    {
+      "case_id": "g13",
+      "item": "google:3",
+      "grade": 2,
+      "reason": "The species profile identifies Arapaima gigas and directly connects its freshwater Amazon-basin range with obligatory air breathing and a lung-like modified swim bladder."
+    },
+    {
+      "case_id": "g13",
+      "item": "google:4",
+      "grade": null,
+      "reason": "The Facebook post was not inspected beyond the observed result entry. No grade was inferred from its title or snippet."
+    },
+    {
+      "case_id": "g13",
+      "item": "google:5",
+      "grade": null,
+      "reason": "The ranked France 24 item was not read: the source-inspection tool reported a non-retryable robots.txt block for the domain. No grade was inferred from the result snippet."
+    },
+    {
+      "case_id": "g13",
+      "item": "local:12195",
+      "grade": 2,
+      "reason": "FishBase Environment is freshwater, Distribution gives the upper Amazon, Solimoes and Negro basins in South America, and Biology explicitly states facultative air breathing for Osteogaster rabauti."
+    },
+    {
+      "case_id": "g13",
+      "item": "local:48835",
+      "grade": 2,
+      "reason": "FishBase establishes freshwater upper Amazon occurrence and Biology explicitly reports Pseudorinelepis genibarbis observed breathing air in low-oxygen water."
+    },
+    {
+      "case_id": "g13",
+      "item": "local:25741",
+      "grade": 2,
+      "reason": "FishBase Environment is freshwater, Distribution gives the Amazon basin, and Biology explicitly describes Pterygoplichthys pardalis as a facultative air breather."
+    },
+    {
+      "case_id": "g13",
+      "item": "local:50450",
+      "grade": 1,
+      "reason": "FishBase establishes freshwater Amazon occurrence of Otocinclus macrospilus, but the air-breathing statement is qualified as in the genus. The saved species account lacks a direct species-specific observation or assertion."
+    },
+    {
+      "case_id": "g13",
+      "item": "local:46098",
+      "grade": 2,
+      "reason": "FishBase Environment is freshwater, Distribution gives the upper Negro basin in South America, and Biology explicitly states facultative air breathing for Brochis imitator."
+    },
+    {
+      "case_id": "g14",
+      "item": "google:1",
+      "grade": 2,
+      "reason": "The account explicitly identifies Sulawesi endemic freshwater fishes, including Paratherina labiosa restricted to Lake Lontoa and Oryzias sarasinorum endemic to Lake Lindu."
+    },
+    {
+      "case_id": "g14",
+      "item": "google:2",
+      "grade": 2,
+      "reason": "The article table explicitly lists regionally endemic Malagasy freshwater species, including Paretroplus nourissati in the Sofia basin and Typhleotris madagascariensis in southwestern Madagascar cave systems."
+    },
+    {
+      "case_id": "g14",
+      "item": "google:3",
+      "grade": 2,
+      "reason": "Although direct PDF loading timed out, the exact ranked IUCN PDF had an inspected indexed species account for Paretroplus maculatus: a restricted range in the Betispoka and Mahajamba basins on Madagascar. The PDF account supplies both named fish and geographic restriction."
+    },
+    {
+      "case_id": "g14",
+      "item": "google:4",
+      "grade": 2,
+      "reason": "The actual paper body and species table identify Nomorhamphus sagittarius as freshwater and endemic in a study of Sulawesi streams. This is in the ranked paper itself, not a related-paper recommendation."
+    },
+    {
+      "case_id": "g14",
+      "item": "google:5",
+      "grade": null,
+      "reason": "The Hasanuddin University news title and publisher were visible in the observed result, but focused lookup did not resolve that item. Its substantive content was not inspected."
+    },
+    {
+      "case_id": "g14",
+      "item": "local:1557",
+      "grade": 2,
+      "reason": "The accepted Wikipedia lead explicitly identifies Sauvagella madagascariensis as endemic to fresh and brackish rivers of eastern Madagascar."
+    },
+    {
+      "case_id": "g14",
+      "item": "local:6344",
+      "grade": 2,
+      "reason": "FishBase Distribution says Mugilogobius latifrons is known only from Sulawesi, Biology restricts it to central Sulawesi lakes, and the accepted Wikipedia lead corroborates endemism."
+    },
+    {
+      "case_id": "g14",
+      "item": "local:1558",
+      "grade": 2,
+      "reason": "The accepted Wikipedia lead explicitly calls Spratellomorpha bianalis endemic to Madagascar. FishBase separately notes uncertain conspecific material from Kenya; this unresolved source qualification is retained rather than silently reconciled."
+    },
+    {
+      "case_id": "g14",
+      "item": "local:8780",
+      "grade": 2,
+      "reason": "The accepted Wikipedia lead explicitly identifies the sole Oxylapia species, Oxylapia polli, as endemic to the Marolambo Rapids of the Nosivolo River in Madagascar."
+    },
+    {
+      "case_id": "g14",
+      "item": "local:27418",
+      "grade": 2,
+      "reason": "FishBase Distribution explicitly restricts Mugilogobius adeia to Lake Matano, Sulawesi, and the accepted Wikipedia lead corroborates this endemism."
+    },
+    {
+      "case_id": "g15",
+      "item": "google:1",
+      "grade": 1,
+      "reason": "The abstract directly relates flood timing to spawning for rheophilic fishes and names Pelecus cultratus in a separate statement about origins of spawners. It does not explicitly attach the flood-timed reproduction finding to that named species."
+    },
+    {
+      "case_id": "g15",
+      "item": "google:2",
+      "grade": 2,
+      "reason": "Section 3.2.4 directly ties breeding of Anabas testudineus, Channa striatus, Puntius sophore and Wallago attu to rising water and floodplain inundation in Bangladesh. Named freshwater fishes and flood-associated reproduction occur together."
+    },
+    {
+      "case_id": "g15",
+      "item": "google:3",
+      "grade": 1,
+      "reason": "The accessible abstract discusses freshwater river-restoration habitat and connectivity, but does not identify a named fish with flood-associated spawning. Direct body access returned 403; only the inspected abstract supports this partial grade."
+    },
+    {
+      "case_id": "g15",
+      "item": "google:4",
+      "grade": 2,
+      "reason": "The actual paper identifies freshwater migratory species and reports lagged correlations between river level and larval densities, including Prochilodus magdalenae and Pseudoplatystoma magdaleniatum. It documents flood-associated reproduction, while explicitly noting that not every larval input coincides with flooding."
+    },
+    {
+      "case_id": "g15",
+      "item": "google:5",
+      "grade": 2,
+      "reason": "The Cuiaba river study identifies Prochilodus lineatus among long-distance migrants and connects this reproductive-strategy group to flood-influenced spawning success and recruitment. The species membership and flood dependence are in the paper body."
+    },
+    {
+      "case_id": "g15",
+      "item": "local:12244",
+      "grade": 2,
+      "reason": "FishBase establishes freshwater habitat and the accepted Wikipedia lead explicitly connects Parabotia curtus spawning to newly flooded terrestrial vegetation and inundated paddy-field areas."
+    },
+    {
+      "case_id": "g15",
+      "item": "local:17441",
+      "grade": 1,
+      "reason": "FishBase Biology describes Osteochilus microcephalus moving into flooded forests during the flood season, but does not state that this movement or flooding is associated with its spawning or reproduction."
+    },
+    {
+      "case_id": "g15",
+      "item": "local:10243",
+      "grade": 1,
+      "reason": "FishBase Biology identifies Wallago attu as a pre-monsoon summer breeder and separately reports flood-season migration onto floodplains. The saved account does not explicitly connect that flood migration to reproduction."
+    },
+    {
+      "case_id": "g15",
+      "item": "local:11928",
+      "grade": 1,
+      "reason": "FishBase establishes freshwater Acheilognathus cyanostigma in floodplain ponds and describes egg deposition inside bivalves, but does not relate spawning timing or reproduction to flooding."
+    },
+    {
+      "case_id": "g15",
+      "item": "local:12000",
+      "grade": 2,
+      "reason": "FishBase Environment is freshwater and Biology explicitly states that Pangasius larnaudii migrates into floodplains and spawns at the beginning of the flood season."
+    },
+    {
+      "case_id": "g16",
+      "item": "google:1",
+      "grade": 0,
+      "reason": "The parasite is the monogenean Paradiplozoon jalalii and Schizocypris altidorsalis is its fish host. No parasitic fish is identified: the predator/host roles are opposite to the frozen information need."
+    },
+    {
+      "case_id": "g16",
+      "item": "google:2",
+      "grade": 0,
+      "reason": "The abstract of this exact paper, inspected in its publisher-hosted PDF, identifies the blood-feeding organism as the flatworm Sparicotyle chrysophrii and Sparus aurata as the fish host. It does not provide a parasitic fish. The HTML article returned 403."
+    },
+    {
+      "case_id": "g16",
+      "item": "google:3",
+      "grade": 0,
+      "reason": "The inspected veterinary review treats parasites infecting fish and the fish as hosts. It does not identify a fish that itself parasitizes gills or consumes host blood, which is the direction required by this case."
+    },
+    {
+      "case_id": "g16",
+      "item": "google:4",
+      "grade": null,
+      "reason": "The direct PMC page returned a browser-check page, and the focused lookup did not expose the ranked article text. Its title was not used as a substitute for inspected content."
+    },
+    {
+      "case_id": "g16",
+      "item": "google:5",
+      "grade": null,
+      "reason": "The ranked YouTube video was not watched and no transcript of that exact item was inspected. The title alone was not used as a relevance label."
+    },
+    {
+      "case_id": "g16",
+      "item": "local:8811",
+      "grade": 2,
+      "reason": "FishBase Biology explicitly describes Vandellia cirrhosa entering larger fishes gill chambers and obtaining host blood; the Wikipedia lead identifies it as a parasitic freshwater catfish."
+    },
+    {
+      "case_id": "g16",
+      "item": "local:48786",
+      "grade": 2,
+      "reason": "FishBase Biology explicitly identifies parasitic Paravandellia oxyptera entering larger fishes gill chambers and feeding on blood from their gill filaments."
+    },
+    {
+      "case_id": "g16",
+      "item": "local:2530",
+      "grade": 2,
+      "reason": "FishBase Biology explicitly describes adult Petromyzon marinus as parasitic and feeding on the blood and body fluids of fish and cetacean hosts."
+    },
+    {
+      "case_id": "g16",
+      "item": "local:48758",
+      "grade": 1,
+      "reason": "The accepted Wikipedia lead places Pareiodon microps in parasitic-catfish groups, but the saved species account does not explicitly establish gill parasitism or blood feeding by this fish."
+    },
+    {
+      "case_id": "g16",
+      "item": "local:6084",
+      "grade": 0,
+      "reason": "FishBase Biology explicitly calls Mordacia praecox non-parasitic, and the accepted Wikipedia lead corroborates this. The token parasitic inside non-parasitic is not the requested biological property."
+    },
+    {
+      "case_id": "g17",
+      "item": "google:1",
+      "grade": 2,
+      "reason": "The article explicitly describes anadromous Chinook and sockeye salmon moving from streams to sea and back to spawn, and catadromous American and European eels migrating to the Sargasso Sea."
+    },
+    {
+      "case_id": "g17",
+      "item": "google:2",
+      "grade": null,
+      "reason": "The ranked Facebook post was not inspected beyond the captured search-result entry. No content grade was assigned from its snippet."
+    },
+    {
+      "case_id": "g17",
+      "item": "google:3",
+      "grade": 2,
+      "reason": "The actual lesson, distinct from its quiz page, identifies pink salmon Oncorhynchus gorbuscha as anadromous and explains the sea-to-freshwater spawning migration. The inspected lesson text also lists other named anadromous fishes."
+    },
+    {
+      "case_id": "g17",
+      "item": "google:4",
+      "grade": 1,
+      "reason": "The topic summary explains anadromy and catadromy but does not attach either to a named species. Its named Rhinogobius formosanus reference concerns amphidromy, which does not satisfy this case."
+    },
+    {
+      "case_id": "g17",
+      "item": "google:5",
+      "grade": 2,
+      "reason": "The NOAA page defines ocean/freshwater spawning migrations, names American eel and American shad, and details the American eel journey from the Sargasso Sea into the Roanoke River."
+    },
+    {
+      "case_id": "g17",
+      "item": "local:1580",
+      "grade": 2,
+      "reason": "FishBase Environment classifies Alosa kessleri as anadromous; Distribution and Biology describe adults moving from the Caspian Sea into the Volga to spawn and spent fish returning to sea."
+    },
+    {
+      "case_id": "g17",
+      "item": "local:1584",
+      "grade": 2,
+      "reason": "FishBase Environment classifies Alosa sapidissima as anadromous and Biology explicitly describes adults returning from sea to freshwater streams to breed."
+    },
+    {
+      "case_id": "g17",
+      "item": "local:23005",
+      "grade": 2,
+      "reason": "FishBase Environment classifies Luciobarbus capito as anadromous and Biology describes sea/estuarine occurrence and river spawning in semi-anadromous populations. Non-anadromous populations are separately acknowledged."
+    },
+    {
+      "case_id": "g17",
+      "item": "local:1577",
+      "grade": 2,
+      "reason": "FishBase Environment classifies Alosa caspia as anadromous and Biology describes sea-to-river spawning migrations, with sea returns by spent adults and juveniles. Population variation is retained."
+    },
+    {
+      "case_id": "g17",
+      "item": "local:247",
+      "grade": 2,
+      "reason": "FishBase Biology explicitly describes Salvelinus alpinus anadromous forms living at sea and entering rivers to breed in fall/winter; non-migratory freshwater populations are separately identified."
+    },
+    {
+      "case_id": "g18",
+      "item": "google:1",
+      "grade": 2,
+      "reason": "The account follows polar cod in the Arctic Ocean, explicitly describes cold-dependent eggs and young fish beneath sea ice, and ties the named marine fish to the polar habitat."
+    },
+    {
+      "case_id": "g18",
+      "item": "google:2",
+      "grade": 2,
+      "reason": "The Arctic Cod section explicitly describes a named marine polar fish living in ice-cold water, its antifreeze protein and its role in the Arctic marine food web."
+    },
+    {
+      "case_id": "g18",
+      "item": "google:3",
+      "grade": 2,
+      "reason": "The account explicitly places Boreogadus saida and Arctogadus glacialis in the Arctic Ocean and Pleuragramma antarctica on Antarctic marine shelves, with cold/sea-ice adaptations."
+    },
+    {
+      "case_id": "g18",
+      "item": "google:4",
+      "grade": 2,
+      "reason": "Although direct loading returned a browser check, the exact PMC article had substantive indexed text about named Antarctic marine fishes, including blackfin icefish Chaenocephalus aceratus and Antarctic toothfish Dissostichus mawsoni, tied to the cold Southern Ocean."
+    },
+    {
+      "case_id": "g18",
+      "item": "google:5",
+      "grade": null,
+      "reason": "The Facebook result was captured, but its underlying post was not inspected. The search snippet about antifreeze proteins was not used as a content judgment."
+    },
+    {
+      "case_id": "g18",
+      "item": "local:319",
+      "grade": 2,
+      "reason": "FishBase Environment identifies Boreogadus saida as marine and polar with a cold temperature range; Distribution explicitly gives circumpolar Arctic occurrence."
+    },
+    {
+      "case_id": "g18",
+      "item": "local:4244",
+      "grade": 2,
+      "reason": "FishBase Environment includes marine and polar habitat, and Distribution places Liopsetta glacialis in the Arctic and northern coastal seas. The accepted Wikipedia lead corroborates polar saltwater occurrence."
+    },
+    {
+      "case_id": "g18",
+      "item": "local:1872",
+      "grade": 2,
+      "reason": "FishBase identifies marine Arctogadus glacialis in the Arctic and Biology ties it to ice; the accepted Wikipedia lead explicitly states that it occurs in icy water."
+    },
+    {
+      "case_id": "g18",
+      "item": "local:247",
+      "grade": 2,
+      "reason": "FishBase Biology places Salvelinus alpinus in cold coastal sea water and describes anadromous populations; Distribution and the accepted Wikipedia lead give Arctic/subarctic coastal occurrence."
+    },
+    {
+      "case_id": "g18",
+      "item": "local:472",
+      "grade": 2,
+      "reason": "FishBase Environment identifies Pleuragramma antarcticum as marine and polar with temperatures up to 2 degrees Celsius; Distribution and Biology explicitly place it in Antarctic waters."
+    },
+    {
+      "case_id": "g19",
+      "item": "google:1",
+      "grade": 2,
+      "reason": "The actual chapter abstract names Oncorhynchus mykiss, Salvelinus fontinalis and Asian carps as invasive freshwater fishes introduced into European fresh waters. This is the ranked chapter, reached through its publisher table of contents."
+    },
+    {
+      "case_id": "g19",
+      "item": "google:2",
+      "grade": 2,
+      "reason": "The report documents non-native freshwater fishes country by country in Europe, explicitly including established Pimephales promelas and Pseudorasbora parva in France and introduced populations elsewhere. Named fishes, freshwater habitat and non-native European occurrence are connected."
+    },
+    {
+      "case_id": "g19",
+      "item": "google:3",
+      "grade": 2,
+      "reason": "The European Commission account explicitly identifies Misgurnus anguillicaudatus, Cobitis bilineata and other named non-native fishes established in freshwater rivers of Catalonia, Spain, including introduction pathways."
+    },
+    {
+      "case_id": "g19",
+      "item": "google:4",
+      "grade": null,
+      "reason": "The ranked Wild About Fish YouTube item was not watched and no exact-item transcript was inspected. The named fish in the search snippet were not counted as verified source content."
+    },
+    {
+      "case_id": "g19",
+      "item": "google:5",
+      "grade": null,
+      "reason": "The exact review was identified bibliographically in HAL, but its ranked MS_REVIEW_HAL document was not successfully read. A guessed versioned document route was inaccessible; no relevance grade was inferred from the title."
+    },
+    {
+      "case_id": "g19",
+      "item": "local:2801",
+      "grade": 2,
+      "reason": "FishBase establishes freshwater Leuciscus idus and explicitly lists introductions to Great Britain and northern Italy, with additional ornamental transfers to Europe and the United States."
+    },
+    {
+      "case_id": "g19",
+      "item": "local:238",
+      "grade": 1,
+      "reason": "FishBase and the accepted Wikipedia lead establish freshwater Salmo trutta and widespread global introductions, but the saved species text does not name an introduced European or American location. Native European occurrence alone is insufficient."
+    },
+    {
+      "case_id": "g19",
+      "item": "local:4785",
+      "grade": 2,
+      "reason": "FishBase identifies freshwater Pimephales promelas and explicitly lists introduced populations in the Colorado River drainage in Arizona and New Mexico, USA."
+    },
+    {
+      "case_id": "g19",
+      "item": "local:4691",
+      "grade": 2,
+      "reason": "FishBase establishes freshwater Pseudorasbora parva with introductions in Europe; the accepted Wikipedia lead explicitly describes invasive occurrence in Europe and North America."
+    },
+    {
+      "case_id": "g19",
+      "item": "local:4471",
+      "grade": 2,
+      "reason": "FishBase establishes freshwater Blicca bjoerkna and explicitly lists local introductions in Spain, northeastern Italy and coastal French drainages."
+    },
+    {
+      "case_id": "g20",
+      "item": "google:1",
+      "grade": 2,
+      "reason": "The Fish section explicitly describes Lamprologus callipterus males as substantially larger than females, and other passages contrast male and female guppy colour patterns. These are named fish examples of sexual dimorphism."
+    },
+    {
+      "case_id": "g20",
+      "item": "google:2",
+      "grade": 1,
+      "reason": "The abstract explains socially controlled sex change in coral reef fishes and neural mechanisms, but does not identify a named fish species. It supports the phenomenon but not the required concrete fish example."
+    },
+    {
+      "case_id": "g20",
+      "item": "google:3",
+      "grade": 2,
+      "reason": "The same publisher article, inspected through its indexed PII page, explicitly identifies sex-changing bluehead wrasse Thalassoma bifasciatum and protandrous Amphiprion ocellaris. The PubMed abstract alone lacks these named examples; the publisher introduction contains them. Direct abstract-route loading returned 403."
+    },
+    {
+      "case_id": "g20",
+      "item": "google:4",
+      "grade": 2,
+      "reason": "The aquarium article explicitly identifies rooster hogfish as sequential hermaphrodites and sexually dimorphic, explaining the female-to-male change. The named fish and the required phenomenon are connected in the article."
+    },
+    {
+      "case_id": "g20",
+      "item": "google:5",
+      "grade": null,
+      "reason": "The ranked Facebook item was not inspected beyond the captured search-result entry. No label was inferred from the snippet about bluehead wrasse."
+    },
+    {
+      "case_id": "g20",
+      "item": "local:8270",
+      "grade": 2,
+      "reason": "FishBase Biology and the accepted Wikipedia lead explicitly describe Bodianus diplotaenia starting life as female and later becoming a functional male."
+    },
+    {
+      "case_id": "g20",
+      "item": "local:8086",
+      "grade": 2,
+      "reason": "FishBase gives sex-change information and the accepted Wikipedia lead explicitly describes Amphiprion polymnus breeding males changing to female after loss of the dominant female."
+    },
+    {
+      "case_id": "g20",
+      "item": "local:12738",
+      "grade": 2,
+      "reason": "FishBase Life cycle and mating behavior explicitly confirms bidirectional sex change for Pseudochromis flavivertex."
+    },
+    {
+      "case_id": "g20",
+      "item": "local:12295",
+      "grade": 2,
+      "reason": "The accepted Wikipedia lead explicitly states female-biased sexual dimorphism for Anableps dowii. Missing rendered size numbers do not erase the explicit qualitative dimorphism assertion."
+    },
+    {
+      "case_id": "g20",
+      "item": "local:1071",
+      "grade": 2,
+      "reason": "FishBase Life cycle and mating behavior explicitly describes postmaturation female-to-male sex change in Lachnolaimus maximus and the size/age ranges in which it was observed."
+    }
+  ]
+}

@@ -89,3 +89,20 @@ def benchmark():
     console.print(
         f"Saved {len(result.comparison.cases)} workload queries and {result.lookup_queries:,} complete identity controls across three backends."
     )
+
+
+@app.command("google-pool")
+@guarded
+def google_pool():
+    """Freeze local top-five lists and source packets for the thematic Web comparison."""
+    from vinf.google_evaluation import collect_local
+
+    project = active_project(required=True)
+    result = collect_local(
+        project.root,
+        project.resolve(project.config.lucene.fishbase),
+        project.resolve(project.config.lucene.linked),
+    )
+    console.print(
+        f"Saved {len(result.cases)} local lists. Google observations and judgments are separate inputs."
+    )

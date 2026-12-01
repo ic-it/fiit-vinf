@@ -19,6 +19,13 @@ WHAT WAS MEASURED
    judgments. Five separate Google/native FishBase name controls remain dated
    external observations. These small sets are not generalised to the Web.
 
+5. Twenty fixed thematic information needs compare enriched Lucene with Google
+   Web top-five results: 100 local and 100 external positions, with explicit
+   graded reasons. Google received English keywords expressing the same needs;
+   the local system used its frozen Boolean expressions. Signed-out English
+   Web mode showed Netherlands. The first five cases reuse established needs;
+   this is not a held-out evaluation or an independent expert assessment.
+
 MAIN RESULTS
 
 self-written BM25: scientific-name Hit@1 97.90%, Hit@10 99.99%; classification mean P@10 0.950, nDCG@10 0.947.
@@ -39,6 +46,33 @@ The phrase life cycle matches all 9,724 source records because the More informat
 section retains generic page navigation. This is not species-specific life-cycle
 evidence. The compared snapshots were preserved for the measurements. Cleaning
 that template section belongs in a future parser/index rebuild.
+
+THE THEMATIC GOOGLE COMPARISON
+
+Grade 2 requires a named fish with all requested facts about that same fish;
+grade 1 supports only part, grade 0 is off topic or contradicted, and null means
+the underlying content was not inspected. A Google review/catalogue can fully
+qualify even when it covers many species. Result units and corpora still differ.
+
+Local: 81 full, 17 partial, 2 contradicted; Google: 44 full, 22 partial, 4 off-topic,
+30 unverified. P@5 is 0.81 locally and 0.44-0.74 for Google if only the unverified
+items vary. Hit@5 is 0.95 and 0.85-1.00. These intervals do not account for useful
+facts missing from inspected abstracts/extracts; inspection depth is a limitation.
+Only three complete pools allow graded pooled nDCG@5, with conditional means
+0.8823/0.5894. Do not describe that as a 20-query nDCG result or a general win.
+
+Of the Google items, 21 had body/body-section inspection, 11 abstract/preview,
+38 substantive indexed source extracts, and 30 unverified content. URL provenance
+distinguishes browser landings from later exact-title/publisher source matches.
+Google rank order always comes from the original browser observations. The source
+lookup results never replace the Google list. No access restrictions were bypassed.
+
+Useful demonstrations of limits: g07 rank 1 is collected in a plankton tow but
+does not state plankton feeding. g09 rank 4 Bodianus diplotaenia sleeps at night.
+g11 returns electric-catfish identities but lacks explicit discharge explanations;
+Google has clearer explanatory pages there. g15 often matches flood habitat and
+breeding separately. g16 rank 5 Mordacia praecox is explicitly non-parasitic.
+This explains why token co-occurrence is not semantic question answering.
 
 WHAT ENRICHMENT ADDS
 
@@ -72,11 +106,13 @@ DEMONSTRATION
     uv run vinf lucene query 'source_id:16239 AND wiki_authority:Rainboth' --limit 1 --explain
     uv run vinf evaluate report
 
-The last command rebuilds both reports from frozen observations and projected
+The last command rebuilds all three reports from frozen observations and projected
 source attributes without Java, full datasets or external search after Python
 dependencies are installed. Open the fifth-consultation page for the global tables,
 all 60 query counts/latencies, classification metrics, individual judged examples
-and the separate external comparison. The second-submission page also explains
+and the separate external comparisons. Open the thematic Google page for all
+20 query pairs, content criteria, 200 labels and source/access reasons.
+The second-submission page also explains
 the full architecture, Spark extraction/join, conflict policy and Lucene schema.
 
 To recollect the expanded statistics from the full local corpus:
@@ -95,6 +131,6 @@ task. Attribute targets reuse extracted source data and are not independent
 biological judgments. Broad workload timings describe local warmed executions,
 including index opening/results but excluding JVM startup.
 
-All 33 tests passed, including native Lucene tests. Frozen source projection and
+All 34 tests passed, including native Lucene tests. Frozen source projection and
 recorded lookup identities are checked before reporting. Search implementations
 were not changed to fit these measured outcomes.

@@ -1,0 +1,1205 @@
+{
+  "method": "All twenty Google Web result pages were observed signed out on 1 December 2026 using English keyword formulations, with Netherlands shown in the footer. The first five organic Web results were captured in order before grading, excluding navigation and related-search links. Opaque Google redirect/session URLs are omitted. Source URLs were either observed as browser landing URLs or matched separately by exact title and publisher; url_basis distinguishes them. Source readers/indexed extracts/public abstracts were used where specified. A matching paper abstract in a publisher PDF is identified separately as evidence_url. Rank order was never taken from those source lookups, and inaccessible ranked items were not replaced with different results. Social/video items not inspected remain unverified; this does not assert that login is universally required. This is a dated observation, not an external search API benchmark.",
+  "cases": [
+    {
+      "case_id": "g01",
+      "query": "tropical subtropical marine fish Western Pacific not freshwater",
+      "search_url": "https://www.google.com/search?q=tropical%20subtropical%20marine%20fish%20Western%20Pacific%20not%20freshwater&udm=web&hl=en",
+      "observed_at": "2026-12-01T10:27:20.473Z",
+      "signed_out": true,
+      "displayed_location": "Netherlands",
+      "hits": [
+        {
+          "rank": 1,
+          "title": "The historical biogeography of marine ray-finned fishes ...",
+          "displayed_source": "Frontiers of Biogeography | https://biogeography.pensoft.net › article",
+          "source_url": "https://biogeography.pensoft.net/article/204479/",
+          "url_basis": "browser_landing",
+          "inspected": "abstract",
+          "access_note": "Public abstract/preview only. The same article abstract was read in its publisher PDF because the HTML body was embedded.",
+          "evidence_url": "https://biogeography.pensoft.net/article/204479/download/pdf/"
+        },
+        {
+          "rank": 2,
+          "title": "Western Tropical Pacific Ocean - List of fishes - Fishipedia",
+          "displayed_source": "fishi-pedia.com | https://www.fishi-pedia.com › fishes › native_regions › o...",
+          "source_url": "https://www.fishi-pedia.com/fishes/native_regions/ocean-pacifique-tropical-ouest?pg=2",
+          "url_basis": "browser_landing",
+          "inspected": "body",
+          "access_note": "Body/body sections inspected.",
+          "evidence_url": null
+        },
+        {
+          "rank": 3,
+          "title": "Contrasting tropical marine herbivorous fish catches ...",
+          "displayed_source": "Springer Nature Link | https://link.springer.com › article",
+          "source_url": "https://link.springer.com/article/10.1007/s11160-025-09947-6",
+          "url_basis": "browser_landing",
+          "inspected": "body",
+          "access_note": "Body/body sections inspected.",
+          "evidence_url": null
+        },
+        {
+          "rank": 4,
+          "title": "Spatial and temporal differences in the reproductive traits ...",
+          "displayed_source": "ScienceDirect.com | https://www.sciencedirect.com › article › abs › pii",
+          "source_url": "https://www.sciencedirect.com/science/article/abs/pii/S0165783619302073",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "abstract",
+          "access_note": "Public abstract/preview only.",
+          "evidence_url": null
+        },
+        {
+          "rank": 5,
+          "title": "Shorefishes of the Eastern Pacific online information system",
+          "displayed_source": "Smithsonian | https://biogeodb.stri.si.edu › sftep › pages › generalinfo",
+          "source_url": "https://biogeodb.stri.si.edu/sftep/en/pages/generalinfo",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        }
+      ]
+    },
+    {
+      "case_id": "g02",
+      "query": "endangered vulnerable freshwater fish Mekong or Chao Phraya river",
+      "search_url": "https://www.google.com/search?q=endangered%20vulnerable%20freshwater%20fish%20Mekong%20or%20Chao%20Phraya%20river&udm=web&hl=en",
+      "observed_at": "2026-12-01T10:27:21.258Z",
+      "signed_out": true,
+      "displayed_location": "Netherlands",
+      "hits": [
+        {
+          "rank": 1,
+          "title": "THE MEKONG'S FORGOTTEN FISHES",
+          "displayed_source": "Panda.org | https://wwfint.awsassets.panda.org › downloads",
+          "source_url": "https://wwfint.awsassets.panda.org/downloads/final-mekong-forgotten-fishes-report--web-version-.pdf",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "unavailable",
+          "access_note": "Not inspected; see the relevance/access reason.",
+          "evidence_url": null
+        },
+        {
+          "rank": 2,
+          "title": "In one of the last free flowing tributaries of the Mekong river ...",
+          "displayed_source": "Facebook · IUCN Asia",
+          "source_url": null,
+          "url_basis": "not_resolved",
+          "inspected": "unavailable",
+          "access_note": "Not inspected; see the relevance/access reason.",
+          "evidence_url": null
+        },
+        {
+          "rank": 3,
+          "title": "Projects in Mekong & Chao Phraya",
+          "displayed_source": "長尾自然環境財団 | https://www.nagaofoundation.or.jp › comprehensive › m...",
+          "source_url": "https://www.nagaofoundation.or.jp/e/comprehensive/mekong.html",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        },
+        {
+          "rank": 4,
+          "title": "Chao Phraya Catfish: Thailand's River Giant - ThaiAngler",
+          "displayed_source": "thaiangler.com | https://thaiangler.com › Species",
+          "source_url": "https://thaiangler.com/species/chao-phraya-catfish",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "body",
+          "access_note": "Body/body sections inspected.",
+          "evidence_url": null
+        },
+        {
+          "rank": 5,
+          "title": "An eDNA detection of captive-bred Mekong Giant Catfish in ...",
+          "displayed_source": "ScienceDirect.com | https://www.sciencedirect.com › article › abs › pii",
+          "source_url": "https://www.sciencedirect.com/science/article/pii/S0044848621009911",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "abstract",
+          "access_note": "Public abstract/preview only.",
+          "evidence_url": null
+        }
+      ]
+    },
+    {
+      "case_id": "g03",
+      "query": "marine coral rocky reef fish eat crustaceans molluscs",
+      "search_url": "https://www.google.com/search?q=marine%20coral%20rocky%20reef%20fish%20eat%20crustaceans%20molluscs&udm=web&hl=en",
+      "observed_at": "2026-12-01T10:27:21.906Z",
+      "signed_out": true,
+      "displayed_location": "Netherlands",
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Coral Reef Biodiversity: Why Reefs Hold So Much Life",
+          "displayed_source": "Coral Reef Alliance | https://coral.org › ... › Why Care About Reefs?",
+          "source_url": "https://coral.org/coral-reefs-101/why-care-about-reefs/biodiversity/",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        },
+        {
+          "rank": 2,
+          "title": "What are coral reefs? Importance, threats,…",
+          "displayed_source": "Monterey Bay Aquarium | https://www.montereybayaquarium.org › Ecosystems",
+          "source_url": "https://www.montereybayaquarium.org/animals-the-ocean/ecosystems/coral-reefs",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        },
+        {
+          "rank": 3,
+          "title": "Fish & Inhabitants",
+          "displayed_source": "Underwater Sculpture by Jason deCaires Taylor | https://underwatersculpture.com › Environment",
+          "source_url": "https://underwatersculpture.com/environment/fish-inhabitants/",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        },
+        {
+          "rank": 4,
+          "title": "Marine habitats - NSW Department of Primary Industries",
+          "displayed_source": "NSW Department of Primary Industries | https://www.dpird.nsw.gov.au › habitat › aquatic-habitats",
+          "source_url": "https://www.dpird.nsw.gov.au/fishing/species-protection/legislation-and-approvals/habitat/aquatic-habitats/marine",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        },
+        {
+          "rank": 5,
+          "title": "Coral reef fish",
+          "displayed_source": "Wikipedia | https://en.wikipedia.org › wiki › Coral_reef_fish",
+          "source_url": "https://en.wikipedia.org/wiki/Coral_reef_fish",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "body",
+          "access_note": "Body/body sections inspected.",
+          "evidence_url": null
+        }
+      ]
+    },
+    {
+      "case_id": "g04",
+      "query": "blind eyeless freshwater cave fish",
+      "search_url": "https://www.google.com/search?q=blind%20eyeless%20freshwater%20cave%20fish&udm=web&hl=en",
+      "observed_at": "2026-12-01T10:27:41.171Z",
+      "signed_out": true,
+      "displayed_location": "Netherlands",
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Mexican tetra",
+          "displayed_source": "Wikipedia | https://en.wikipedia.org › wiki › Mexican_tetra",
+          "source_url": "https://en.wikipedia.org/wiki/Mexican_tetra",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        },
+        {
+          "rank": 2,
+          "title": "Blind Cave Fish",
+          "displayed_source": "Denver Zoo Conservation Alliance | https://denverzoo.org › animals › blind-cave-fish",
+          "source_url": "https://denverzoo.org/animals/blind-cave-fish/",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        },
+        {
+          "rank": 3,
+          "title": "Most fish don't have eyelids, but blind cave ...",
+          "displayed_source": "Facebook · National Aquarium",
+          "source_url": null,
+          "url_basis": "not_resolved",
+          "inspected": "unavailable",
+          "access_note": "Not inspected; see the relevance/access reason.",
+          "evidence_url": null
+        },
+        {
+          "rank": 4,
+          "title": "Everything You Need to Know About Blind Cave Fish",
+          "displayed_source": "Bristol Aquarium | https://www.bristolaquarium.co.uk › Blog",
+          "source_url": "https://www.bristolaquarium.co.uk/blog/everything-you-need-to-know-about-blind-cave-fish/",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        },
+        {
+          "rank": 5,
+          "title": "Blind cave fish are so underrated... : r/Aquariums",
+          "displayed_source": "Reddit · r/Aquariums",
+          "source_url": null,
+          "url_basis": "not_resolved",
+          "inspected": "unavailable",
+          "access_note": "Not inspected; see the relevance/access reason.",
+          "evidence_url": null
+        }
+      ]
+    },
+    {
+      "case_id": "g05",
+      "query": "freshwater migratory fish Europe Danube potamodromous",
+      "search_url": "https://www.google.com/search?q=freshwater%20migratory%20fish%20Europe%20Danube%20potamodromous&udm=web&hl=en",
+      "observed_at": "2026-12-01T10:27:41.900Z",
+      "signed_out": true,
+      "displayed_location": "Netherlands",
+      "hits": [
+        {
+          "rank": 1,
+          "title": "MIGRATION OF FISHES IN ROMANIAN DANUBE RIVER ( ...",
+          "displayed_source": "Applied Ecology and Environmental Research | https://www.aloki.hu › pdf",
+          "source_url": "https://aloki.hu/pdf/02143163.pdf",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "abstract",
+          "access_note": "Public abstract/preview only.",
+          "evidence_url": null
+        },
+        {
+          "rank": 2,
+          "title": "Protecting Danube Migratory Fish: Sturgeons & Shads in ...",
+          "displayed_source": "Danube Lifelines | https://danubelifelines.eu › blog › giants-and-sprinters-s...",
+          "source_url": "https://danubelifelines.eu/blog/giants-and-sprinters-safeguarding-the-danubes-migratory-fish",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        },
+        {
+          "rank": 3,
+          "title": "Potamodromous fish migration in the Danube",
+          "displayed_source": "Facebook · DANUBElifelines",
+          "source_url": null,
+          "url_basis": "not_resolved",
+          "inspected": "unavailable",
+          "access_note": "Not inspected; see the relevance/access reason.",
+          "evidence_url": null
+        },
+        {
+          "rank": 4,
+          "title": "Safeguarding Migratory Fish and their Habitats in the ...",
+          "displayed_source": "Wageningen University & Research | WUR | https://research.wur.nl › projects › safeguarding-migrator...",
+          "source_url": "https://research.wur.nl/en/projects/safeguarding-migratory-fish-and-their-habitats-in-the-danube-rive/",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        },
+        {
+          "rank": 5,
+          "title": "Near-natural Fish Bypasses in the Danube: Improving ...",
+          "displayed_source": "Authorea | https://www.authorea.com › doi",
+          "source_url": null,
+          "url_basis": "not_resolved",
+          "inspected": "unavailable",
+          "access_note": "Not inspected; see the relevance/access reason.",
+          "evidence_url": null
+        }
+      ]
+    },
+    {
+      "case_id": "g06",
+      "query": "Atlantic Pacific pelagic benthopelagic fish species",
+      "search_url": "https://www.google.com/search?q=Atlantic%20Pacific%20pelagic%20benthopelagic%20fish%20species&udm=web&hl=en",
+      "observed_at": "2026-12-01T10:27:42.404Z",
+      "signed_out": true,
+      "displayed_location": "Netherlands",
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Pelagic fish",
+          "displayed_source": "Wikipedia | https://en.wikipedia.org › wiki › Pelagic_fish",
+          "source_url": "https://en.wikipedia.org/wiki/Pelagic_fish",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "body",
+          "access_note": "Body/body sections inspected.",
+          "evidence_url": null
+        },
+        {
+          "rank": 2,
+          "title": "Pelagic Fish - an overview",
+          "displayed_source": "ScienceDirect.com | https://www.sciencedirect.com › topics › pelagic-fish",
+          "source_url": "https://www.sciencedirect.com/topics/agricultural-and-biological-sciences/pelagic-fish",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        },
+        {
+          "rank": 3,
+          "title": "THEME 1 Environment, ecosystem biology, habitat and ...",
+          "displayed_source": "Food and Agriculture Organization | https://www.fao.org › ...",
+          "source_url": "https://www.fao.org/4/a0210e/a0210e07.htm",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        },
+        {
+          "rank": 4,
+          "title": "The nocturnal distribution of deep-pelagic fish on the ...",
+          "displayed_source": "HAL.science | https://hal.science › hal-04204091 › document",
+          "source_url": "https://hal.science/hal-04204091/document",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "unavailable",
+          "access_note": "Not inspected; see the relevance/access reason.",
+          "evidence_url": null
+        },
+        {
+          "rank": 5,
+          "title": "Demersal Fish | Tethys - Pacific Northwest National Laboratory",
+          "displayed_source": "Pacific Northwest National Laboratory | PNNL (.gov) | https://tethys.pnnl.gov › receptor › demersal-fish",
+          "source_url": "https://tethys.pnnl.gov/receptor/demersal-fish",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        }
+      ]
+    },
+    {
+      "case_id": "g07",
+      "query": "fish larvae juveniles feed on plankton zooplankton",
+      "search_url": "https://www.google.com/search?q=fish%20larvae%20juveniles%20feed%20on%20plankton%20zooplankton&udm=web&hl=en",
+      "observed_at": "2026-12-01T10:27:43.075Z",
+      "signed_out": true,
+      "displayed_location": "Netherlands",
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Empirical verification of feeding selectivity of larval and ...",
+          "displayed_source": "Springer Nature Link | https://link.springer.com › Marine Biology",
+          "source_url": "https://link.springer.com/article/10.1007/s00227-024-04465-8",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "abstract",
+          "access_note": "Public abstract/preview only.",
+          "evidence_url": null
+        },
+        {
+          "rank": 2,
+          "title": "Live feed determines the survival of fish larvae",
+          "displayed_source": "BalticWaters | https://balticwaters.org › live-feed-determines-the-survi...",
+          "source_url": "https://balticwaters.org/en/live-feed-determines-the-survival-of-fish-larvae",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        },
+        {
+          "rank": 3,
+          "title": "The Importance of Plankton in Marine Fish and Shellfish ...",
+          "displayed_source": "IntechOpen | https://www.intechopen.com › chapters",
+          "source_url": "https://www.intechopen.com/chapters/1208972",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "body",
+          "access_note": "Body/body sections inspected.",
+          "evidence_url": null
+        },
+        {
+          "rank": 4,
+          "title": "Ichthyoplankton",
+          "displayed_source": "Wikipedia | https://en.wikipedia.org › wiki › Ichthyoplankton",
+          "source_url": "https://en.wikipedia.org/wiki/Ichthyoplankton",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "body",
+          "access_note": "Body/body sections inspected.",
+          "evidence_url": null
+        },
+        {
+          "rank": 5,
+          "title": "The Feeding Ecology of Some Zooplankters That are ...",
+          "displayed_source": "NMFS Scientific Publications Office (.gov) | https://spo.nmfs.noaa.gov › ...",
+          "source_url": "https://spo.nmfs.noaa.gov/Technical%20Report/tr7.pdf",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "unavailable",
+          "access_note": "Not inspected; see the relevance/access reason.",
+          "evidence_url": null
+        }
+      ]
+    },
+    {
+      "case_id": "g08",
+      "query": "omnivorous herbivorous freshwater fish Asia Africa",
+      "search_url": "https://www.google.com/search?q=omnivorous%20herbivorous%20freshwater%20fish%20Asia%20Africa&udm=web&hl=en",
+      "observed_at": "2026-12-01T10:27:47.441Z",
+      "signed_out": true,
+      "displayed_location": "Netherlands",
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Fish species show surprisingly narrow combination of traits",
+          "displayed_source": "Sea Around Us | https://www.seaaroundus.org › fish-species-show-surpri...",
+          "source_url": "https://www.seaaroundus.org/fish-species-show-surprisingly-narrow-combination-of-traits/",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        },
+        {
+          "rank": 2,
+          "title": "Introducing the tilapias",
+          "displayed_source": "WorldFish | https://worldfishcenter.org › publication › introducing-til...",
+          "source_url": "https://www.worldfishcenter.org/publication/introducing-tilapias",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "abstract",
+          "access_note": "Public abstract/preview only.",
+          "evidence_url": null
+        },
+        {
+          "rank": 3,
+          "title": "One in four freshwater fish species in Africa threatened ...",
+          "displayed_source": "Panda.org | https://wwf.panda.org › wwf_news › One-in-four-fresh...",
+          "source_url": null,
+          "url_basis": "not_resolved",
+          "inspected": "unavailable",
+          "access_note": "Not inspected; see the relevance/access reason.",
+          "evidence_url": null
+        },
+        {
+          "rank": 4,
+          "title": "Are Most Fish Omnivorous? — New Life Spectrum",
+          "displayed_source": "New Life Spectrum®: Fish Food | https://www.feedspectrum.com › nutrition › are-most-fis...",
+          "source_url": "https://www.feedspectrum.com/nutrition/are-most-fish-omnivorous",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        },
+        {
+          "rank": 5,
+          "title": "What is the name of this herbivorous fish species?",
+          "displayed_source": "Facebook · Fishing Just Got Better Group",
+          "source_url": null,
+          "url_basis": "not_resolved",
+          "inspected": "unavailable",
+          "access_note": "Not inspected; see the relevance/access reason.",
+          "evidence_url": null
+        }
+      ]
+    },
+    {
+      "case_id": "g09",
+      "query": "nocturnal marine fish feed on shrimps crabs",
+      "search_url": "https://www.google.com/search?q=nocturnal%20marine%20fish%20feed%20on%20shrimps%20crabs&udm=web&hl=en",
+      "observed_at": "2026-12-01T10:27:48.117Z",
+      "signed_out": true,
+      "displayed_location": "Netherlands",
+      "hits": [
+        {
+          "rank": 1,
+          "title": "SHRIMP & CRAB - EN",
+          "displayed_source": "Arka Aquatics | https://www.arka-biotech.de › products › shrimp-crab",
+          "source_url": null,
+          "url_basis": "not_resolved",
+          "inspected": "unavailable",
+          "access_note": "Not inspected; see the relevance/access reason.",
+          "evidence_url": null
+        },
+        {
+          "rank": 2,
+          "title": "Adult yellowtail snappers are nighttime hunters, snacking ...",
+          "displayed_source": "Facebook · NC Aquarium at Fort Fisher",
+          "source_url": null,
+          "url_basis": "not_resolved",
+          "inspected": "unavailable",
+          "access_note": "Not inspected; see the relevance/access reason.",
+          "evidence_url": null
+        },
+        {
+          "rank": 3,
+          "title": "2. what types of fish, crustaceans and cephalopods can ...",
+          "displayed_source": "Food and Agriculture Organization | https://www.fao.org › ...",
+          "source_url": "https://www.fao.org/4/x2590e/x2590e03.htm",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        },
+        {
+          "rank": 4,
+          "title": "Do i need to feed my shrimp and hermit crabs?",
+          "displayed_source": "Reef2Reef | https://www.reef2reef.com › threads › do-i-need-to-fee...",
+          "source_url": "https://www.reef2reef.com/threads/do-i-need-to-feed-my-shrimp-and-hermit-crabs.919935/",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        },
+        {
+          "rank": 5,
+          "title": "Crab Protects Fishy Snack on Deep Ocean Floor in NOAA ...",
+          "displayed_source": "Facebook · NOAA Ocean Exploration",
+          "source_url": null,
+          "url_basis": "not_resolved",
+          "inspected": "unavailable",
+          "access_note": "Not inspected; see the relevance/access reason.",
+          "evidence_url": null
+        }
+      ]
+    },
+    {
+      "case_id": "g10",
+      "query": "brackish fish mangroves estuaries species",
+      "search_url": "https://www.google.com/search?q=brackish%20fish%20mangroves%20estuaries%20species&udm=web&hl=en",
+      "observed_at": "2026-12-01T10:28:33.431Z",
+      "signed_out": true,
+      "displayed_location": "Netherlands",
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Mangrove Estuary",
+          "displayed_source": "Orange Coast College | https://orangecoastcollege.edu › academics › aquarium",
+          "source_url": "https://orangecoastcollege.edu/academics/math-sciences/marine-science/aquarium/mangrove-estuary.html",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        },
+        {
+          "rank": 2,
+          "title": "Estuarine + Marine Waters",
+          "displayed_source": "Florida Museum of Natural History | https://www.floridamuseum.ufl.edu › habitats › estuarin...",
+          "source_url": "https://www.floridamuseum.ufl.edu/southflorida/habitats/estuarine-marine/",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        },
+        {
+          "rank": 3,
+          "title": "Larval fish assemblages in a tropical mangrove estuary ...",
+          "displayed_source": "ResearchGate | https://www.researchgate.net › publication › 23239181...",
+          "source_url": "https://www.researchgate.net/publication/232391814_Larval_fish_assemblages_in_a_tropical_mangrove_estuary_and_adjacent_coastal_waters_Offshore-inshore_flux_of_marine_and_estuarine_species",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "unavailable",
+          "access_note": "Not inspected; see the relevance/access reason.",
+          "evidence_url": null
+        },
+        {
+          "rank": 4,
+          "title": "Role of Brackish Water in Estuaries",
+          "displayed_source": "Facebook | https://www.facebook.com › fb-answers › role-of-brack...",
+          "source_url": null,
+          "url_basis": "not_resolved",
+          "inspected": "unavailable",
+          "access_note": "Not inspected; see the relevance/access reason.",
+          "evidence_url": null
+        },
+        {
+          "rank": 5,
+          "title": "Estuarine habitats - NSW Department of Primary Industries",
+          "displayed_source": "NSW Department of Primary Industries | https://www.dpird.nsw.gov.au › habitat › aquatic-habitats",
+          "source_url": "https://www.dpird.nsw.gov.au/fishing/habitat/aquatic-habitats/estuarine",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        }
+      ]
+    },
+    {
+      "case_id": "g11",
+      "query": "electric electrogenic freshwater fish species",
+      "search_url": "https://www.google.com/search?q=electric%20electrogenic%20freshwater%20fish%20species&udm=web&hl=en",
+      "observed_at": "2026-12-01T10:27:49.200Z",
+      "signed_out": true,
+      "displayed_location": "Netherlands",
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Electrogenic Freshwater Fishes",
+          "displayed_source": "WetWebMedia | http://www.wetwebmedia.com › FWSubWebIndex › elec...",
+          "source_url": "https://www.wetwebmedia.com/FWSubWebIndex/electrogenicfishes.htm",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        },
+        {
+          "rank": 2,
+          "title": "Electric fish",
+          "displayed_source": "ScienceDirect.com | https://www.sciencedirect.com › science › article › pii",
+          "source_url": null,
+          "url_basis": "not_resolved",
+          "inspected": "unavailable",
+          "access_note": "Not inspected; see the relevance/access reason.",
+          "evidence_url": null
+        },
+        {
+          "rank": 3,
+          "title": "Electric Field Electric Fish E",
+          "displayed_source": "Universität Regensburg | https://epub.uni-regensburg.de › epub_87_2",
+          "source_url": null,
+          "url_basis": "not_resolved",
+          "inspected": "unavailable",
+          "access_note": "Not inspected; see the relevance/access reason.",
+          "evidence_url": null
+        },
+        {
+          "rank": 4,
+          "title": "Electrical fishes: putting a spark into fishkeeping",
+          "displayed_source": "TFH Magazine | https://www.tfhmagazine.com › articles › freshwater",
+          "source_url": "https://www.tfhmagazine.com/articles/freshwater/electrical-fishes-putting-a-spark-into-fishkeeping-full-article",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        },
+        {
+          "rank": 5,
+          "title": "Electric Fish | Springer Nature Link",
+          "displayed_source": "Springer Nature Link | https://link.springer.com › rwe",
+          "source_url": null,
+          "url_basis": "not_resolved",
+          "inspected": "unavailable",
+          "access_note": "Not inspected; see the relevance/access reason.",
+          "evidence_url": null
+        }
+      ]
+    },
+    {
+      "case_id": "g12",
+      "query": "deep sea marine bathypelagic fish species",
+      "search_url": "https://www.google.com/search?q=deep%20sea%20marine%20bathypelagic%20fish%20species&udm=web&hl=en",
+      "observed_at": "2026-12-01T10:28:33.976Z",
+      "signed_out": true,
+      "displayed_location": "Netherlands",
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Deep-sea fish",
+          "displayed_source": "Wikipedia | https://en.wikipedia.org › wiki › Deep-sea_fish",
+          "source_url": "https://en.wikipedia.org/wiki/Deep-sea_fish",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "body",
+          "access_note": "Body/body sections inspected.",
+          "evidence_url": null
+        },
+        {
+          "rank": 2,
+          "title": "c3. deepwater fisheries",
+          "displayed_source": "Food and Agriculture Organization | https://www.fao.org › ...",
+          "source_url": "https://www.fao.org/4/y5852e/y5852e09.htm",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        },
+        {
+          "rank": 3,
+          "title": "Fisheries :: Capture Fish",
+          "displayed_source": "TNAU Agritech Portal | https://agritech.tnau.ac.in › fishery › fish_marine_deepsea",
+          "source_url": "https://agritech.tnau.ac.in/fishery/fish_marine_deepsea.html",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "body",
+          "access_note": "Body/body sections inspected.",
+          "evidence_url": null
+        },
+        {
+          "rank": 4,
+          "title": "Fishes of the Midnight Zone",
+          "displayed_source": "NOAA Ocean Exploration (.gov) | https://oceanexplorer.noaa.gov › expedition-feature",
+          "source_url": "https://oceanexplorer.noaa.gov/expedition-feature/19biolum-background-midnight-zone/",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        },
+        {
+          "rank": 5,
+          "title": "The nocturnal distribution of deep-pelagic fish on the ...",
+          "displayed_source": "HAL.science | https://hal.science › hal-04204091 › document",
+          "source_url": "https://hal.science/hal-04204091/document",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "unavailable",
+          "access_note": "Not inspected; see the relevance/access reason.",
+          "evidence_url": null
+        }
+      ]
+    },
+    {
+      "case_id": "g13",
+      "query": "air breathing freshwater fish Amazon South America",
+      "search_url": "https://www.google.com/search?q=air%20breathing%20freshwater%20fish%20Amazon%20South%20America&udm=web&hl=en",
+      "observed_at": "2026-12-01T10:28:34.545Z",
+      "signed_out": true,
+      "displayed_location": "Netherlands",
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Arapaima",
+          "displayed_source": "Wikipedia | https://en.wikipedia.org › wiki › Arapaima",
+          "source_url": "https://en.wikipedia.org/wiki/Arapaima",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "body",
+          "access_note": "Body/body sections inspected.",
+          "evidence_url": null
+        },
+        {
+          "rank": 2,
+          "title": "Arapaima: giant air-breathing fish of the Amazon",
+          "displayed_source": "Facebook | https://www.facebook.com › wildlifelove › posts",
+          "source_url": null,
+          "url_basis": "not_resolved",
+          "inspected": "unavailable",
+          "access_note": "Not inspected; see the relevance/access reason.",
+          "evidence_url": null
+        },
+        {
+          "rank": 3,
+          "title": "Arapaima, facts and photos",
+          "displayed_source": "National Geographic | https://www.nationalgeographic.com › animals › fish",
+          "source_url": "https://www.nationalgeographic.com/animals/fish/facts/arapaima",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        },
+        {
+          "rank": 4,
+          "title": "Air-breathing giant from black water. 🇨🇴🌳",
+          "displayed_source": "Facebook · 𝙱𝚘𝚔𝚔𝚞𝚔",
+          "source_url": null,
+          "url_basis": "not_resolved",
+          "inspected": "unavailable",
+          "access_note": "Not inspected; see the relevance/access reason.",
+          "evidence_url": null
+        },
+        {
+          "rank": 5,
+          "title": "Pirarucu: Amazon's giant air-breathing fish in poachers' ...",
+          "displayed_source": "France 24 | https://www.france24.com › Home › Live news",
+          "source_url": null,
+          "url_basis": "not_resolved",
+          "inspected": "unavailable",
+          "access_note": "Not inspected; see the relevance/access reason.",
+          "evidence_url": null
+        }
+      ]
+    },
+    {
+      "case_id": "g14",
+      "query": "endemic restricted fish species Madagascar Sulawesi",
+      "search_url": "https://www.google.com/search?q=endemic%20restricted%20fish%20species%20Madagascar%20Sulawesi&udm=web&hl=en",
+      "observed_at": "2026-12-01T10:28:35.368Z",
+      "signed_out": true,
+      "displayed_location": "Netherlands",
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Endemic freshwater fish of Sulawesi",
+          "displayed_source": "Sulawesi Keepers | https://sulawesikeepers.org › Blog Posts",
+          "source_url": "https://sulawesikeepers.org/endemic-freshwater-fish-of-sulawesi/",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        },
+        {
+          "rank": 2,
+          "title": "Review of threatened Malagasy freshwater fishes in zoos and ...",
+          "displayed_source": "National Institutes of Health (NIH) | (.gov) | https://pmc.ncbi.nlm.nih.gov › articles › PMC9299897",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9299897/",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "body",
+          "access_note": "Body/body sections inspected.",
+          "evidence_url": null
+        },
+        {
+          "rank": 3,
+          "title": "Red list assessment of Madagascar's freshwater fishes",
+          "displayed_source": "International Union for Conservation of Nature | IUCN | https://portals.iucn.org › files › Rep-2004-032",
+          "source_url": "https://portals.iucn.org/library/sites/library/files/documents/Rep-2004-032.pdf",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        },
+        {
+          "rank": 4,
+          "title": "Sulawesi stream fish communities depend on connectivity ...",
+          "displayed_source": "ResearchGate | https://www.researchgate.net › publication › 38480671...",
+          "source_url": "https://www.researchgate.net/publication/384806716_Sulawesi_stream_fish_communities_depend_on_connectivity_and_habitat_diversity",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "body",
+          "access_note": "Body/body sections inspected.",
+          "evidence_url": null
+        },
+        {
+          "rank": 5,
+          "title": "Antwerp University Researcher Explores the Evolution of ...",
+          "displayed_source": "Hasanuddin University | https://portal.pasca.unhas.ac.id › post › show › antwerp...",
+          "source_url": null,
+          "url_basis": "not_resolved",
+          "inspected": "unavailable",
+          "access_note": "Not inspected; see the relevance/access reason.",
+          "evidence_url": null
+        }
+      ]
+    },
+    {
+      "case_id": "g15",
+      "query": "freshwater fish spawning reproduction flooding floodplain",
+      "search_url": "https://www.google.com/search?q=freshwater%20fish%20spawning%20reproduction%20flooding%20floodplain&udm=web&hl=en",
+      "observed_at": "2026-12-01T10:28:42.450Z",
+      "signed_out": true,
+      "displayed_location": "Netherlands",
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Fish spawning in a large temperate floodplain",
+          "displayed_source": "Wageningen University & Research | WUR | https://research.wur.nl › publications › fish-spawning-in-...",
+          "source_url": "https://research.wur.nl/en/publications/fish-spawning-in-a-large-temperate-floodplain-the-role-of-floodin/",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "abstract",
+          "access_note": "Public abstract/preview only.",
+          "evidence_url": null
+        },
+        {
+          "rank": 2,
+          "title": "3. Floodplain River Fish",
+          "displayed_source": "Food and Agriculture Organization | https://www.fao.org › ...",
+          "source_url": "https://www.fao.org/4/x1358e/X1358E03.htm",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "body",
+          "access_note": "Body/body sections inspected.",
+          "evidence_url": null
+        },
+        {
+          "rank": 3,
+          "title": "Freshwater fish biodiversity restoration in floodplain rivers ...",
+          "displayed_source": "ScienceDirect.com | https://www.sciencedirect.com › science › article › pii",
+          "source_url": "https://www.sciencedirect.com/science/article/pii/S0048969722036063",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "abstract",
+          "access_note": "Public abstract/preview only.",
+          "evidence_url": null
+        },
+        {
+          "rank": 4,
+          "title": "(PDF) River flooding and reproduction of migratory fish ...",
+          "displayed_source": "ResearchGate | https://www.researchgate.net › publication › 23007140...",
+          "source_url": "https://www.researchgate.net/publication/230071406_River_flooding_and_reproduction_of_migratory_fish_species_in_the_Magdalena_River_basin_Colombia",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "body",
+          "access_note": "Body/body sections inspected.",
+          "evidence_url": null
+        },
+        {
+          "rank": 5,
+          "title": "Influence of the flood regime on the reproduction of fish ...",
+          "displayed_source": "Universidade Estadual de Maringá | https://ftp.nupelia.uem.br › users › 197-RRA-Bailly",
+          "source_url": "https://ftp.nupelia.uem.br/users/agostinhoaa/publications/197-RRA-Bailly.pdf",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "body",
+          "access_note": "Body/body sections inspected.",
+          "evidence_url": null
+        }
+      ]
+    },
+    {
+      "case_id": "g16",
+      "query": "parasitic fish species gills blood feeding",
+      "search_url": "https://www.google.com/search?q=parasitic%20fish%20species%20gills%20blood%20feeding&udm=web&hl=en",
+      "observed_at": "2026-12-01T10:28:42.871Z",
+      "signed_out": true,
+      "displayed_location": "Netherlands",
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Gill parasites of Schizocypris altidorsalis (Pisces",
+          "displayed_source": "ConnectSci | https://connectsci.au › Mar Freshwater Res",
+          "source_url": "https://connectsci.au/mf/article/75/6/MF23251/61165/Gill-parasites-of-Schizocypris-altidorsalis-Pisces",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        },
+        {
+          "rank": 2,
+          "title": "Hooked on fish blood: the reliance of a gill parasite on ...",
+          "displayed_source": "royalsocietypublishing.org | https://royalsocietypublishing.org › ... › Research articles",
+          "source_url": "https://royalsocietypublishing.org/doi/10.1098/rspb.2024.1611",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "abstract",
+          "access_note": "Public abstract/preview only. The same publisher article abstract was read in its PDF; direct HTML returned 403.",
+          "evidence_url": "https://royalsocietypublishing.org/rspb/article-pdf/doi/10.1098/rspb.2024.1611/1265735/rspb.2024.1611.pdf"
+        },
+        {
+          "rank": 3,
+          "title": "Parasitic Diseases of Fish - Exotic and Laboratory Animals",
+          "displayed_source": "Merck Veterinary Manual | https://www.merckvetmanual.com › ... › Aquarium Fish",
+          "source_url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/aquarium-fish/parasitic-diseases-of-fish",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        },
+        {
+          "rank": 4,
+          "title": "Host gill attachment causes blood-feeding by the salmon ...",
+          "displayed_source": "National Institutes of Health (NIH) | (.gov) | https://pmc.ncbi.nlm.nih.gov › articles › PMC7201535",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7201535/",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "unavailable",
+          "access_note": "Not inspected; see the relevance/access reason.",
+          "evidence_url": null
+        },
+        {
+          "rank": 5,
+          "title": "Dissecting the Parasite That Turns Fish into Zombies",
+          "displayed_source": "YouTube · Fishy Science",
+          "source_url": null,
+          "url_basis": "not_resolved",
+          "inspected": "unavailable",
+          "access_note": "Not inspected; see the relevance/access reason.",
+          "evidence_url": null
+        }
+      ]
+    },
+    {
+      "case_id": "g17",
+      "query": "anadromous catadromous fish migration species",
+      "search_url": "https://www.google.com/search?q=anadromous%20catadromous%20fish%20migration%20species&udm=web&hl=en",
+      "observed_at": "2026-12-01T10:28:43.291Z",
+      "signed_out": true,
+      "displayed_location": "Netherlands",
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Fish migration",
+          "displayed_source": "Wikipedia | https://en.wikipedia.org › wiki › Fish_migration",
+          "source_url": "https://en.wikipedia.org/wiki/Fish_migration",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "body",
+          "access_note": "Body/body sections inspected.",
+          "evidence_url": null
+        },
+        {
+          "rank": 2,
+          "title": "Understanding catadromous and anadromous fish migration",
+          "displayed_source": "Facebook · Freshwater Conservation Canada",
+          "source_url": null,
+          "url_basis": "not_resolved",
+          "inspected": "unavailable",
+          "access_note": "Not inspected; see the relevance/access reason.",
+          "evidence_url": null
+        },
+        {
+          "rank": 3,
+          "title": "Anadromous Fish | Definition, Examples & Migration - Lesson",
+          "displayed_source": "Study.com | https://study.com › ... › Life Science: Middle School",
+          "source_url": "https://study.com/academy/lesson/anadromous-fish-definition-species-migration.html",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        },
+        {
+          "rank": 4,
+          "title": "Life History Strategies in Freshwater Migratory Fishes",
+          "displayed_source": "Nature | https://www.nature.com › nature-index › topics › life-hi...",
+          "source_url": "https://www.nature.com/nature-index/topics/l4/life-history-strategies-in-freshwater-migratory-fishes",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "body",
+          "access_note": "Body/body sections inspected.",
+          "evidence_url": null
+        },
+        {
+          "rank": 5,
+          "title": "Habitat Matters: Fish Passage",
+          "displayed_source": "NOAA Fisheries (.gov) | https://www.fisheries.noaa.gov › feature-story › habitat-...",
+          "source_url": "https://www.fisheries.noaa.gov/feature-story/habitat-matters-fish-passage",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        }
+      ]
+    },
+    {
+      "case_id": "g18",
+      "query": "polar marine fish Arctic Antarctic cold water species",
+      "search_url": "https://www.google.com/search?q=polar%20marine%20fish%20Arctic%20Antarctic%20cold%20water%20species&udm=web&hl=en",
+      "observed_at": "2026-12-01T10:28:47.761Z",
+      "signed_out": true,
+      "displayed_location": "Netherlands",
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Under the ice: the Polar cod in a rapidly changing ocean",
+          "displayed_source": "Wageningen University & Research | WUR | https://www.wur.nl › ... › Marine research",
+          "source_url": "https://www.wur.nl/en/research/marine/under-ice-polar-cod-rapidly-changing-ocean",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        },
+        {
+          "rank": 2,
+          "title": "The Arctic and The Antarctic - Smithsonian Ocean Portal",
+          "displayed_source": "Smithsonian Ocean | https://ocean.si.edu › ecosystems › poles › arctic-and-ant...",
+          "source_url": "https://ocean.si.edu/ecosystems/poles/arctic-and-antarctic",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "body",
+          "access_note": "Body/body sections inspected.",
+          "evidence_url": null
+        },
+        {
+          "rank": 3,
+          "title": "The most important fish species in the Arctic and Antarctic.",
+          "displayed_source": "Meereisportal | https://www.meereisportal.de › sea-ice-organisms › fishes",
+          "source_url": "https://www.meereisportal.de/en/learn-more/sea-ice-biology/sea-ice-organisms/fishes",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        },
+        {
+          "rank": 4,
+          "title": "The promise and perils of Antarctic fishes - PMC - NIH",
+          "displayed_source": "National Institutes of Health (NIH) | (.gov) | https://pmc.ncbi.nlm.nih.gov › articles › PMC3537155",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3537155/",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        },
+        {
+          "rank": 5,
+          "title": "Another day, another fun Ocean fact. Fish in the polar ...",
+          "displayed_source": "Facebook · Ocean Generation",
+          "source_url": null,
+          "url_basis": "not_resolved",
+          "inspected": "unavailable",
+          "access_note": "Not inspected; see the relevance/access reason.",
+          "evidence_url": null
+        }
+      ]
+    },
+    {
+      "case_id": "g19",
+      "query": "introduced invasive freshwater fish Europe America species",
+      "search_url": "https://www.google.com/search?q=introduced%20invasive%20freshwater%20fish%20Europe%20America%20species&udm=web&hl=en",
+      "observed_at": "2026-12-01T10:28:48.208Z",
+      "signed_out": true,
+      "displayed_location": "Netherlands",
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Alien Freshwater Fishes of Europe | Springer Nature Link",
+          "displayed_source": "Springer Nature Link | https://link.springer.com › chapter",
+          "source_url": "https://link.springer.com/chapter/10.1007/978-94-015-9956-6_17",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "abstract",
+          "access_note": "Public abstract/preview only.",
+          "evidence_url": null
+        },
+        {
+          "rank": 2,
+          "title": "Identification of non-native freshwater fishes in Europe",
+          "displayed_source": "coe.int | https://rm.coe.int › ...",
+          "source_url": "https://rm.coe.int/090000168074694c",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "body",
+          "access_note": "Body/body sections inspected.",
+          "evidence_url": null
+        },
+        {
+          "rank": 3,
+          "title": "Invasive fish in Catalonia show need for updated ...",
+          "displayed_source": "europa.eu | https://environment.ec.europa.eu › Home › News",
+          "source_url": "https://environment.ec.europa.eu/news/invasive-fish-catalonia-show-need-updated-management-protocol-biological-invasion-prevention-2023-07-27_en",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot.",
+          "evidence_url": null
+        },
+        {
+          "rank": 4,
+          "title": "The most invasive species from Europe and Asia",
+          "displayed_source": "YouTube · Wild About Fish",
+          "source_url": null,
+          "url_basis": "not_resolved",
+          "inspected": "unavailable",
+          "access_note": "Not inspected; see the relevance/access reason.",
+          "evidence_url": null
+        },
+        {
+          "rank": 5,
+          "title": "Freshwater fish invasions: A comprehensive review",
+          "displayed_source": "HAL.science | https://hal.science › file › MS_REVIEW_HAL",
+          "source_url": null,
+          "url_basis": "not_resolved",
+          "inspected": "unavailable",
+          "access_note": "Not inspected; see the relevance/access reason.",
+          "evidence_url": null
+        }
+      ]
+    },
+    {
+      "case_id": "g20",
+      "query": "fish species sex change sexual dimorphism male female",
+      "search_url": "https://www.google.com/search?q=fish%20species%20sex%20change%20sexual%20dimorphism%20male%20female&udm=web&hl=en",
+      "observed_at": "2026-12-01T10:28:48.738Z",
+      "signed_out": true,
+      "displayed_location": "Netherlands",
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Sexual dimorphism",
+          "displayed_source": "Wikipedia | https://en.wikipedia.org › wiki › Sexual_dimorphism",
+          "source_url": "https://en.wikipedia.org/wiki/Sexual_dimorphism",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "body",
+          "access_note": "Body/body sections inspected.",
+          "evidence_url": null
+        },
+        {
+          "rank": 2,
+          "title": "Plasticity of brain sexual dimorphism as revealed by sex ...",
+          "displayed_source": "National Institutes of Health (NIH) | (.gov) | https://pubmed.ncbi.nlm.nih.gov › ...",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/40816151/",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "abstract",
+          "access_note": "Public abstract/preview only.",
+          "evidence_url": null
+        },
+        {
+          "rank": 3,
+          "title": "Plasticity of brain sexual dimorphism as revealed by sex ...",
+          "displayed_source": "ScienceDirect.com | https://www.sciencedirect.com › article › abs › pii",
+          "source_url": "https://www.sciencedirect.com/science/article/abs/pii/S0959438825001254",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "indexed_extract",
+          "access_note": "Substantive indexed source text; no live-page snapshot. The indexed publisher PII route supplied the introduction; direct abstract-route loading returned 403.",
+          "evidence_url": "https://www.sciencedirect.com/science/article/pii/S0959438825001254"
+        },
+        {
+          "rank": 4,
+          "title": "Gender Reveal: Fish",
+          "displayed_source": "Greater Cleveland Aquarium | https://www.greaterclevelandaquarium.com › gender-re...",
+          "source_url": "https://www.greaterclevelandaquarium.com/gender-reveal-fish/",
+          "url_basis": "matched_title_and_publisher",
+          "inspected": "body",
+          "access_note": "Body/body sections inspected.",
+          "evidence_url": null
+        },
+        {
+          "rank": 5,
+          "title": "Fish with sexual dimorphism male vs female examples",
+          "displayed_source": "Facebook · Food Adventure",
+          "source_url": null,
+          "url_basis": "not_resolved",
+          "inspected": "unavailable",
+          "access_note": "Not inspected; see the relevance/access reason.",
+          "evidence_url": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "observed_on": "2026-12-01",
+  "description": "Twenty English thematic information needs fixed before collecting the new Google results. The local query is the existing benchmark expression; the Google query expresses the same intent in ordinary English. The first five organic Web results are compared with the first five enriched Lucene species documents. These are exploratory cross-corpus, result-item judgments, not a held-out or corpus-controlled ranking experiment.",
+  "top_k": 5,
+  "google_mode": "Web (udm=web), hl=en; signed-in state and displayed location recorded during collection.",
+  "rubric": {
+    "2": "Fully answers: the inspected result supplies at least one named fish satisfying every stated condition, with facts about the same species. A multi-species page may qualify.",
+    "1": "Partially answers: inspected content supplies some of the requested fish facts, but not every condition.",
+    "0": "Does not answer: inspected content is off topic or contradicts the required conditions.",
+    "unverified": "Landing content was not available for inspection; do not silently assign zero. Record a strict lower/upper metric bound and the access reason."
+  },
+  "metrics": "P@5 uses grade 2 as fully answering; missing retrieval slots count zero. Unverified results produce lower/upper bounds. Hit@5 records at least one fully answering result, also with bounds. Graded pooled nDCG@5 uses gain 2^grade-1 and the ideal ordering of the distinct result items pooled from both systems; it is calculated only for cases whose entire pool is inspected. Its aggregate is explicitly conditional on that complete-case subset. No corpus-complete relevance set, recall, independent expert assessment or general superiority claim is made.",
+  "cases": [
+    {
+      "id": "g01",
+      "benchmark_case_id": "d1",
+      "question": "Which marine fish descriptions refer to the tropical or subtropical Western Pacific?",
+      "local_query": "marine \"Western Pacific\" (tropical OR subtropical) -freshwater",
+      "google_query": "tropical subtropical marine fish Western Pacific not freshwater",
+      "criterion": "The page identifies at least one marine fish occurring in the western Pacific and explicitly describes tropical/subtropical climate or range. The qualifying fish must not be described as a freshwater fish. A common name or bibliography term alone is insufficient."
+    },
+    {
+      "id": "g02",
+      "benchmark_case_id": "d2",
+      "question": "Which freshwater fish descriptions mention threatened species in the Mekong or Chao Phraya basins?",
+      "local_query": "freshwater (Mekong OR \"Chao Phraya\") (Endangered OR Vulnerable)",
+      "google_query": "endangered vulnerable freshwater fish Mekong or Chao Phraya river",
+      "criterion": "The page identifies a freshwater fish of the Mekong or Chao Phraya basin and gives a threatened conservation assessment (CR, EN or VU). Vulnerable used generically or a threat to an unrelated species is insufficient."
+    },
+    {
+      "id": "g03",
+      "benchmark_case_id": "d3",
+      "question": "Which marine descriptions combine reef habitats with crustacean or mollusk feeding terms?",
+      "local_query": "marine (\"coral reefs\" OR \"rocky reefs\") (crustaceans OR mollusks OR molluscs)",
+      "google_query": "marine coral rocky reef fish eat crustaceans molluscs",
+      "criterion": "The same named marine fish inhabits coral or rocky reefs and feeds on crustaceans or mollusks. Merely using shells as shelter does not satisfy the feeding condition."
+    },
+    {
+      "id": "g04",
+      "benchmark_case_id": "d4",
+      "question": "Which freshwater fish descriptions connect cave habitats with blindness?",
+      "local_query": "freshwater (cave OR caves OR subterranean) (blind OR eyeless)",
+      "google_query": "blind eyeless freshwater cave fish",
+      "criterion": "The page identifies a freshwater cave/subterranean fish with absent eyes or blindness. Another blind organism mentioned in a comparison is insufficient."
+    },
+    {
+      "id": "g05",
+      "benchmark_case_id": "d5",
+      "question": "Which freshwater fish descriptions mention migration in Europe or the Danube without marine references?",
+      "local_query": "freshwater (migratory OR potamodromous) (Europe OR Danube) -marine",
+      "google_query": "freshwater migratory fish Europe Danube potamodromous",
+      "criterion": "The page identifies a freshwater fish in Europe or the Danube with potamodromy or explicit spawning/seasonal migration; the qualifying fish is not classified as marine. Merely non-migratory does not qualify."
+    },
+    {
+      "id": "g06",
+      "benchmark_case_id": "d19",
+      "question": "Combine ocean and water-column vocabulary.",
+      "local_query": "(pelagic OR benthopelagic) (Atlantic OR Pacific)",
+      "google_query": "Atlantic Pacific pelagic benthopelagic fish species",
+      "criterion": "The page identifies a fish with pelagic or benthopelagic habitat and Atlantic or Pacific distribution. A generic ocean article without a qualifying named fish is partial at best."
+    },
+    {
+      "id": "g07",
+      "benchmark_case_id": "d20",
+      "question": "Explore plankton and early life stages.",
+      "local_query": "(plankton OR zooplankton) (juveniles OR larvae)",
+      "google_query": "fish larvae juveniles feed on plankton zooplankton",
+      "criterion": "The page identifies a fish species whose larvae or juveniles feed on plankton/zooplankton. A page about planktonic fish eggs with no feeding relationship is insufficient."
+    },
+    {
+      "id": "g08",
+      "benchmark_case_id": "d22",
+      "question": "Combine freshwater occurrence, region and feeding vocabulary.",
+      "local_query": "freshwater (Asia OR Africa) (omnivorous OR herbivorous)",
+      "google_query": "omnivorous herbivorous freshwater fish Asia Africa",
+      "criterion": "The page identifies a freshwater fish native to Asia or Africa with an explicitly omnivorous or herbivorous diet. A list of aquarium animals without origin/diet support is partial."
+    },
+    {
+      "id": "g09",
+      "benchmark_case_id": "d23",
+      "question": "Combine marine occurrence, activity and prey vocabulary.",
+      "local_query": "marine (nocturnal OR night) (shrimps OR crabs)",
+      "google_query": "nocturnal marine fish feed on shrimps crabs",
+      "criterion": "The page identifies a marine fish active at night and explicitly feeding on shrimps or crabs. All conditions must concern the same species."
+    },
+    {
+      "id": "g10",
+      "benchmark_case_id": "d24",
+      "question": "Explore brackish and coastal habitat vocabulary.",
+      "local_query": "brackish (mangroves OR estuaries)",
+      "google_query": "brackish fish mangroves estuaries species",
+      "criterion": "The page identifies a fish occurring in brackish water and mangrove or estuarine habitat. Generic wetland discussion with no named fish is partial at best."
+    },
+    {
+      "id": "g11",
+      "benchmark_case_id": "d25",
+      "question": "Explore electric freshwater species.",
+      "local_query": "freshwater (electric OR electrogenic)",
+      "google_query": "electric electrogenic freshwater fish species",
+      "criterion": "The page identifies a freshwater fish producing an electric discharge or electric field. Electric fishing equipment or electric signals produced only by another organism do not qualify."
+    },
+    {
+      "id": "g12",
+      "benchmark_case_id": "d26",
+      "question": "Explore deep marine habitats.",
+      "local_query": "marine (deepwater OR bathypelagic)",
+      "google_query": "deep sea marine bathypelagic fish species",
+      "criterion": "The page identifies a marine fish with deep-water or bathypelagic habitat. A general deep-ocean page without a qualifying named fish is partial."
+    },
+    {
+      "id": "g13",
+      "benchmark_case_id": "d27",
+      "question": "Combine region with alternative spellings of air breathing.",
+      "local_query": "freshwater (\"South America\" OR Amazon) (\"air breathing\" OR \"air-breathing\")",
+      "google_query": "air breathing freshwater fish Amazon South America",
+      "criterion": "The page identifies an air-breathing freshwater fish of the Amazon or South America. Surface feeding or aquatic gill breathing alone is insufficient."
+    },
+    {
+      "id": "g14",
+      "benchmark_case_id": "d29",
+      "question": "Explore restricted ranges on two islands.",
+      "local_query": "(endemic OR restricted) (Madagascar OR Sulawesi)",
+      "google_query": "endemic restricted fish species Madagascar Sulawesi",
+      "criterion": "The page identifies a fish endemic to, or naturally restricted to, Madagascar or Sulawesi. Merely introduced there or endemic to an unrelated island does not qualify."
+    },
+    {
+      "id": "g15",
+      "benchmark_case_id": "d30",
+      "question": "Explore reproduction associated with flooding.",
+      "local_query": "freshwater (spawning OR reproduction) (flood OR flooding)",
+      "google_query": "freshwater fish spawning reproduction flooding floodplain",
+      "criterion": "The page identifies a freshwater fish whose spawning/reproduction is associated with flooding or floodplain inundation. Flood damage unrelated to breeding is insufficient."
+    },
+    {
+      "id": "g16",
+      "benchmark_case_id": "d31",
+      "question": "Explore parasitic feeding and attachment vocabulary.",
+      "local_query": "(parasite OR parasitic) (gills OR blood)",
+      "google_query": "parasitic fish species gills blood feeding",
+      "criterion": "The page identifies a fish species that itself parasitises other organisms at the gills or by feeding on blood. Worms, crustaceans and other parasites of fish do not satisfy the fish-species target."
+    },
+    {
+      "id": "g17",
+      "benchmark_case_id": "d32",
+      "question": "Explore diadromous migration vocabulary.",
+      "local_query": "(anadromous OR catadromous) (migration OR migratory)",
+      "google_query": "anadromous catadromous fish migration species",
+      "criterion": "The page identifies a fish with anadromous or catadromous migration between freshwater and the sea. Definitions alone without a named example are partial."
+    },
+    {
+      "id": "g18",
+      "benchmark_case_id": "d34",
+      "question": "Explore polar marine descriptions.",
+      "local_query": "marine (Arctic OR Antarctic) (cold OR polar)",
+      "google_query": "polar marine fish Arctic Antarctic cold water species",
+      "criterion": "The page identifies a marine fish occurring in Arctic or Antarctic cold/polar waters. A species adapted only to a temperate region does not qualify."
+    },
+    {
+      "id": "g19",
+      "benchmark_case_id": "d35",
+      "question": "Explore introductions of freshwater species.",
+      "local_query": "freshwater (invasive OR introduced) (Europe OR America)",
+      "google_query": "introduced invasive freshwater fish Europe America species",
+      "criterion": "The page identifies a freshwater fish introduced or invasive in Europe or the Americas. A native-only occurrence or an invasive invertebrate does not qualify."
+    },
+    {
+      "id": "g20",
+      "benchmark_case_id": "d36",
+      "question": "Explore reproduction and sex-related descriptions.",
+      "local_query": "(\"sexual dimorphism\" OR \"sex change\") (male OR female)",
+      "google_query": "fish species sex change sexual dimorphism male female",
+      "criterion": "The page identifies a fish species with sex change or explicit sexual dimorphism. Ordinary mention of males/females without a stated difference does not qualify."
+    }
+  ]
+}

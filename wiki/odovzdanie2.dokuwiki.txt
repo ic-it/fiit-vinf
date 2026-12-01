@@ -378,6 +378,70 @@ uv run vinf evaluate report
 
 Corpus and benchmark commands require the full saved inputs. Report reproduction uses the frozen census, ranked lists, projected source attributes and compressed per-target lookup observations; it recomputes reference sets without the full corpus or JVM after dependency installation.
 
+===== Twenty thematic Google comparisons =====
+
+Twenty English thematic information needs fixed before collecting the new Google results. The local query is the existing benchmark expression; the Google query expresses the same intent in ordinary English. The first five organic Web results are compared with the first five enriched Lucene species documents. These are exploratory cross-corpus, result-item judgments, not a held-out or corpus-controlled ranking experiment.
+
+All twenty Google Web result pages were observed signed out on 1 December 2026 using English keyword formulations, with Netherlands shown in the footer. The first five organic Web results were captured in order before grading, excluding navigation and related-search links. Opaque Google redirect/session URLs are omitted. Source URLs were either observed as browser landing URLs or matched separately by exact title and publisher; url_basis distinguishes them. Source readers/indexed extracts/public abstracts were used where specified. A matching paper abstract in a publisher PDF is identified separately as evidence_url. Rank order was never taken from those source lookups, and inaccessible ranked items were not replaced with different results. Social/video items not inspected remain unverified; this does not assert that login is universally required. This is a dated observation, not an external search API benchmark.
+
+Google received English keyword formulations, not our Boolean expressions. Both query forms are listed in the full report. These formulations were fixed once and were not tuned against Google results. Collection used Web mode (udm=web, hl=en); all 20 pages were observed signed out with Netherlands displayed in the footer. This setting is an observation, not a guarantee of geographic neutrality or repeatable live rankings.
+
+The information needs ask for named fish examples. Google returns web pages, sometimes covering many species; a local result is one combined FishBase/accepted-Wikipedia species document. A multi-species web page can fully qualify. The two corpora, document units, query syntax and inspection depth differ, so this is a task-usefulness comparison, not a controlled ranking contest.
+
+One explicit, non-blind, evidence-based grading pass over the frozen top-five lists using the prewritten criteria: 2 fully supported, 1 partially supported, 0 off topic/contradicted, null not inspected. Native judgments use the saved combined FishBase/accepted-Wikipedia evidence, not live facts. The first five cases reuse the previously assessed source reasons where the same criterion and species recur; the other fifteen extend the assessed workload. All native result records were inspected. Generic group names, bibliography-only matches and unconfirmed presumptions are partial when they do not establish the requested species fact; a clear contradiction is zero. These labels are reviewable project judgments, not independent expert ground truth or held-out relevance judgments. Website claims were assessed for task usefulness, not independently validated as biological truth.
+
+^ Grade ^ Meaning ^
+| 2 | Fully answers: the inspected result supplies at least one named fish satisfying every stated condition, with facts about the same species. A multi-species page may qualify. |
+| 1 | Partially answers: inspected content supplies some of the requested fish facts, but not every condition. |
+| 0 | Does not answer: inspected content is off topic or contradicts the required conditions. |
+| unverified | Landing content was not available for inspection; do not silently assign zero. Record a strict lower/upper metric bound and the access reason. |
+
+P@5 uses grade 2 as fully answering; missing retrieval slots count zero. Unverified results produce lower/upper bounds. Hit@5 records at least one fully answering result, also with bounds. Graded pooled nDCG@5 uses gain 2^grade-1 and the ideal ordering of the distinct result items pooled from both systems; it is calculated only for cases whose entire pool is inspected. Its aggregate is explicitly conditional on that complete-case subset. No corpus-complete relevance set, recall, independent expert assessment or general superiority claim is made.
+
+Google content inspection: 21 page bodies/body sections, 11 public abstracts/previews, 38 substantive indexed extracts and 30 unverified items. All 100 native result positions were assessed against saved source packets (97 distinct species). Source URL provenance distinguishes actual browser landings from later title/publisher matches; the latter are not redirect traces. Full copyrighted web pages and opaque session links are not redistributed.
+
+Partial grades describe the inspected evidence. An abstract or extract may omit useful facts from the complete publication. The intervals below vary only the unverified items; they are not bounds on the relevance of every unread paragraph or on future Google results. Access restrictions were not bypassed. The assessment is one non-blind project pass, without independent expert labels or agreement statistics.
+
+^ System, all 20 needs ^ Fully answers ^ Partial ^ Does not answer ^ Unverified ^ Macro P@5 lower–upper ^ Hit@5 lower–upper ^
+| Lucene enriched | 81 | 17 | 2 | 0 | 0.81 | 0.95 |
+| Google Web | 44 | 22 | 4 | 30 | 0.44–0.74 | 0.85–1.00 |
+
+^ Need ^ Topic ^ Lucene P@5 ^ Google P@5 lower–upper ^ Google unverified ^
+| g01 | Which marine fish descriptions refer to the tropical or subtropical Western Pacific? | 1.00 | 0.40 | 0 |
+| g02 | Which freshwater fish descriptions mention threatened species in the Mekong or Chao Phraya basins? | 1.00 | 0.40–0.80 | 2 |
+| g03 | Which marine descriptions combine reef habitats with crustacean or mollusk feeding terms? | 1.00 | 0.40 | 0 |
+| g04 | Which freshwater fish descriptions connect cave habitats with blindness? | 1.00 | 0.60–1.00 | 2 |
+| g05 | Which freshwater fish descriptions mention migration in Europe or the Danube without marine references? | 1.00 | 0.20–0.60 | 2 |
+| g06 | Combine ocean and water-column vocabulary. | 1.00 | 0.60–0.80 | 1 |
+| g07 | Explore plankton and early life stages. | 0.40 | 0.40–0.60 | 1 |
+| g08 | Combine freshwater occurrence, region and feeding vocabulary. | 1.00 | 0.00–0.40 | 2 |
+| g09 | Combine marine occurrence, activity and prey vocabulary. | 0.80 | 0.00–0.60 | 3 |
+| g10 | Explore brackish and coastal habitat vocabulary. | 0.80 | 0.40–0.80 | 2 |
+| g11 | Explore electric freshwater species. | 0.00 | 0.40–1.00 | 3 |
+| g12 | Explore deep marine habitats. | 0.60 | 0.60–0.80 | 1 |
+| g13 | Combine region with alternative spellings of air breathing. | 0.80 | 0.40–1.00 | 3 |
+| g14 | Explore restricted ranges on two islands. | 1.00 | 0.80–1.00 | 1 |
+| g15 | Explore reproduction associated with flooding. | 0.40 | 0.60 | 0 |
+| g16 | Explore parasitic feeding and attachment vocabulary. | 0.60 | 0.00–0.40 | 2 |
+| g17 | Explore diadromous migration vocabulary. | 1.00 | 0.60–0.80 | 1 |
+| g18 | Explore polar marine descriptions. | 1.00 | 0.80–1.00 | 1 |
+| g19 | Explore introductions of freshwater species. | 0.80 | 0.60–1.00 | 2 |
+| g20 | Explore reproduction and sex-related descriptions. | 1.00 | 0.60–0.80 | 1 |
+
+Only 3 complete pools support graded pooled nDCG@5: g01, g03, g15. The pool treats the ten ranked result items as distinct documents; separate publisher/abstract URLs can describe the same paper. This metric does not measure source or species diversity. Complete-case means are conditional on this access-selected subset and must not be presented as a 20-query average:
+
+^ Complete case ^ Lucene pooled nDCG@5 ^ Google pooled nDCG@5 ^
+| g01 | 1.0000 | 0.5734 |
+| g03 | 1.0000 | 0.5339 |
+| g15 | 0.6469 | 0.6608 |
+| Conditional mean, 3 pools | 0.8823 | 0.5894 |
+
+The local weaknesses are substantive: g07 rank 1 is a plankton-tow sampling statement rather than a feeding relationship; g09 rank 4 sleeps at night; g11 returns electric-catfish identities without an explicit discharge explanation; g15 often contains flood habitat and reproduction separately; g16 rank 5 is explicitly non-parasitic. This shows why Boolean word co-occurrence is not semantic question answering. Google supplies clearer electrogenesis explanations for g11 and one more fully answering result for flood-associated reproduction (g15). Its g16 results instead often concern parasites of fish, reversing the requested role.
+
+The measurements favour the specialised local collection for some fixed entity-oriented tasks, while Google also finds useful reviews and richer explanations. They do not establish that the local system is generally better than Google. The original five name controls remain a separate identity/access check; they are not the thematic experiment. Neither the parser nor the index/ranking was changed during this comparison.
+
+[[user:icit:google_comparison|Full thematic queries, criteria, all 200 ranked judgments and source/access notes]]
+
 ===== Questions, criteria and measures =====
 
 This smaller assessed/external component complements the complete corpus and broad workload statistics above. Five established discovery queries test multi-condition fish-description retrieval on the same local corpus. Five known-item scientific-name controls compare our backends, Google and the native FishBase search form on queries each interface can express. The known-item controls are the five species examples already published in the first submission; they are easy positive checks, not a representative discovery benchmark.
@@ -576,7 +640,7 @@ Entity-linking limitations remain separate from retrieval relevance. All 5,157 a
 
 ===== Reproduction and deliverables =====
 
-The recorded complete suite passed 33 tests. The refreshed native audit checked all 9,724 FishBase records, all 5,157 Wikipedia enrichments and Lucene CheckIndex without errors. Test/audit logs are included in the evidence archive.
+The recorded complete suite passed 34 tests. The refreshed native audit checked all 9,724 FishBase records, all 5,157 Wikipedia enrichments and Lucene CheckIndex without errors. Test/audit logs are included in the evidence archive.
 
 <code bash>
 uv run vinf spark status
@@ -591,8 +655,8 @@ collect reads the full saved indexes and source snapshots, executes the fixed lo
 Frozen files: 43 query/species judgments; 49 distinct source records including name-control results. Protocol SHA-256: ''1979e47ccd55f26b02539550292ad0656388ac78433ebc2914216df62a77c186''. Evidence SHA-256: ''a4f6a1153c8a02d32d7e2f0a89d65c6e1b98ba17435fb2965c6fec72634c25a1''.
 
   * [[https://github.com/ic-it/fiit-vinf|Current GitHub repository]]
-  * {{user:icit:vinf_source_expanded_20261201.zip|Current source, documentation and tests}}
-  * {{user:icit:vinf_evaluation_expanded_20261201.zip|Evaluation snapshots, judgments, source evidence and offline example}}
+  * {{user:icit:vinf_source_google_20261201.zip|Current source, documentation and tests}}
+  * {{user:icit:vinf_evaluation_google_20261201.zip|Evaluation snapshots, judgments, source evidence and offline example}}
 
 The full raw corpus and full indexes remain local. FishBase source extracts retain their attribution and non-commercial licence; Wikipedia extracts retain their CC BY-SA attribution and revision provenance. The source-code archive excludes the full datasets and native build cache.
 

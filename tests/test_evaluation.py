@@ -1,4 +1,4 @@
-"""Two small checks for complete labels and honest top-k denominators."""
+"""Focused checks for complete labels and honest top-k denominators."""
 
 import math
 import unittest
@@ -18,6 +18,21 @@ from vinf.evaluation import (
 
 
 class EvaluationChecks(unittest.TestCase):
+    def test_thematic_unknown_bounds_and_pooled_graded_discount(self):
+        from vinf.google_evaluation import metrics
+
+        unknown = metrics("g", "web", [1, None, 0, None, 1], [1, None, 0, None, 1])
+        self.assertEqual((unknown.precision_lower, unknown.precision_upper), (0, 0.4))
+        self.assertEqual((unknown.hit_lower, unknown.hit_upper), (0, 1))
+        self.assertIsNone(unknown.pooled_ndcg)
+        known = metrics("g", "local", [1, 2], [1, 2, 2])
+        self.assertEqual(known.precision_lower, 0.2)
+        self.assertEqual(known.hit_lower, 1)
+        self.assertAlmostEqual(
+            known.pooled_ndcg,
+            (1 + 3 / math.log2(3)) / (3 + 3 / math.log2(3) + 1 / math.log2(4)),
+        )
+
     def test_structured_reference_metrics_and_exclusions(self):
         from vinf_core.records import SpeciesRecord, Taxonomy
 

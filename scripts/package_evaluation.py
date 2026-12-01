@@ -8,12 +8,18 @@ from vinf_core.files import file_hash
 from scripts.package_lucene_demo import write_sample
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "dist/vinf_evaluation_expanded_20261201.zip"
+OUTPUT = ROOT / "dist/vinf_evaluation_google_20261201.zip"
 FILES = (
     "evaluation/protocol.json",
     "evaluation/judgments.json",
     "evaluation/external.json",
     "evaluation/benchmark.json",
+    "evaluation/google-protocol.json",
+    "evaluation/google-observations.json",
+    "evaluation/google-judgments.json",
+    "reports/evaluation/google-local.json",
+    "reports/evaluation/google-local-evidence.jsonl.gz",
+    "reports/evaluation/google-metrics.json",
     "reports/evaluation/corpus.json",
     "reports/evaluation/benchmark.json",
     "reports/evaluation/reference-documents.jsonl.gz",
@@ -31,10 +37,11 @@ FILES = (
     "wiki/konzultacia5.dokuwiki.txt",
     "wiki/odovzdanie2.dokuwiki.txt",
     "wiki/consultation5-speaker-notes.txt",
+    "wiki/google-comparison.dokuwiki.txt",
 )
-README = """Expanded evaluation evidence - 1 December 2026
+README = """Expanded corpus and thematic Google evaluation - 1 December 2026
 
-Unzip vinf_source_expanded_20261201.zip into a clean directory, then extract this archive
+Unzip vinf_source_google_20261201.zip into a clean directory, then extract this archive
 into the same directory. It contains frozen results and selected source records,
 not the full crawl, full Wikipedia text corpus or full indexes.
 
@@ -52,6 +59,18 @@ from reference-documents.jsonl.gz (all 9,724 projected source records, no full t
 lookups.jsonl.gz records every scientific-name query on all three backends.
 These automatic checks do not replace independent semantic relevance judgments.
 See the reports for the separate tasks, actual outcomes and limitations.
+
+The new thematic study adds 20 Google Web observations (100 organic result items),
+20 frozen enriched Lucene top-five lists and 200 explicit graded judgments. The
+Google result order was captured before grading. Source-body/abstract/indexed-
+extract access and unresolved items are distinguished; private opaque session
+links and full copyrighted web copies are excluded. google-local-evidence.jsonl.gz
+holds the saved local species packets. google-metrics.json contains 40 metric
+rows with unverified-item bounds; pooled nDCG is only available for the three
+complete pools. google-comparison.dokuwiki.txt explains the method and every label.
+These are exploratory cross-corpus observations, not independent expert judgments
+or evidence that the local system generally outperforms Google. Reporting reads
+these explicit inputs and never conducts searches or creates relevance labels.
 
 For a separate native index/search example with four real FishBase records and
 three accepted Wikipedia links, use the lucene-demo directory:

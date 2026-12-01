@@ -876,7 +876,7 @@ Current code: https://github.com/ic-it/fiit-vinf
 ## Search evaluation and final submission
 
 The December evaluation combines a complete corpus census, a broad local workload,
-exhaustive identity controls and two smaller assessed/external tasks. Five unchanged discovery queries
+exhaustive identity controls and separately assessed local/external tasks. Five unchanged discovery queries
 compare self-written BM25, Lucene FishBase-only and enriched Lucene on the same
 9,724 identities. Explicit, evidence-based labels cover every unique species in
 the pooled top-five results. P@5 uses a fixed denominator of five; missing or
@@ -904,8 +904,8 @@ live in evaluation/protocol.json, judgments.json and external.json. A changed
 result pool requires reviewed labels before reporting.
 
 report checks the frozen hashes, evidence identities and judgment coverage, then
-writes metrics.json plus wiki/konzultacia5.dokuwiki.txt and
-wiki/odovzdanie2.dokuwiki.txt. Reporting from the included evidence snapshot works
+writes metrics.json, google-metrics.json and the consultation, second-submission
+and thematic Google text reports in wiki/. Reporting from the included evidence snapshot works
 without Java or network after dependency installation. The second-submission
 report is self-contained: architecture, dump extraction, join/conflicts, schema,
 query types, actual result tables and downloads.
@@ -952,3 +952,52 @@ hashes, source identities and ranks, recalculates classification metrics, and
 embeds the expanded text tables in both submission reports without Java or data
 corpus access. The earlier judged five-query pool and external observations remain
 separate and retain their original scope. Search ranking was not tuned to this run.
+
+### Twenty thematic Google comparisons
+
+`evaluation/google-protocol.json` fixes 20 information needs, exact local/Google
+queries and content criteria. Google receives English keyword formulations; the
+local system receives the existing Boolean benchmark queries. On 1 December 2026,
+the first five organic Web results were captured for each Google query while
+signed out, with English selected and Netherlands displayed in the footer.
+Rank order comes from that browser observation, not later source lookups.
+
+`evaluation/google-observations.json` records those 100 titles, source URL basis
+and inspection scope. Source URLs were observed directly or matched by title and
+publisher; opaque redirect/session tokens are omitted. Substantive indexed source
+extracts and public abstracts are distinguished from inspected body sections.
+Uninspected social/video items and inaccessible publications remain unverified.
+Different ranked results are never substituted to improve source availability.
+
+The enriched Lucene top-five lists are copied unchanged from the frozen 60-query
+benchmark. `evaluate google-pool` prepares `google-local.json` and a compressed
+source-evidence subset from the full local corpus; it does not contact Google,
+rerun ranking or assign labels. `evaluation/google-judgments.json` has 200 explicit
+position judgments: fully supported (2), partial (1), contradicted/off-topic (0),
+or unverified (null). Five information needs reuse earlier assessed species
+reasons; the additional fifteen broaden the semantic assessment. These are one
+non-blind project assessment, not independent expert ground truth.
+
+On the inspected evidence, local results are 81 full, 17 partial and 2 contradicted;
+Google results are 44 full, 22 partial, 4 off-topic and 30 unverified. Macro P@5 is
+0.81 locally and 0.44–0.74 for Google, varying only the unverified items. These are
+not bounds on useful facts potentially omitted by an inspected abstract/extract.
+Hit@5 is 0.95 locally and 0.85–1.00 for Google. Only three completely inspected
+pools support graded pooled nDCG@5; their conditional means are 0.8823 and 0.5894,
+not a 20-query nDCG estimate. The full report lists every ranked item and reason.
+
+Google searches web pages, sometimes containing many species; our local result is
+one combined FishBase/Wikipedia species document. The comparison concerns fixed
+entity-oriented needs and different corpora, document units, query forms and
+inspection depths. It does not show general superiority over Google or semantic
+question answering. Reported failures include night sleeping mistaken for night
+activity, plankton sampling mistaken for feeding, and non-parasitic matching
+parasitic. Parser and ranking snapshots were preserved during assessment.
+
+    uv run vinf evaluate report
+
+This command validates the protocol/source/ranking hashes and complete labels,
+recalculates the 40 thematic metric rows, and writes
+`wiki/google-comparison.dokuwiki.txt` alongside both submission reports. The source
+and evidence ZIPs together reproduce them offline after Python dependencies are
+installed; the private browser capture directory is excluded from distribution.

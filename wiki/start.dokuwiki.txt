@@ -4,7 +4,7 @@ Search fish descriptions from [[https://www.fishbase.se/|FishBase]] by words, ex
 
 On 27 October 2026 I stopped collection at 15,543 HTML pages: 886,852,136 original bytes, stored as 190,003,691 bytes of gzip. The parser accepted 15,260 pages and rejected 283, with no extraction errors. Deduplication by FishBase ID produced 9,724 indexed source records. The remaining frontier is preserved; this is a partial corpus.
 
-The first submission includes a self-written positional TF index, two TF-IDF variants and BM25, comparison on five described queries, five extraction examples and five observed question/query examples. Bonus evidence includes 20 real species-page extraction cases and tiktoken counts. The third consultation adds Spark extraction and Wikipedia linking. The fourth consultation adds native PyLucene indexing. The fifth consultation includes a complete corpus census, 60 workload queries, 24 classification reference tasks and exhaustive scientific-name controls for all 9,724 source identities. Five individually assessed discovery queries and five observed Google/native FishBase controls remain separate evidence sets. The second submission consolidates architecture, integration, indexing and the measured evaluation.
+The first submission includes a self-written positional TF index, two TF-IDF variants and BM25, comparison on five described queries, five extraction examples and five observed question/query examples. Bonus evidence includes 20 real species-page extraction cases and tiktoken counts. The third consultation adds Spark extraction and Wikipedia linking. The fourth consultation adds native PyLucene indexing. The fifth consultation includes a complete corpus census, 60 workload queries, 24 classification reference tasks and exhaustive scientific-name controls for all 9,724 source identities. An additional thematic comparison covers 20 fixed needs, Google and enriched Lucene top-five lists, and 200 explicit graded judgments with source-access limits. The earlier five-query local assessment and Google/native FishBase name controls remain separate evidence sets. The second submission consolidates architecture, integration, indexing and the measured evaluation.
 
   * [[user:icit:konzultacia1|First consultation: sources and initial questions]]
   * [[user:icit:konzultacia2|Second consultation: crawler and collection policy]]
@@ -12,6 +12,7 @@ The first submission includes a self-written positional TF index, two TF-IDF var
   * [[user:icit:konzultacia3|Third consultation: Spark extraction and Wikipedia join]]
   * [[user:icit:konzultacia4|Fourth consultation: PyLucene index and comparison]]
   * [[user:icit:konzultacia5|Fifth consultation: relevance evaluation and external comparison]]
+  * [[user:icit:google_comparison|Twenty thematic Google comparisons: queries, all results and judgments]]
   * [[user:icit:odovzdanie2|Second submission: complete report and results]]
   * [[https://github.com/ic-it/fiit-vinf|Current source on GitHub]]
   * [[user:icit:implementation|Executable REGEX source and full extracted records]]
@@ -19,8 +20,8 @@ The first submission includes a self-written positional TF index, two TF-IDF var
 
 ===== Downloads =====
 
-  * {{:user:icit:vinf_source_expanded_20261201.zip|Current source: all stages, evaluation, reports and tests}}
-  * {{:user:icit:vinf_evaluation_expanded_20261201.zip|Expanded evaluation: complete statistics, workload, identity controls and source evidence}}
+  * {{:user:icit:vinf_source_google_20261201.zip|Current source: all stages, evaluation, reports and tests}}
+  * {{:user:icit:vinf_evaluation_google_20261201.zip|Current evaluation: corpus, workload, identity controls, thematic Google judgments and source evidence}}
 
   * {{:user:icit:vinf_source_20261124.zip|Fourth consultation: PyLucene, Spark, original search and tests}}
   * {{:user:icit:vinf_lucene_evidence_20261124.zip|Fourth consultation: measured comparison, native audit and offline subset}}

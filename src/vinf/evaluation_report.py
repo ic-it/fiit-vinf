@@ -21,8 +21,8 @@ from vinf.evaluation import (
 )
 from vinf.lucene_report import REPOSITORY, cell
 
-SOURCE_ZIP = "vinf_source_expanded_20261201.zip"
-EVIDENCE_ZIP = "vinf_evaluation_expanded_20261201.zip"
+SOURCE_ZIP = "vinf_source_google_20261201.zip"
+EVIDENCE_ZIP = "vinf_evaluation_google_20261201.zip"
 
 
 def build_reports(root: Path):
@@ -246,9 +246,13 @@ def build_reports(root: Path):
         "",
     ]
     from vinf.analysis_report import analysis_sections
+    from vinf.google_report import google_sections
 
     position = lines.index("===== Questions, criteria and measures =====")
     lines[position:position] = analysis_sections(root)
+    thematic_lines, thematic_path = google_sections(root)
+    position = lines.index("===== Questions, criteria and measures =====")
+    lines[position:position] = thematic_lines
     final = [
         "====== Second submission - Fish species search ======",
         "",
@@ -370,4 +374,4 @@ def build_reports(root: Path):
         directory / "metrics.json",
         (json.dumps([m.model_dump() for m in metrics], indent=2) + "\n").encode(),
     )
-    return tuple(outputs)
+    return (*outputs, thematic_path)
