@@ -24,7 +24,13 @@ from vinf_lucene.search import search
 
 
 def compare(
-    old_index: Path, new_index: Path, queries: QuerySet, *, top_k=5, repetitions=5
+    old_index: Path,
+    new_index: Path,
+    queries: QuerySet,
+    *,
+    top_k=5,
+    repetitions=5,
+    progress=lambda message: None,
 ):
     initialize()
     # Equal counts alone would hide an accidental change of input identities.
@@ -50,29 +56,9 @@ def compare(
             "Comparison requires identical FishBase source IDs in both indexes."
         )
     cases = []
-    for case in queries.queries:
-        actions = (
-            (
-                "self-written BM25",
-                partial(
-                    old_search,
-                    old_index,
-                    case.query,
-                    method=RankMethod.BM25,
-                    limit=top_k,
-                ),
-            ),
-            (
-                "Lucene FishBase",
-                partial(
-                    search, new_index, case.query, scope=Scope.FISHBASE, limit=top_k
-                ),
-            ),
-            (
-                "Lucene enriched",
-                partial(search, new_index, case.query, scope=Scope.ALL, limit=top_k),
-            ),
-        )
+    for number, case in enumerate(queries.queries, 1):
+        progress(f"Query {number}/{len(queries.queries)}: {case.query}")
+        actions = search_actions(old_index, new_index, case.query, top_k)
         runs = []
         for label, action in actions:
             action()  # JVM/analyzer/classes/file caches are warmed, not timed.
@@ -117,4 +103,28 @@ def compare(
         top_k=top_k,
         repetitions=repetitions,
         cases=tuple(cases),
+    )
+
+
+def search_actions(old_index: Path, new_index: Path, query: str, top_k: int):
+    """Use the same public search operations in both evaluation workloads."""
+    return (
+        (
+            "self-written BM25",
+            partial(
+                old_search,
+                old_index,
+                query,
+                method=RankMethod.BM25,
+                limit=top_k,
+            ),
+        ),
+        (
+            "Lucene FishBase",
+            partial(search, new_index, query, scope=Scope.FISHBASE, limit=top_k),
+        ),
+        (
+            "Lucene enriched",
+            partial(search, new_index, query, scope=Scope.ALL, limit=top_k),
+        ),
     )

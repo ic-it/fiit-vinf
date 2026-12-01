@@ -8,11 +8,17 @@ from vinf_core.files import file_hash
 from scripts.package_lucene_demo import write_sample
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "dist/vinf_evaluation_evidence_20261201.zip"
+OUTPUT = ROOT / "dist/vinf_evaluation_expanded_20261201.zip"
 FILES = (
     "evaluation/protocol.json",
     "evaluation/judgments.json",
     "evaluation/external.json",
+    "evaluation/benchmark.json",
+    "reports/evaluation/corpus.json",
+    "reports/evaluation/benchmark.json",
+    "reports/evaluation/reference-documents.jsonl.gz",
+    "reports/evaluation/lookups.jsonl.gz",
+    "reports/evaluation/expanded-audit.json",
     "reports/evaluation/local.json",
     "reports/evaluation/context.json",
     "reports/evaluation/evidence.jsonl.gz",
@@ -26,9 +32,9 @@ FILES = (
     "wiki/odovzdanie2.dokuwiki.txt",
     "wiki/consultation5-speaker-notes.txt",
 )
-README = """Final evaluation evidence - 1 December 2026
+README = """Expanded evaluation evidence - 1 December 2026
 
-Unzip vinf_source_20261201.zip into a clean directory, then extract this archive
+Unzip vinf_source_expanded_20261201.zip into a clean directory, then extract this archive
 into the same directory. It contains frozen results and selected source records,
 not the full crawl, full Wikipedia text corpus or full indexes.
 
@@ -37,10 +43,15 @@ Reproduce the English text reports and metrics without Java/network after setup:
     uv run vinf evaluate report
 
 evaluation/ contains the protocol, explicit judgments and browser observations.
-reports/evaluation/ contains the ten-query/three-backend snapshot, 43 relevance
+reports/evaluation/ contains the original ten-query/three-backend snapshot, 43 relevance
 labels' source evidence, context/provenance, metrics, test log and reproduction
 check. The gzip evidence is a copied subset, not a new crawl or extraction run.
-See the report for the separate discovery and known-item tasks and their limits.
+The expanded corpus census covers every saved species and Wikipedia page. The
+60-query workload includes 24 classification tasks with reference sets rebuilt
+from reference-documents.jsonl.gz (all 9,724 projected source records, no full text).
+lookups.jsonl.gz records every scientific-name query on all three backends.
+These automatic checks do not replace independent semantic relevance judgments.
+See the reports for the separate tasks, actual outcomes and limitations.
 
 For a separate native index/search example with four real FishBase records and
 three accepted Wikipedia links, use the lucene-demo directory:

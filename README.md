@@ -875,7 +875,8 @@ Current code: https://github.com/ic-it/fiit-vinf
 
 ## Search evaluation and final submission
 
-The December evaluation has two separate tasks. Five unchanged discovery queries
+The December evaluation combines a complete corpus census, a broad local workload,
+exhaustive identity controls and two smaller assessed/external tasks. Five unchanged discovery queries
 compare self-written BM25, Lucene FishBase-only and enriched Lucene on the same
 9,724 identities. Explicit, evidence-based labels cover every unique species in
 the pooled top-five results. P@5 uses a fixed denominator of five; missing or
@@ -913,3 +914,41 @@ Inherited Wikipedia families remain unresolved in the submitted implementation;
 all 5,157 accepted links have family_check=not_available. Source conservation
 values are retained separately. The evaluation does not certify every entity
 link and does not add numeric filters or arbitrary question answering.
+
+
+### Expanded corpus and retrieval measurements
+
+    uv run vinf evaluate corpus
+    uv run vinf evaluate benchmark
+    uv run vinf evaluate report
+
+`corpus` streams every saved species, accepted link and extracted Wikipedia page.
+It records field completeness, every family/order/climate/environment coverage
+stratum, unmatched-link diagnostics, lexical additions, status pairs and text/size
+distributions in `reports/evaluation/corpus.json`. Input manifests and JSON parts
+are hashed before and after the census. Absence from the selected Wikipedia blocks
+does not imply absence from the complete encyclopedia.
+
+`benchmark` executes the frozen `evaluation/benchmark.json`: 60 distinct queries
+(36 thematic/syntax observations and 24 classification tasks), with one warm-up
+and three timed repetitions per backend. Complete reference sets for classification
+tasks come from saved FishBase attributes, not from search tokens or rankings.
+The report recomputes them from a compact, provenance-preserving attribute export.
+It reports P@10, Recall@10 and binary nDCG@10 against those operational targets;
+these are not independent biological relevance judgments. An additional diagnostic
+checks the existing exact keyword fields on the 19 supported classification tasks.
+
+Every one of the 9,724 scientific names is also queried once per backend, with
+engine order rotated and a fixed seeded target order. Expected identity is the
+FishBase ID; Hit@1/5/10 and MRR@10 quantify this deliberately easy regression task.
+The timing distribution spans different targets, not repeated service requests.
+No unseen-query or general semantic-accuracy claim follows from these controls.
+
+Frozen expanded outputs are `benchmark.json`, `reference-documents.jsonl.gz` and
+`lookups.jsonl.gz` in `reports/evaluation/`. The compressed files hold one compact
+attribute projection per source ID and each observed lookup result, respectively;
+full source text and indexes are not duplicated. `evaluate report` validates
+hashes, source identities and ranks, recalculates classification metrics, and
+embeds the expanded text tables in both submission reports without Java or data
+corpus access. The earlier judged five-query pool and external observations remain
+separate and retain their original scope. Search ranking was not tuned to this run.

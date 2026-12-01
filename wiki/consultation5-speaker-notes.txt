@@ -1,73 +1,100 @@
 Fifth consultation and final submission - 1 December 2026
 
-WHAT CHANGED
+WHAT WAS MEASURED
 
-The application still has separate collection, REGEX extraction, indexing and
-search stages. The final addition freezes evaluation runs and calculates metrics
-from explicit relevance judgments. It does not generate labels or external hits.
+1. Complete saved corpus: 9,724 species, 453 FishBase families, 5,157 accepted
+   Wikipedia links, and 416,705 extracted main-namespace pages. This is a partial
+   collection, not all FishBase or the entire Wikipedia XML.
 
-There are two tasks, deliberately kept separate:
+2. Sixty fixed, distinct workload queries on three backends, one warm-up and
+   three measured repetitions per query/backend. Thirty-six observe thematic/
+   syntax behaviour; 24 have complete classification reference sets derived from
+   the saved FishBase attributes before retrieving rankings.
 
-1. Five established discovery queries on the same 9,724 FishBase identities.
-   Compare self-written BM25, Lucene FishBase-only, and enriched Lucene.
-   Forty-three distinct query/species pairs in the pooled top-five results have
-   written reasons. P@5 means relevant species in the first five divided by five.
-   The exploratory macro scores are 0.96, 0.96 and 1.00 respectively.
+3. Every scientific name: 9,724 targets and 29,172 measured searches. The expected
+   target is its FishBase ID. Names are already in the corpus, so this is a
+   coverage/ranking control, not a held-out test of semantic relevance.
 
-2. Five scientific-name controls taken from the first submission examples.
-   They can be expressed in Google, native FishBase and both local backends.
-   Every system identifies the intended species at rank one in these controls.
-   This is an easy positive lookup test, not proof of equal discovery quality.
-   Google's EC and GBIF destinations presented security challenges: their visible
-   result names were checked, but their contents were not inspected.
+4. The earlier five discovery queries still have 43 explicit evidence-based
+   judgments. Five separate Google/native FishBase name controls remain dated
+   external observations. These small sets are not generalised to the Web.
 
-The comparison also reports local median latency after one warm-up and five
-repetitions. Native startup is excluded. External network times are not compared.
-The old index is faster on these tiny name controls; Lucene is faster on the five
-longer discovery queries. Neither observation is a general speed guarantee.
+MAIN RESULTS
 
-EXPLAIN ONE NON-RELEVANT RESULT
+self-written BM25: scientific-name Hit@1 97.90%, Hit@10 99.99%; classification mean P@10 0.950, nDCG@10 0.947.
+Lucene FishBase: scientific-name Hit@1 98.74%, Hit@10 100.00%; classification mean P@10 0.925, nDCG@10 0.905.
+Lucene enriched: scientific-name Hit@1 99.51%, Hit@10 100.00%; classification mean P@10 0.875, nDCG@10 0.867.
 
-Symbolophorus boops matched q1 because Subtropical occurs in the geographic name
-Subtropical Convergence and tropical also occurs in a bibliography title. That
-does not establish the requested climate. Argyropelecus lychnus matched Tropical
-in its common name. Query-word presence alone is insufficient evidence.
+Wikipedia improves name ranking here but can displace the requested FishBase
+classification in free-text search. Do not claim that enrichment always helps.
+For example Serranidae in Wiki text can reflect a different classification from
+the saved FishBase family. Searching Endangered also matches Critically Endangered.
+The existing exact family/IUCN filters express those narrower source-attribute
+conditions. All 19 supported keyword diagnostics matched the expected result count
+and had fully correct top-ten results; this is a diagnostic, not held-out tuning.
 
-CHECK SOURCE CONTEXT BEFORE REJECTING A RESULT
+AN EXTRACTION WEAKNESS THE WORKLOAD EXPOSED
 
-Neolissochilus pnar mentions another blind fish in Wikipedia. However, its own
-FishBase Short description explicitly states the absence of externally visible
-eyes in adults. It is therefore relevant to the cave/blindness query.
+The phrase life cycle matches all 9,724 source records because the More information
+section retains generic page navigation. This is not species-specific life-cycle
+evidence. The compared snapshots were preserved for the measurements. Cleaning
+that template section belongs in a future parser/index rebuild.
 
-JOIN AND CONFLICT LIMITATIONS
+WHAT ENRICHMENT ADDS
 
-There are 5,157 accepted links to 5,157 unique Wikipedia pages. The rule is exact
-normalised scientific name, rejecting ambiguous candidates. All accepted links
-still have family_check=not_available: inherited taxonomy was discussed but not
-implemented. Zero family conflicts does not prove agreement. There are 116 pairs
-of unequal non-empty conservation codes; both sources' values are preserved.
-The evaluation does not certify every entity link or prove complete recall.
+Wikipedia contributes descriptions, categories, taxonomic authority, separate
+conservation codes and source/revision provenance. The census finds 3,373 word
+forms not present anywhere in the FishBase text and a mean of about 24 distinct
+new words per linked record. These are lexical measurements, not counts of facts.
+In 61 cases Wiki has an assessment while FishBase is missing one or records NE.
+
+Coverage is uneven: Cyprinidae has 470/562 links; Gobiidae 174/535. Of 4,567
+unlinked species, 310 have a matching redirect title, 124 a matching article title
+without an eligible exact taxon, two are ambiguous, and 4,131 have no matching source
+name title or exact key in the selected pages. That last count does not prove that
+the species is absent from the complete encyclopedia.
+
+JOIN LIMITATIONS
+
+The rule is exact normalised scientific name. Ambiguous candidates are retained
+for review. All 5,157 accepted links still have family_check=not_available: inherited
+Wiki taxonomy was not implemented. Zero reported family conflicts is not evidence
+of agreement. There are 116 unequal non-empty conservation-code pairs; both values
+are preserved and not automatically adjudicated.
 
 DEMONSTRATION
 
     uv run vinf spark status
     uv run vinf lucene status
+    uv run vinf lucene query 'Serranidae' --limit 3
+    uv run vinf lucene query 'family:Serranidae' --limit 3
+    uv run vinf lucene query 'iucn:EN' --limit 3
     uv run vinf lucene query 'source_id:16239 AND wiki_authority:Rainboth' --limit 1 --explain
-    uv run vinf lucene query 'scientific_name:Aaptosyaz~1' --limit 3
     uv run vinf evaluate report
 
-Open the fifth-consultation page for the criteria, actual ranked results, reasons,
-P@5 and Google/FishBase text tables. Open the second-submission page for the full
-architecture, source statistics, join policy, Lucene schema and evaluation.
+The last command rebuilds both reports from frozen observations and projected
+source attributes without Java, full datasets or external search after Python
+dependencies are installed. Open the fifth-consultation page for the global tables,
+all 60 query counts/latencies, classification metrics, individual judged examples
+and the separate external comparison. The second-submission page also explains
+the full architecture, Spark extraction/join, conflict policy and Lucene schema.
 
-evaluate report reproduces text tables from frozen evidence without Java/network
-after Python dependencies are installed. evaluate collect reruns local retrieval
-against the full saved inputs; newly returned species require reviewed labels.
-The evidence archive also provides a four-record native index/search example.
+To recollect the expanded statistics from the full local corpus:
 
-DO NOT CLAIM
+    uv run vinf evaluate corpus
+    uv run vinf evaluate benchmark
+    uv run vinf evaluate report
 
-Do not claim the full English Wikipedia XML was processed, that the whole FishBase
-website was crawled, that taxonomy was fully verified, that Google destinations
-behind challenges were inspected, or that five positive name controls establish
-general superiority. Report the scope, actual observations and limits directly.
+WHAT THE METRICS MEAN
+
+Hit@1: intended source identity is first. MRR@10: average reciprocal target rank,
+with zero outside the first ten. P@10: matching reference IDs / 10. Recall@10:
+those IDs / every reference ID, not recall of the complete result set. Binary
+nDCG@10 discounts later ranks and compares with the ideal list for the reference
+task. Attribute targets reuse extracted source data and are not independent
+biological judgments. Broad workload timings describe local warmed executions,
+including index opening/results but excluding JVM startup.
+
+All 33 tests passed, including native Lucene tests. Frozen source projection and
+recorded lookup identities are checked before reporting. Search implementations
+were not changed to fit these measured outcomes.

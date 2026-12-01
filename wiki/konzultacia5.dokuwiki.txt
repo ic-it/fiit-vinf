@@ -4,15 +4,291 @@
 
 Evaluation recorded on 2026-12-01. Source: [[https://github.com/ic-it/fiit-vinf|ic-it/fiit-vinf]]. The application is demonstrated through its independent Typer/Rich commands.
 
+===== Complete corpus census =====
+
+Measured on 2026-12-01 by streaming all 9,724 saved FishBase species, 5,157 accepted links and 416,705 extracted main-namespace Wikipedia pages. This is a census of the saved partial corpora, not an estimate of either complete website. Each input manifest and JSON part has a recorded SHA-256; a change during collection aborts the census.
+
+^ FishBase field ^ Present ^ Missing ^ Coverage ^
+| scientific_name | 9,724 | 0 | 100.00% |
+| common_name | 5,233 | 4,491 | 53.82% |
+| class | 9,724 | 0 | 100.00% |
+| order | 9,724 | 0 | 100.00% |
+| family | 9,724 | 0 | 100.00% |
+| environments | 9,724 | 0 | 100.00% |
+| climate | 9,673 | 51 | 99.48% |
+| max_length | 9,194 | 530 | 94.55% |
+| iucn_code | 9,681 | 43 | 99.56% |
+| distribution | 9,724 | 0 | 100.00% |
+| biology | 6,584 | 3,140 | 67.71% |
+
+^ Wikipedia field among accepted links ^ Present ^ Missing ^ Coverage ^
+| description | 5,151 | 6 | 99.88% |
+| categories | 5,157 | 0 | 100.00% |
+| authority | 5,154 | 3 | 99.94% |
+| status | 3,733 | 1,424 | 72.39% |
+| status_system | 3,740 | 1,417 | 72.52% |
+| family | 0 | 5,157 | 0.00% |
+| order | 0 | 5,157 | 0.00% |
+| genus | 5,157 | 0 | 100.00% |
+| revision_id | 5,157 | 0 | 100.00% |
+
+^ extraction outcomes ^ Records ^
+| accepted: fishbase-summary-content | 15,260 |
+| rejected: no-summary-scientific-name | 265 |
+| rejected: missing-summary-sections | 18 |
+
+^ environment combinations ^ Records ^
+| marine | 4,587 |
+| freshwater | 4,152 |
+| brackish + marine | 432 |
+| brackish + freshwater | 270 |
+| brackish + freshwater + marine | 247 |
+| brackish | 36 |
+
+^ climate ^ Records ^
+| tropical | 5,916 |
+| subtropical | 1,554 |
+| deep-water | 1,062 |
+| temperate | 1,052 |
+| polar | 69 |
+| missing | 51 |
+| boreal | 20 |
+
+^ FishBase IUCN ^ Records ^
+| LC | 4,995 |
+| NE | 2,196 |
+| DD | 1,299 |
+| VU | 382 |
+| EN | 363 |
+| NT | 250 |
+| CR | 163 |
+| missing | 43 |
+| EX | 28 |
+| EW | 5 |
+
+The corpus contains 453 explicit FishBase families. Coverage by the 15 largest family groups:
+
+^ Family ^ Source species ^ Linked ^ Link coverage ^
+| Cyprinidae | 562 | 470 | 83.63% |
+| Gobiidae | 535 | 174 | 32.52% |
+| Cichlidae | 369 | 263 | 71.27% |
+| Nemacheilidae | 259 | 143 | 55.21% |
+| Loricariidae | 215 | 189 | 87.91% |
+| Leuciscidae | 212 | 189 | 89.15% |
+| Ophichthidae | 165 | 135 | 81.82% |
+| Labridae | 160 | 85 | 53.12% |
+| Zoarcidae | 155 | 19 | 12.26% |
+| Apogonidae | 149 | 32 | 21.48% |
+| Poeciliidae | 148 | 72 | 48.65% |
+| Pomacentridae | 134 | 69 | 51.49% |
+| Acestrorhamphidae | 131 | 43 | 32.82% |
+| Blenniidae | 116 | 107 | 92.24% |
+| Liparidae | 116 | 38 | 32.76% |
+
+The archive includes every family/order/climate/environment group. Small groups should not be interpreted as stable population estimates; the crawl is not a random sample of fish species.
+
+^ Reason for no accepted link in the selected pages ^ Species ^
+| no source name title or scientific key in selected pages | 4,131 |
+| matching source name redirect, no eligible matching taxon | 310 |
+| matching source name title, no eligible matching taxon | 124 |
+| multiple explicit scientific-name candidates | 2 |
+
+Name-title matching in this diagnostic uses the source scientific/common names. A matching title is evidence for review, not sufficient identity evidence. Absence from the selected blocks does not establish absence from all Wikipedia. Redirect following, synonymy and additional template support are potential follow-up work; none was silently changed during evaluation.
+
+===== What Wikipedia contributes =====
+
+^ Measurement ^ Value ^
+| FishBase distinct word forms | 56,649 |
+| Wikipedia distinct word forms in indexed Wiki fields | 19,817 |
+| Wikipedia word forms absent from the entire FishBase text corpus | 3,373 |
+| Mean distinct new words per linked record | 23.79 |
+| Median / p95 distinct new words per linked record | 21 / 49 |
+| Both conservation codes present | 3,716 |
+| Equal / different non-empty conservation code pairs | 3,600 / 116 |
+| Wiki assessment present where FishBase is missing or NE | 61 |
+
+Vocabulary uses the shared Unicode word tokenizer on names/sections versus Wiki lead/categories/authority. It is an interpretable lexical proxy, not Lucene's term dictionary or a count of new facts. Different conservation codes can reflect assessment dates/systems, revisions or linking/extraction problems; neither value is overwritten. Family checks remain unavailable and are reported above.
+
+^ Text / measurement distribution ^ N ^ Median ^ p95 ^ Minimum ^ Maximum ^
+| FishBase text words | 9,724 | 298 | 516 | 169 | 2019 |
+| Maximum length, cm (mixed measurement types) | 9,194 | 14 | 85 | 0.9 | 2000 |
+| Wikipedia added words | 5,157 | 59 | 125 | 4 | 366 |
+| Wikipedia lead characters | 5,157 | 240 | 622.2 | 0 | 2300 |
+
+Length statistics mix the source measurement types (for example TL and SL); they are descriptive and are not a calibrated cross-species size comparison. Percentiles use linear interpolation of ordered observed values.
+
+===== Exhaustive scientific-name controls =====
+
+Every one of the 9,724 source identities is queried as its quoted scientific name on all three backends: 29,172 measured searches. The expected result is that exact FishBase ID. Targets are ordered by a fixed seeded hash; engine order rotates per target. Ten targets warm each backend first; then one measured invocation per target/backend includes index opening and result construction, with JVM startup excluded. Cache state is not controlled; reported p95 is across different lookup targets, not a repeated-request service guarantee.
+
+^ Backend ^ Stratum ^ Queries ^ Hit@1 ^ Hit@5 ^ Hit@10 ^ MRR@10 ^ Median ms ^ p95 ms ^
+| Lucene FishBase | all | 9,724 | 0.9874 | 0.9999 | 1.0000 | 0.9935 | 0.585 | 1.551 |
+| Lucene FishBase | linked | 5,157 | 0.9845 | 1.0000 | 1.0000 | 0.9921 | 0.589 | 1.604 |
+| Lucene FishBase | unlinked | 4,567 | 0.9906 | 0.9998 | 1.0000 | 0.9950 | 0.579 | 1.531 |
+| Lucene enriched | all | 9,724 | 0.9951 | 0.9999 | 1.0000 | 0.9974 | 0.603 | 1.646 |
+| Lucene enriched | linked | 5,157 | 0.9990 | 1.0000 | 1.0000 | 0.9995 | 0.614 | 1.695 |
+| Lucene enriched | unlinked | 4,567 | 0.9906 | 0.9998 | 1.0000 | 0.9950 | 0.592 | 1.556 |
+| self-written BM25 | all | 9,724 | 0.9790 | 0.9997 | 0.9999 | 0.9887 | 0.944 | 2.489 |
+| self-written BM25 | linked | 5,157 | 0.9696 | 0.9996 | 1.0000 | 0.9838 | 0.944 | 2.570 |
+| self-written BM25 | unlinked | 4,567 | 0.9897 | 0.9998 | 0.9998 | 0.9943 | 0.944 | 2.385 |
+
+These are exhaustive identity/coverage regression controls: the scientific names originate in the indexed source itself. They test neither unseen queries, spelling tolerance, synonym resolution nor semantic discovery quality. MRR@10 is the mean reciprocal target rank, with targets outside the first ten contributing zero.
+
+===== Broad workload and complete attribute reference sets =====
+
+The frozen protocol contains 60 unique queries: 36 thematic/syntax observations and 24 classification tasks. Each backend receives one warm-up and 3 measured repetitions per query, retaining the top 10. The workload includes words, literal phrases, hyphens, alternatives, exclusions, long conditions and two intended negative controls. Queries were fixed before this extended run; five reuse the earlier discovery examples, so this is not a held-out test. Latency p50/p95 below describe the distribution of per-query medians.
+
+For the 24 classification tasks, reference membership is calculated for every source record from its saved environment/climate/family/IUCN attributes before retrieving rankings. The unfielded search query is deliberately compared with the requested field: a word in a bibliography or a CITES section need not satisfy the FishBase IUCN classification. These are complete operational reference sets for extracted data, not independent human judgments or biological truth. Missing classifications are not inferred. No field-filter feature was added to the old search.
+
+P@10 = matching reference IDs in the first ten / 10, with missing slots counting zero. Recall@10 = those IDs / all reference IDs; it is not recall of the complete result set. Binary nDCG@10 weights matches by 1/log2(rank+1) and divides by the ideal list for that task. Scores are macro-averaged over the 24 fixed tasks, not weighted by family size.
+
+^ Backend ^ Reference tasks ^ Mean P@10 ^ Mean Recall@10 ^ Mean nDCG@10 ^ Workload median ms ^ Workload p95 ms ^ Zero-result queries ^
+| self-written BM25 | 24 | 0.9500 | 0.0608 | 0.9472 | 28.389 | 449.150 | 2 / 60 |
+| Lucene FishBase | 24 | 0.9250 | 0.0608 | 0.9049 | 2.503 | 5.993 | 2 / 60 |
+| Lucene enriched | 24 | 0.8750 | 0.0432 | 0.8669 | 2.767 | 9.672 | 2 / 60 |
+
+Wikipedia enrichment versus Lucene FishBase-only: 3 classification tasks improve nDCG@10, 10 worsen and 11 tie. Improvement on these targets is not assumed. Different analyzers and per-field scoring also prevent attributing every old/new difference to the library alone.
+
+^ Reference task / requested source classification ^ Reference IDs ^ Old P@10 / nDCG ^ Lucene FishBase P@10 / nDCG ^ Enriched P@10 / nDCG ^
+| f1: Marine classification | 5,266 | 1.00 / 1.000 | 0.90 / 0.780 | 0.90 / 0.780 |
+| f2: Freshwater classification | 4,669 | 1.00 / 1.000 | 1.00 / 1.000 | 1.00 / 1.000 |
+| f3: Brackish classification | 985 | 1.00 / 1.000 | 1.00 / 1.000 | 1.00 / 1.000 |
+| f4: Both marine and brackish classifications | 679 | 0.90 / 0.915 | 0.80 / 0.788 | 0.90 / 0.780 |
+| f5: Both freshwater and brackish classifications | 517 | 0.80 / 0.795 | 0.80 / 0.707 | 0.90 / 0.915 |
+| f6: Marine classification with no freshwater classification | 5,019 | 1.00 / 1.000 | 0.90 / 0.780 | 0.90 / 0.780 |
+| f7: Freshwater classification with no marine classification | 4,422 | 1.00 / 1.000 | 1.00 / 1.000 | 1.00 / 1.000 |
+| f8: Climate classified as tropical | 5,916 | 0.90 / 0.780 | 0.80 / 0.670 | 0.90 / 0.861 |
+| f9: Climate classified as subtropical | 1,554 | 0.90 / 0.936 | 0.90 / 0.936 | 0.90 / 0.861 |
+| f10: Climate classified as temperate | 1,052 | 1.00 / 1.000 | 0.90 / 0.780 | 0.90 / 0.915 |
+| f11: Climate classified as boreal | 20 | 1.00 / 1.000 | 1.00 / 1.000 | 0.90 / 0.861 |
+| f12: Climate classified as polar | 69 | 1.00 / 1.000 | 1.00 / 1.000 | 0.90 / 0.936 |
+| f13: FishBase IUCN code is LC | 4,995 | 1.00 / 1.000 | 1.00 / 1.000 | 1.00 / 1.000 |
+| f14: FishBase IUCN code is DD | 1,299 | 1.00 / 1.000 | 1.00 / 1.000 | 1.00 / 1.000 |
+| f15: FishBase IUCN code is NE | 2,196 | 1.00 / 1.000 | 1.00 / 1.000 | 1.00 / 1.000 |
+| f16: FishBase IUCN code is NT | 250 | 1.00 / 1.000 | 1.00 / 1.000 | 0.80 / 0.863 |
+| f17: FishBase IUCN code is VU | 382 | 1.00 / 1.000 | 1.00 / 1.000 | 1.00 / 1.000 |
+| f18: FishBase IUCN code is EN | 363 | 0.40 / 0.400 | 0.40 / 0.407 | 0.40 / 0.371 |
+| f19: FishBase IUCN code is CR | 163 | 0.90 / 0.905 | 1.00 / 1.000 | 0.90 / 0.915 |
+| f20: FishBase family is Cyprinidae | 562 | 1.00 / 1.000 | 0.80 / 0.870 | 0.80 / 0.827 |
+| f21: FishBase family is Gobiidae | 535 | 1.00 / 1.000 | 1.00 / 1.000 | 0.90 / 0.922 |
+| f22: FishBase family is Cichlidae | 369 | 1.00 / 1.000 | 1.00 / 1.000 | 1.00 / 1.000 |
+| f23: FishBase family is Serranidae | 26 | 1.00 / 1.000 | 1.00 / 1.000 | 0.10 / 0.220 |
+| f24: FishBase family is Salmonidae | 64 | 1.00 / 1.000 | 1.00 / 1.000 | 1.00 / 1.000 |
+
+==== Exact-field diagnostic controls ====
+
+After observing differences between text search and source classifications, the existing Lucene keyword fields were checked on every supported reference task. These are diagnostic checks, not a held-out improvement experiment. Climate has no exact keyword field and is omitted here. Equal counts plus correct top-ten results do not alone prove equality of every matching identity; the separate native audit checks all stored field values.
+
+^ Case ^ Existing keyword query ^ Matches / reference IDs ^ P@10 ^
+| f1 | environment:marine | 5,266 / 5,266 | 1.00 |
+| f2 | environment:freshwater | 4,669 / 4,669 | 1.00 |
+| f3 | environment:brackish | 985 / 985 | 1.00 |
+| f4 | environment:marine AND environment:brackish | 679 / 679 | 1.00 |
+| f5 | environment:freshwater AND environment:brackish | 517 / 517 | 1.00 |
+| f6 | environment:marine AND NOT environment:freshwater | 5,019 / 5,019 | 1.00 |
+| f7 | environment:freshwater AND NOT environment:marine | 4,422 / 4,422 | 1.00 |
+| f13 | (iucn:LC) | 4,995 / 4,995 | 1.00 |
+| f14 | (iucn:DD) | 1,299 / 1,299 | 1.00 |
+| f15 | (iucn:NE) | 2,196 / 2,196 | 1.00 |
+| f16 | (iucn:NT) | 250 / 250 | 1.00 |
+| f17 | (iucn:VU) | 382 / 382 | 1.00 |
+| f18 | (iucn:EN) | 363 / 363 | 1.00 |
+| f19 | (iucn:CR) | 163 / 163 | 1.00 |
+| f20 | (family:Cyprinidae) | 562 / 562 | 1.00 |
+| f21 | (family:Gobiidae) | 535 / 535 | 1.00 |
+| f22 | (family:Cichlidae) | 369 / 369 | 1.00 |
+| f23 | (family:Serranidae) | 26 / 26 | 1.00 |
+| f24 | (family:Salmonidae) | 64 / 64 | 1.00 |
+
+For example, the word Endangered also occurs in Critically Endangered, while the reference task asks specifically for FishBase EN; iucn:EN expresses the narrower condition. Wiki text/category mentions of Serranidae can refer to a different classification than the saved FishBase family; family:Serranidae targets that FishBase attribute. A poor score against this target does not establish that the alternative source's taxonomy is biologically wrong. Scientific-name full-text matches can also occur in another species description, so an identity target need not rank first. None of the search implementations was tuned to the measured results.
+
+==== Every workload query ====
+
+Columns contain exact match counts and local median latency. Ordered top-ten IDs/names and the complete attribute projection needed to recompute reference sets are retained in the archive; no relevance score is assigned to the 36 unjudged workload cases.
+
+^ Case / group ^ Query ^ Old matches / ms ^ Lucene FishBase matches / ms ^ Enriched matches / ms ^
+| d1 / discovery | marine "Western Pacific" (tropical OR subtropical) -freshwater | 528 / 203.934 | 530 / 12.150 | 622 / 9.626 |
+| d2 / discovery | freshwater (Mekong OR "Chao Phraya") (Endangered OR Vulnerable) | 17 / 33.834 | 17 / 5.962 | 17 / 6.065 |
+| d3 / discovery | marine ("coral reefs" OR "rocky reefs") (crustaceans OR mollusks OR molluscs) | 54 / 85.188 | 54 / 5.951 | 62 / 6.028 |
+| d4 / discovery | freshwater (cave OR caves OR subterranean) (blind OR eyeless) | 14 / 18.933 | 15 / 4.357 | 16 / 4.382 |
+| d5 / discovery | freshwater (migratory OR potamodromous) (Europe OR Danube) -marine | 33 / 40.375 | 41 / 5.453 | 41 / 9.294 |
+| d6 / phrase | "coral reefs" | 220 / 40.034 | 221 / 2.342 | 291 / 2.803 |
+| d7 / phrase | "non-migratory" | 603 / 37.516 | 603 / 6.582 | 603 / 5.339 |
+| d8 / phrase | "dorsal spines" | 3,496 / 478.682 | 3,496 / 9.314 | 3,496 / 10.588 |
+| d9 / phrase | "air-breathing" | 496 / 47.212 | 496 / 3.403 | 496 / 3.660 |
+| d10 / phrase | "life cycle" | 9,724 / 1089.791 | 9,724 / 3.909 | 9,724 / 5.956 |
+| d11 / phrase | "mouth brooding" | 7 / 8.115 | 8 / 3.553 | 9 / 2.956 |
+| d12 / single | bioluminescent | 1 / 0.764 | 1 / 1.839 | 20 / 2.287 |
+| d13 / single | venomous | 86 / 2.857 | 86 / 2.543 | 99 / 3.023 |
+| d14 / single | electric | 90 / 3.170 | 90 / 2.508 | 115 / 2.853 |
+| d15 / single | seamount | 22 / 1.285 | 22 / 2.559 | 23 / 2.482 |
+| d16 / single | Mekong | 175 / 3.260 | 175 / 2.294 | 182 / 3.637 |
+| d17 / negative_control | aaptosyaxzzzz | 0 / 0.512 | 0 / 1.511 | 0 / 1.877 |
+| d18 / negative_control | "Mekong glacier" | 0 / 2.032 | 0 / 1.763 | 0 / 1.907 |
+| d19 / boolean | (pelagic OR benthopelagic) (Atlantic OR Pacific) | 737 / 61.452 | 1,069 / 3.587 | 1,090 / 4.247 |
+| d20 / boolean | (plankton OR zooplankton) (juveniles OR larvae) | 223 / 63.580 | 224 / 3.017 | 243 / 19.455 |
+| d21 / exclusion | (venomous OR poisonous) -harmless | 101 / 24.638 | 101 / 2.563 | 103 / 3.106 |
+| d22 / multi_condition | freshwater (Asia OR Africa) (omnivorous OR herbivorous) | 26 / 36.113 | 26 / 2.536 | 29 / 4.154 |
+| d23 / multi_condition | marine (nocturnal OR night) (shrimps OR crabs) | 31 / 26.378 | 31 / 3.064 | 33 / 3.437 |
+| d24 / boolean | brackish (mangroves OR estuaries) | 393 / 12.970 | 393 / 2.645 | 411 / 3.476 |
+| d25 / boolean | freshwater (electric OR electrogenic) | 73 / 24.030 | 73 / 2.559 | 95 / 2.696 |
+| d26 / boolean | marine (deepwater OR bathypelagic) | 479 / 40.446 | 480 / 2.318 | 489 / 4.487 |
+| d27 / multi_condition | freshwater ("South America" OR Amazon) ("air breathing" OR "air-breathing") | 166 / 108.872 | 166 / 2.722 | 166 / 3.236 |
+| d28 / multi_condition | marine (Atlantic OR Mediterranean) (commercial OR fisheries) | 795 / 83.779 | 795 / 2.792 | 807 / 3.350 |
+| d29 / boolean | (endemic OR restricted) (Madagascar OR Sulawesi) | 28 / 7.128 | 28 / 1.969 | 67 / 2.149 |
+| d30 / multi_condition | freshwater (spawning OR reproduction) (flood OR flooding) | 36 / 59.750 | 38 / 2.780 | 41 / 3.105 |
+| d31 / boolean | (parasite OR parasitic) (gills OR blood) | 81 / 38.036 | 89 / 2.553 | 92 / 4.273 |
+| d32 / boolean | (anadromous OR catadromous) (migration OR migratory) | 28 / 3.861 | 32 / 3.292 | 32 / 3.462 |
+| d33 / boolean | (coral OR reef) (bleaching OR aquarium) | 251 / 18.250 | 359 / 2.282 | 378 / 2.649 |
+| d34 / multi_condition | marine (Arctic OR Antarctic) (cold OR polar) | 58 / 28.398 | 61 / 2.554 | 66 / 2.698 |
+| d35 / multi_condition | freshwater (invasive OR introduced) (Europe OR America) | 76 / 34.039 | 77 / 2.608 | 90 / 2.576 |
+| d36 / boolean | ("sexual dimorphism" OR "sex change") (male OR female) | 63 / 39.325 | 63 / 2.327 | 68 / 2.636 |
+| f1 / structured_reference | marine | 5,402 / 52.207 | 5,402 / 1.341 | 5,414 / 1.789 |
+| f2 / structured_reference | freshwater | 4,726 / 43.867 | 4,726 / 1.686 | 4,732 / 2.160 |
+| f3 / structured_reference | brackish | 1,024 / 10.867 | 1,024 / 2.006 | 1,029 / 3.675 |
+| f4 / structured_reference | marine brackish | 710 / 42.386 | 710 / 2.072 | 722 / 2.427 |
+| f5 / structured_reference | freshwater brackish | 590 / 37.313 | 590 / 1.649 | 598 / 1.880 |
+| f6 / structured_reference | marine -freshwater | 4,974 / 70.016 | 4,974 / 2.499 | 4,972 / 3.243 |
+| f7 / structured_reference | freshwater -marine | 4,298 / 68.383 | 4,298 / 3.320 | 4,290 / 2.222 |
+| f8 / structured_reference | tropical | 6,166 / 61.335 | 6,166 / 1.418 | 6,184 / 1.385 |
+| f9 / structured_reference | subtropical | 1,598 / 15.913 | 1,600 / 1.601 | 1,620 / 1.641 |
+| f10 / structured_reference | temperate | 1,132 / 10.982 | 1,135 / 1.565 | 1,162 / 1.619 |
+| f11 / structured_reference | boreal | 21 / 0.977 | 21 / 1.437 | 22 / 1.377 |
+| f12 / structured_reference | polar | 80 / 1.825 | 80 / 1.520 | 81 / 1.879 |
+| f13 / structured_reference | "Least Concern" | 4,996 / 447.596 | 4,996 / 1.794 | 4,999 / 2.797 |
+| f14 / structured_reference | "Data Deficient" | 1,301 / 140.911 | 1,301 / 4.505 | 1,301 / 10.553 |
+| f15 / structured_reference | "Not Evaluated" | 9,712 / 879.114 | 9,712 / 3.188 | 9,712 / 2.604 |
+| f16 / structured_reference | "Near Threatened" | 251 / 27.302 | 251 / 1.611 | 258 / 1.788 |
+| f17 / structured_reference | "Vulnerable" | 387 / 21.734 | 387 / 1.238 | 402 / 1.621 |
+| f18 / structured_reference | "Endangered" | 533 / 28.381 | 533 / 1.405 | 550 / 1.820 |
+| f19 / structured_reference | "Critically Endangered" | 168 / 18.793 | 168 / 1.743 | 174 / 2.736 |
+| f20 / structured_reference | Cyprinidae | 702 / 8.436 | 701 / 1.528 | 708 / 1.999 |
+| f21 / structured_reference | Gobiidae | 564 / 7.215 | 564 / 1.663 | 565 / 2.017 |
+| f22 / structured_reference | Cichlidae | 371 / 4.941 | 371 / 1.710 | 371 / 1.749 |
+| f23 / structured_reference | Serranidae | 122 / 2.444 | 122 / 1.666 | 134 / 1.941 |
+| f24 / structured_reference | Salmonidae | 65 / 1.646 | 65 / 1.416 | 65 / 1.806 |
+
+A data-cleaning weakness is visible in the workload: the phrase life cycle matches the entire FishBase corpus. The saved More information sections retain navigation about life cycles and other topics. Such matches do not establish that each species has substantive life-cycle information. This template text should be excluded in a future extraction/index rebuild; it was retained in all compared snapshots for this evaluation.
+
+The five individually assessed discovery queries and five observed Google/FishBase controls form a separate evidence set. They are not multiplied into hundreds of independent judgments by these automatic checks. No claim of external-search superiority follows from the expanded local measurements.
+
+<code bash>
+uv run vinf evaluate corpus
+uv run vinf evaluate benchmark
+uv run vinf evaluate report
+</code>
+
+Corpus and benchmark commands require the full saved inputs. Report reproduction uses the frozen census, ranked lists, projected source attributes and compressed per-target lookup observations; it recomputes reference sets without the full corpus or JVM after dependency installation.
+
 ===== Questions, criteria and measures =====
 
-There are two deliberately separate tasks. Five established discovery queries test multi-condition fish-description retrieval on the same local corpus. Five known-item scientific-name controls compare our backends, Google and the native FishBase search form on queries each interface can express. The known-item controls are the five species examples already published in the first submission; they are easy positive checks, not a representative discovery benchmark.
+This smaller assessed/external component complements the complete corpus and broad workload statistics above. Five established discovery queries test multi-condition fish-description retrieval on the same local corpus. Five known-item scientific-name controls compare our backends, Google and the native FishBase search form on queries each interface can express. The known-item controls are the five species examples already published in the first submission; they are easy positive checks, not a representative discovery benchmark.
 
 The discovery query texts are unchanged from consultation 4. Labels address the information need, not only token co-occurrence: they require facts about the returned species. Each unique species in the pooled top-five results receives one binary judgment per query, shared across all three engines. Missing support receives 0; this is not a claim that the biological property is false. Explanations and source packets are provided below/in the evidence archive.
 
 Exploratory evidence-based binary assessment of the union of the three local top-five lists per discovery query. The same species receives the same label across engines. A positive label requires the explicit criterion to be supported by saved FishBase facts or accepted Wikipedia text. Unsupported is not a claim that the biological property is false. Explanations identify the relevant sections. No independent assessors, blind annotation, agreement statistic, complete relevance set or statistical significance test are claimed.
 
-P@5 = relevant species among the first five / 5. Missing result slots would count as 0. The macro mean gives each discovery query equal weight. Hit@1 = 1 when the first known-item result identifies the requested species, otherwise 0. Google identity is assessed from the visible title/snippet; destination accessibility is a separate observation. No recall, full-corpus accuracy or inter-assessor agreement is claimed.
+P@5 = relevant species among the first five / 5. Missing result slots would count as 0. The macro mean gives each discovery query equal weight. Hit@1 = 1 when the first known-item result identifies the requested species, otherwise 0. Google identity is assessed from the visible title/snippet; destination accessibility is a separate observation. These individually assessed queries do not supply full-corpus semantic recall or inter-assessor agreement.
 
 ===== Local comparison: relevance and latency =====
 
@@ -202,7 +478,7 @@ Entity-linking limitations remain separate from retrieval relevance. All 5,157 a
 
 ===== Reproduction and deliverables =====
 
-The recorded complete suite passed 32 tests. The refreshed native audit checked all 9,724 FishBase records, all 5,157 Wikipedia enrichments and Lucene CheckIndex without errors. Test/audit logs are included in the evidence archive.
+The recorded complete suite passed 33 tests. The refreshed native audit checked all 9,724 FishBase records, all 5,157 Wikipedia enrichments and Lucene CheckIndex without errors. Test/audit logs are included in the evidence archive.
 
 <code bash>
 uv run vinf spark status
@@ -217,7 +493,7 @@ collect reads the full saved indexes and source snapshots, executes the fixed lo
 Frozen files: 43 query/species judgments; 49 distinct source records including name-control results. Protocol SHA-256: ''1979e47ccd55f26b02539550292ad0656388ac78433ebc2914216df62a77c186''. Evidence SHA-256: ''a4f6a1153c8a02d32d7e2f0a89d65c6e1b98ba17435fb2965c6fec72634c25a1''.
 
   * [[https://github.com/ic-it/fiit-vinf|Current GitHub repository]]
-  * {{user:icit:vinf_source_20261201.zip|Current source, documentation and tests}}
-  * {{user:icit:vinf_evaluation_evidence_20261201.zip|Evaluation snapshots, judgments, source evidence and offline example}}
+  * {{user:icit:vinf_source_expanded_20261201.zip|Current source, documentation and tests}}
+  * {{user:icit:vinf_evaluation_expanded_20261201.zip|Evaluation snapshots, judgments, source evidence and offline example}}
 
 The full raw corpus and full indexes remain local. FishBase source extracts retain their attribution and non-commercial licence; Wikipedia extracts retain their CC BY-SA attribution and revision provenance. The source-code archive excludes the full datasets and native build cache.

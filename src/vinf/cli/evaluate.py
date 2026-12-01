@@ -48,3 +48,44 @@ def report():
 
     for path in build_reports(_root()):
         console.print(str(path), markup=False)
+
+
+@app.command()
+@guarded
+def corpus():
+    """Measure every saved species, Wikipedia page and accepted link offline."""
+    from vinf.corpus_analysis import census
+
+    project = active_project(required=True)
+    with console.status("Measuring corpus") as status:
+        result = census(
+            project.root,
+            project.resolve(project.config.lucene.fishbase),
+            project.resolve(project.config.lucene.linked),
+            project.root / "reports/evaluation/corpus.json",
+            progress=status.update,
+        )
+    console.print(
+        f"Measured {result.documents:,} species, {result.linked:,} links and {result.wiki_pages:,} saved Wikipedia pages."
+    )
+
+
+@app.command()
+@guarded
+def benchmark():
+    """Run the frozen broad workload and every scientific-name identity control."""
+    from vinf.benchmark import run_benchmark
+
+    project = active_project(required=True)
+    result = run_benchmark(
+        project.root,
+        project.resolve(project.config.indexed),
+        project.resolve(project.config.lucene.indexed),
+        project.resolve(project.config.lucene.fishbase),
+        project.resolve(project.config.lucene.linked),
+        project.root / "reports/evaluation/benchmark.json",
+        progress=lambda message: console.print(message, markup=False),
+    )
+    console.print(
+        f"Saved {len(result.comparison.cases)} workload queries and {result.lookup_queries:,} complete identity controls across three backends."
+    )

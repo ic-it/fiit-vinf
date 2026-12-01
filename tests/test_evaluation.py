@@ -1,5 +1,6 @@
 """Two small checks for complete labels and honest top-k denominators."""
 
+import math
 import unittest
 from datetime import UTC, datetime
 
@@ -17,6 +18,30 @@ from vinf.evaluation import (
 
 
 class EvaluationChecks(unittest.TestCase):
+    def test_structured_reference_metrics_and_exclusions(self):
+        from vinf_core.records import SpeciesRecord, Taxonomy
+
+        from vinf.benchmark import FactRule, reference_metric
+
+        metric = reference_metric("f1", "check", ("other", "target"), {"target"}, 10)
+        self.assertEqual(metric.precision_at_k, 0.1)
+        self.assertEqual(metric.recall_at_k, 1)
+        self.assertAlmostEqual(metric.ndcg_at_k, 1 / math.log2(3))
+        record = SpeciesRecord(
+            profile="test",
+            source_name="test",
+            scientific_name="Test fish",
+            species_key="test fish",
+            taxonomy=Taxonomy(),
+            environments=("marine", "freshwater"),
+        )
+        self.assertTrue(FactRule(environments=("marine",)).matches(record))
+        self.assertFalse(
+            FactRule(
+                environments=("marine",), exclude_environments=("freshwater",)
+            ).matches(record)
+        )
+
     def setUp(self):
         self.case = EvaluationCase(
             id="q1",

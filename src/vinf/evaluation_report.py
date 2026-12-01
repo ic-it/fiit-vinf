@@ -21,8 +21,8 @@ from vinf.evaluation import (
 )
 from vinf.lucene_report import REPOSITORY, cell
 
-SOURCE_ZIP = "vinf_source_20261201.zip"
-EVIDENCE_ZIP = "vinf_evaluation_evidence_20261201.zip"
+SOURCE_ZIP = "vinf_source_expanded_20261201.zip"
+EVIDENCE_ZIP = "vinf_evaluation_expanded_20261201.zip"
 
 
 def build_reports(root: Path):
@@ -83,13 +83,13 @@ def build_reports(root: Path):
         "",
         "===== Questions, criteria and measures =====",
         "",
-        "There are two deliberately separate tasks. Five established discovery queries test multi-condition fish-description retrieval on the same local corpus. Five known-item scientific-name controls compare our backends, Google and the native FishBase search form on queries each interface can express. The known-item controls are the five species examples already published in the first submission; they are easy positive checks, not a representative discovery benchmark.",
+        "This smaller assessed/external component complements the complete corpus and broad workload statistics above. Five established discovery queries test multi-condition fish-description retrieval on the same local corpus. Five known-item scientific-name controls compare our backends, Google and the native FishBase search form on queries each interface can express. The known-item controls are the five species examples already published in the first submission; they are easy positive checks, not a representative discovery benchmark.",
         "",
         "The discovery query texts are unchanged from consultation 4. Labels address the information need, not only token co-occurrence: they require facts about the returned species. Each unique species in the pooled top-five results receives one binary judgment per query, shared across all three engines. Missing support receives 0; this is not a claim that the biological property is false. Explanations and source packets are provided below/in the evidence archive.",
         "",
         judgments.method,
         "",
-        "P@5 = relevant species among the first five / 5. Missing result slots would count as 0. The macro mean gives each discovery query equal weight. Hit@1 = 1 when the first known-item result identifies the requested species, otherwise 0. Google identity is assessed from the visible title/snippet; destination accessibility is a separate observation. No recall, full-corpus accuracy or inter-assessor agreement is claimed.",
+        "P@5 = relevant species among the first five / 5. Missing result slots would count as 0. The macro mean gives each discovery query equal weight. Hit@1 = 1 when the first known-item result identifies the requested species, otherwise 0. Google identity is assessed from the visible title/snippet; destination accessibility is a separate observation. These individually assessed queries do not supply full-corpus semantic recall or inter-assessor agreement.",
         "",
         "===== Local comparison: relevance and latency =====",
         "",
@@ -245,6 +245,10 @@ def build_reports(root: Path):
         "The full raw corpus and full indexes remain local. FishBase source extracts retain their attribution and non-commercial licence; Wikipedia extracts retain their CC BY-SA attribution and revision provenance. The source-code archive excludes the full datasets and native build cache.",
         "",
     ]
+    from vinf.analysis_report import analysis_sections
+
+    position = lines.index("===== Questions, criteria and measures =====")
+    lines[position:position] = analysis_sections(root)
     final = [
         "====== Second submission - Fish species search ======",
         "",
@@ -346,7 +350,7 @@ def build_reports(root: Path):
         "",
     ]
     # Keep the second submission self-contained, including all actual result tables.
-    final += lines[lines.index("===== Questions, criteria and measures =====") :]
+    final += lines[lines.index("===== Complete corpus census =====") :]
     final += [
         "===== Verification and provenance =====",
         "",

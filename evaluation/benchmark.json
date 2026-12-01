@@ -1,0 +1,556 @@
+{
+  "description": "Frozen broad workload: 36 thematic/syntax observations and 24 tasks whose complete reference sets are computed from structured FishBase attributes before search. In addition every indexed scientific name is queried once per backend. These automatic controls complement, and do not replace, the separately judged discovery queries. No external-system or general biological accuracy is inferred.",
+  "repetitions": 3,
+  "top_k": 10,
+  "lookup_order_seed": "fish-species-evaluation-20261201",
+  "cases": [
+    {
+      "id": "d1",
+      "group": "discovery",
+      "question": "Which marine fish descriptions refer to the tropical or subtropical Western Pacific?",
+      "description": "Explore a region and climate together. The text must contain marine, the exact phrase Western Pacific, and tropical or subtropical. The standalone word freshwater excludes the document, including descriptions of species that also occur in fresh water.",
+      "query": "marine \"Western Pacific\" (tropical OR subtropical) -freshwater"
+    },
+    {
+      "id": "d2",
+      "group": "discovery",
+      "question": "Which freshwater fish descriptions mention threatened species in the Mekong or Chao Phraya basins?",
+      "description": "Find regional conservation candidates. The text must contain freshwater, either Mekong or the exact phrase Chao Phraya, and Endangered or Vulnerable. Endangered also matches the word in Critically Endangered. A mention of either river is sufficient; the query does not require both.",
+      "query": "freshwater (Mekong OR \"Chao Phraya\") (Endangered OR Vulnerable)"
+    },
+    {
+      "id": "d3",
+      "group": "discovery",
+      "question": "Which marine descriptions combine reef habitats with crustacean or mollusk feeding terms?",
+      "description": "Explore habitat and diet vocabulary together. The text must contain marine, either exact phrase coral reefs or rocky reefs, and at least one of crustaceans, mollusks or molluscs. Both spellings of mollusks are explicit alternatives. Read the returned description to check the feeding relationship.",
+      "query": "marine (\"coral reefs\" OR \"rocky reefs\") (crustaceans OR mollusks OR molluscs)"
+    },
+    {
+      "id": "d4",
+      "group": "discovery",
+      "question": "Which freshwater fish descriptions connect cave habitats with blindness?",
+      "description": "Find candidates for studying cave-related loss of vision. The text must contain freshwater, at least one of cave, caves or subterranean, and blind or eyeless. Singular and plural forms are written explicitly because the search does not perform stemming.",
+      "query": "freshwater (cave OR caves OR subterranean) (blind OR eyeless)"
+    },
+    {
+      "id": "d5",
+      "group": "discovery",
+      "question": "Which freshwater fish descriptions mention migration in Europe or the Danube without marine references?",
+      "description": "Explore freshwater migration with European distribution terms. The text must contain freshwater, migratory or potamodromous, and Europe or Danube. The standalone word marine excludes the document. Danube is an alternative to Europe, so a description need not contain the broader region's name.",
+      "query": "freshwater (migratory OR potamodromous) (Europe OR Danube) -marine"
+    },
+    {
+      "id": "d6",
+      "group": "phrase",
+      "query": "\"coral reefs\"",
+      "question": "Find descriptions mentioning coral reefs.",
+      "description": "Workload observation only; no automatic semantic relevance labels. Find descriptions mentioning coral reefs."
+    },
+    {
+      "id": "d7",
+      "group": "phrase",
+      "query": "\"non-migratory\"",
+      "question": "Find the hyphenated non-migratory phrase; the two analyzers have different punctuation semantics.",
+      "description": "Workload observation only; no automatic semantic relevance labels. Find the hyphenated non-migratory phrase; the two analyzers have different punctuation semantics."
+    },
+    {
+      "id": "d8",
+      "group": "phrase",
+      "query": "\"dorsal spines\"",
+      "question": "Find anatomical descriptions of dorsal spines.",
+      "description": "Workload observation only; no automatic semantic relevance labels. Find anatomical descriptions of dorsal spines."
+    },
+    {
+      "id": "d9",
+      "group": "phrase",
+      "query": "\"air-breathing\"",
+      "question": "Find the hyphenated air-breathing phrase.",
+      "description": "Workload observation only; no automatic semantic relevance labels. Find the hyphenated air-breathing phrase."
+    },
+    {
+      "id": "d10",
+      "group": "phrase",
+      "query": "\"life cycle\"",
+      "question": "Find descriptions referring to a life cycle.",
+      "description": "Workload observation only; no automatic semantic relevance labels. Find descriptions referring to a life cycle."
+    },
+    {
+      "id": "d11",
+      "group": "phrase",
+      "query": "\"mouth brooding\"",
+      "question": "Find the literal mouth brooding expression.",
+      "description": "Workload observation only; no automatic semantic relevance labels. Find the literal mouth brooding expression."
+    },
+    {
+      "id": "d12",
+      "group": "single",
+      "query": "bioluminescent",
+      "question": "Explore bioluminescent species descriptions.",
+      "description": "Workload observation only; no automatic semantic relevance labels. Explore bioluminescent species descriptions."
+    },
+    {
+      "id": "d13",
+      "group": "single",
+      "query": "venomous",
+      "question": "Explore venom-related descriptions.",
+      "description": "Workload observation only; no automatic semantic relevance labels. Explore venom-related descriptions."
+    },
+    {
+      "id": "d14",
+      "group": "single",
+      "query": "electric",
+      "question": "Explore mentions of electric fishes and organs.",
+      "description": "Workload observation only; no automatic semantic relevance labels. Explore mentions of electric fishes and organs."
+    },
+    {
+      "id": "d15",
+      "group": "single",
+      "query": "seamount",
+      "question": "Explore mentions of seamounts.",
+      "description": "Workload observation only; no automatic semantic relevance labels. Explore mentions of seamounts."
+    },
+    {
+      "id": "d16",
+      "group": "single",
+      "query": "Mekong",
+      "question": "Explore descriptions connected with the Mekong.",
+      "description": "Workload observation only; no automatic semantic relevance labels. Explore descriptions connected with the Mekong."
+    },
+    {
+      "id": "d17",
+      "group": "negative_control",
+      "query": "aaptosyaxzzzz",
+      "question": "A deliberately invented token; report the observed result count.",
+      "description": "Workload observation only; no automatic semantic relevance labels. A deliberately invented token; report the observed result count."
+    },
+    {
+      "id": "d18",
+      "group": "negative_control",
+      "query": "\"Mekong glacier\"",
+      "question": "An unlikely phrase control, with no assumed biological relevance label.",
+      "description": "Workload observation only; no automatic semantic relevance labels. An unlikely phrase control, with no assumed biological relevance label."
+    },
+    {
+      "id": "d19",
+      "group": "boolean",
+      "query": "(pelagic OR benthopelagic) (Atlantic OR Pacific)",
+      "question": "Combine ocean and water-column vocabulary.",
+      "description": "Workload observation only; no automatic semantic relevance labels. Combine ocean and water-column vocabulary."
+    },
+    {
+      "id": "d20",
+      "group": "boolean",
+      "query": "(plankton OR zooplankton) (juveniles OR larvae)",
+      "question": "Explore plankton and early life stages.",
+      "description": "Workload observation only; no automatic semantic relevance labels. Explore plankton and early life stages."
+    },
+    {
+      "id": "d21",
+      "group": "exclusion",
+      "query": "(venomous OR poisonous) -harmless",
+      "question": "Require hazard vocabulary while excluding harmless.",
+      "description": "Workload observation only; no automatic semantic relevance labels. Require hazard vocabulary while excluding harmless."
+    },
+    {
+      "id": "d22",
+      "group": "multi_condition",
+      "query": "freshwater (Asia OR Africa) (omnivorous OR herbivorous)",
+      "question": "Combine freshwater occurrence, region and feeding vocabulary.",
+      "description": "Workload observation only; no automatic semantic relevance labels. Combine freshwater occurrence, region and feeding vocabulary."
+    },
+    {
+      "id": "d23",
+      "group": "multi_condition",
+      "query": "marine (nocturnal OR night) (shrimps OR crabs)",
+      "question": "Combine marine occurrence, activity and prey vocabulary.",
+      "description": "Workload observation only; no automatic semantic relevance labels. Combine marine occurrence, activity and prey vocabulary."
+    },
+    {
+      "id": "d24",
+      "group": "boolean",
+      "query": "brackish (mangroves OR estuaries)",
+      "question": "Explore brackish and coastal habitat vocabulary.",
+      "description": "Workload observation only; no automatic semantic relevance labels. Explore brackish and coastal habitat vocabulary."
+    },
+    {
+      "id": "d25",
+      "group": "boolean",
+      "query": "freshwater (electric OR electrogenic)",
+      "question": "Explore electric freshwater species.",
+      "description": "Workload observation only; no automatic semantic relevance labels. Explore electric freshwater species."
+    },
+    {
+      "id": "d26",
+      "group": "boolean",
+      "query": "marine (deepwater OR bathypelagic)",
+      "question": "Explore deep marine habitats.",
+      "description": "Workload observation only; no automatic semantic relevance labels. Explore deep marine habitats."
+    },
+    {
+      "id": "d27",
+      "group": "multi_condition",
+      "query": "freshwater (\"South America\" OR Amazon) (\"air breathing\" OR \"air-breathing\")",
+      "question": "Combine region with alternative spellings of air breathing.",
+      "description": "Workload observation only; no automatic semantic relevance labels. Combine region with alternative spellings of air breathing."
+    },
+    {
+      "id": "d28",
+      "group": "multi_condition",
+      "query": "marine (Atlantic OR Mediterranean) (commercial OR fisheries)",
+      "question": "Explore marine fishery descriptions in two regions.",
+      "description": "Workload observation only; no automatic semantic relevance labels. Explore marine fishery descriptions in two regions."
+    },
+    {
+      "id": "d29",
+      "group": "boolean",
+      "query": "(endemic OR restricted) (Madagascar OR Sulawesi)",
+      "question": "Explore restricted ranges on two islands.",
+      "description": "Workload observation only; no automatic semantic relevance labels. Explore restricted ranges on two islands."
+    },
+    {
+      "id": "d30",
+      "group": "multi_condition",
+      "query": "freshwater (spawning OR reproduction) (flood OR flooding)",
+      "question": "Explore reproduction associated with flooding.",
+      "description": "Workload observation only; no automatic semantic relevance labels. Explore reproduction associated with flooding."
+    },
+    {
+      "id": "d31",
+      "group": "boolean",
+      "query": "(parasite OR parasitic) (gills OR blood)",
+      "question": "Explore parasitic feeding and attachment vocabulary.",
+      "description": "Workload observation only; no automatic semantic relevance labels. Explore parasitic feeding and attachment vocabulary."
+    },
+    {
+      "id": "d32",
+      "group": "boolean",
+      "query": "(anadromous OR catadromous) (migration OR migratory)",
+      "question": "Explore diadromous migration vocabulary.",
+      "description": "Workload observation only; no automatic semantic relevance labels. Explore diadromous migration vocabulary."
+    },
+    {
+      "id": "d33",
+      "group": "boolean",
+      "query": "(coral OR reef) (bleaching OR aquarium)",
+      "question": "Explore reef threats and aquarium mentions.",
+      "description": "Workload observation only; no automatic semantic relevance labels. Explore reef threats and aquarium mentions."
+    },
+    {
+      "id": "d34",
+      "group": "multi_condition",
+      "query": "marine (Arctic OR Antarctic) (cold OR polar)",
+      "question": "Explore polar marine descriptions.",
+      "description": "Workload observation only; no automatic semantic relevance labels. Explore polar marine descriptions."
+    },
+    {
+      "id": "d35",
+      "group": "multi_condition",
+      "query": "freshwater (invasive OR introduced) (Europe OR America)",
+      "question": "Explore introductions of freshwater species.",
+      "description": "Workload observation only; no automatic semantic relevance labels. Explore introductions of freshwater species."
+    },
+    {
+      "id": "d36",
+      "group": "boolean",
+      "query": "(\"sexual dimorphism\" OR \"sex change\") (male OR female)",
+      "question": "Explore reproduction and sex-related descriptions.",
+      "description": "Workload observation only; no automatic semantic relevance labels. Explore reproduction and sex-related descriptions."
+    },
+    {
+      "id": "f1",
+      "group": "structured_reference",
+      "query": "marine",
+      "question": "Marine classification",
+      "description": "Reference membership is evaluated directly from saved SpeciesRecord attributes for every FishBase identity. It is not a new independent biological assessment.",
+      "reference": {
+        "environments": [
+          "marine"
+        ]
+      }
+    },
+    {
+      "id": "f2",
+      "group": "structured_reference",
+      "query": "freshwater",
+      "question": "Freshwater classification",
+      "description": "Reference membership is evaluated directly from saved SpeciesRecord attributes for every FishBase identity. It is not a new independent biological assessment.",
+      "reference": {
+        "environments": [
+          "freshwater"
+        ]
+      }
+    },
+    {
+      "id": "f3",
+      "group": "structured_reference",
+      "query": "brackish",
+      "question": "Brackish classification",
+      "description": "Reference membership is evaluated directly from saved SpeciesRecord attributes for every FishBase identity. It is not a new independent biological assessment.",
+      "reference": {
+        "environments": [
+          "brackish"
+        ]
+      }
+    },
+    {
+      "id": "f4",
+      "group": "structured_reference",
+      "query": "marine brackish",
+      "question": "Both marine and brackish classifications",
+      "description": "Reference membership is evaluated directly from saved SpeciesRecord attributes for every FishBase identity. It is not a new independent biological assessment.",
+      "reference": {
+        "environments": [
+          "marine",
+          "brackish"
+        ]
+      }
+    },
+    {
+      "id": "f5",
+      "group": "structured_reference",
+      "query": "freshwater brackish",
+      "question": "Both freshwater and brackish classifications",
+      "description": "Reference membership is evaluated directly from saved SpeciesRecord attributes for every FishBase identity. It is not a new independent biological assessment.",
+      "reference": {
+        "environments": [
+          "freshwater",
+          "brackish"
+        ]
+      }
+    },
+    {
+      "id": "f6",
+      "group": "structured_reference",
+      "query": "marine -freshwater",
+      "question": "Marine classification with no freshwater classification",
+      "description": "Reference membership is evaluated directly from saved SpeciesRecord attributes for every FishBase identity. It is not a new independent biological assessment.",
+      "reference": {
+        "environments": [
+          "marine"
+        ],
+        "exclude_environments": [
+          "freshwater"
+        ]
+      }
+    },
+    {
+      "id": "f7",
+      "group": "structured_reference",
+      "query": "freshwater -marine",
+      "question": "Freshwater classification with no marine classification",
+      "description": "Reference membership is evaluated directly from saved SpeciesRecord attributes for every FishBase identity. It is not a new independent biological assessment.",
+      "reference": {
+        "environments": [
+          "freshwater"
+        ],
+        "exclude_environments": [
+          "marine"
+        ]
+      }
+    },
+    {
+      "id": "f8",
+      "group": "structured_reference",
+      "query": "tropical",
+      "question": "Climate classified as tropical",
+      "description": "Reference membership is evaluated directly from saved SpeciesRecord attributes for every FishBase identity. It is not a new independent biological assessment.",
+      "reference": {
+        "climates": [
+          "tropical"
+        ]
+      }
+    },
+    {
+      "id": "f9",
+      "group": "structured_reference",
+      "query": "subtropical",
+      "question": "Climate classified as subtropical",
+      "description": "Reference membership is evaluated directly from saved SpeciesRecord attributes for every FishBase identity. It is not a new independent biological assessment.",
+      "reference": {
+        "climates": [
+          "subtropical"
+        ]
+      }
+    },
+    {
+      "id": "f10",
+      "group": "structured_reference",
+      "query": "temperate",
+      "question": "Climate classified as temperate",
+      "description": "Reference membership is evaluated directly from saved SpeciesRecord attributes for every FishBase identity. It is not a new independent biological assessment.",
+      "reference": {
+        "climates": [
+          "temperate"
+        ]
+      }
+    },
+    {
+      "id": "f11",
+      "group": "structured_reference",
+      "query": "boreal",
+      "question": "Climate classified as boreal",
+      "description": "Reference membership is evaluated directly from saved SpeciesRecord attributes for every FishBase identity. It is not a new independent biological assessment.",
+      "reference": {
+        "climates": [
+          "boreal"
+        ]
+      }
+    },
+    {
+      "id": "f12",
+      "group": "structured_reference",
+      "query": "polar",
+      "question": "Climate classified as polar",
+      "description": "Reference membership is evaluated directly from saved SpeciesRecord attributes for every FishBase identity. It is not a new independent biological assessment.",
+      "reference": {
+        "climates": [
+          "polar"
+        ]
+      }
+    },
+    {
+      "id": "f13",
+      "group": "structured_reference",
+      "query": "\"Least Concern\"",
+      "question": "FishBase IUCN code is LC",
+      "description": "Reference membership is evaluated directly from saved SpeciesRecord attributes for every FishBase identity. It is not a new independent biological assessment.",
+      "reference": {
+        "iucn": [
+          "LC"
+        ]
+      }
+    },
+    {
+      "id": "f14",
+      "group": "structured_reference",
+      "query": "\"Data Deficient\"",
+      "question": "FishBase IUCN code is DD",
+      "description": "Reference membership is evaluated directly from saved SpeciesRecord attributes for every FishBase identity. It is not a new independent biological assessment.",
+      "reference": {
+        "iucn": [
+          "DD"
+        ]
+      }
+    },
+    {
+      "id": "f15",
+      "group": "structured_reference",
+      "query": "\"Not Evaluated\"",
+      "question": "FishBase IUCN code is NE",
+      "description": "Reference membership is evaluated directly from saved SpeciesRecord attributes for every FishBase identity. It is not a new independent biological assessment.",
+      "reference": {
+        "iucn": [
+          "NE"
+        ]
+      }
+    },
+    {
+      "id": "f16",
+      "group": "structured_reference",
+      "query": "\"Near Threatened\"",
+      "question": "FishBase IUCN code is NT",
+      "description": "Reference membership is evaluated directly from saved SpeciesRecord attributes for every FishBase identity. It is not a new independent biological assessment.",
+      "reference": {
+        "iucn": [
+          "NT"
+        ]
+      }
+    },
+    {
+      "id": "f17",
+      "group": "structured_reference",
+      "query": "\"Vulnerable\"",
+      "question": "FishBase IUCN code is VU",
+      "description": "Reference membership is evaluated directly from saved SpeciesRecord attributes for every FishBase identity. It is not a new independent biological assessment.",
+      "reference": {
+        "iucn": [
+          "VU"
+        ]
+      }
+    },
+    {
+      "id": "f18",
+      "group": "structured_reference",
+      "query": "\"Endangered\"",
+      "question": "FishBase IUCN code is EN",
+      "description": "Reference membership is evaluated directly from saved SpeciesRecord attributes for every FishBase identity. It is not a new independent biological assessment.",
+      "reference": {
+        "iucn": [
+          "EN"
+        ]
+      }
+    },
+    {
+      "id": "f19",
+      "group": "structured_reference",
+      "query": "\"Critically Endangered\"",
+      "question": "FishBase IUCN code is CR",
+      "description": "Reference membership is evaluated directly from saved SpeciesRecord attributes for every FishBase identity. It is not a new independent biological assessment.",
+      "reference": {
+        "iucn": [
+          "CR"
+        ]
+      }
+    },
+    {
+      "id": "f20",
+      "group": "structured_reference",
+      "query": "Cyprinidae",
+      "question": "FishBase family is Cyprinidae",
+      "description": "Reference membership is evaluated directly from saved SpeciesRecord attributes for every FishBase identity. It is not a new independent biological assessment.",
+      "reference": {
+        "families": [
+          "Cyprinidae"
+        ]
+      }
+    },
+    {
+      "id": "f21",
+      "group": "structured_reference",
+      "query": "Gobiidae",
+      "question": "FishBase family is Gobiidae",
+      "description": "Reference membership is evaluated directly from saved SpeciesRecord attributes for every FishBase identity. It is not a new independent biological assessment.",
+      "reference": {
+        "families": [
+          "Gobiidae"
+        ]
+      }
+    },
+    {
+      "id": "f22",
+      "group": "structured_reference",
+      "query": "Cichlidae",
+      "question": "FishBase family is Cichlidae",
+      "description": "Reference membership is evaluated directly from saved SpeciesRecord attributes for every FishBase identity. It is not a new independent biological assessment.",
+      "reference": {
+        "families": [
+          "Cichlidae"
+        ]
+      }
+    },
+    {
+      "id": "f23",
+      "group": "structured_reference",
+      "query": "Serranidae",
+      "question": "FishBase family is Serranidae",
+      "description": "Reference membership is evaluated directly from saved SpeciesRecord attributes for every FishBase identity. It is not a new independent biological assessment.",
+      "reference": {
+        "families": [
+          "Serranidae"
+        ]
+      }
+    },
+    {
+      "id": "f24",
+      "group": "structured_reference",
+      "query": "Salmonidae",
+      "question": "FishBase family is Salmonidae",
+      "description": "Reference membership is evaluated directly from saved SpeciesRecord attributes for every FishBase identity. It is not a new independent biological assessment.",
+      "reference": {
+        "families": [
+          "Salmonidae"
+        ]
+      }
+    }
+  ]
+}
