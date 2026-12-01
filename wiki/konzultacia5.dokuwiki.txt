@@ -1,0 +1,223 @@
+====== Fifth consultation - Search evaluation ======
+
+[[user:icit:start|Project]] · [[user:icit:odovzdanie2|Second submission]] · [[user:icit:konzultacia4|PyLucene design]]
+
+Evaluation recorded on 2026-12-01. Source: [[https://github.com/ic-it/fiit-vinf|ic-it/fiit-vinf]]. The application is demonstrated through its independent Typer/Rich commands.
+
+===== Questions, criteria and measures =====
+
+There are two deliberately separate tasks. Five established discovery queries test multi-condition fish-description retrieval on the same local corpus. Five known-item scientific-name controls compare our backends, Google and the native FishBase search form on queries each interface can express. The known-item controls are the five species examples already published in the first submission; they are easy positive checks, not a representative discovery benchmark.
+
+The discovery query texts are unchanged from consultation 4. Labels address the information need, not only token co-occurrence: they require facts about the returned species. Each unique species in the pooled top-five results receives one binary judgment per query, shared across all three engines. Missing support receives 0; this is not a claim that the biological property is false. Explanations and source packets are provided below/in the evidence archive.
+
+Exploratory evidence-based binary assessment of the union of the three local top-five lists per discovery query. The same species receives the same label across engines. A positive label requires the explicit criterion to be supported by saved FishBase facts or accepted Wikipedia text. Unsupported is not a claim that the biological property is false. Explanations identify the relevant sections. No independent assessors, blind annotation, agreement statistic, complete relevance set or statistical significance test are claimed.
+
+P@5 = relevant species among the first five / 5. Missing result slots would count as 0. The macro mean gives each discovery query equal weight. Hit@1 = 1 when the first known-item result identifies the requested species, otherwise 0. Google identity is assessed from the visible title/snippet; destination accessibility is a separate observation. No recall, full-corpus accuracy or inter-assessor agreement is claimed.
+
+===== Local comparison: relevance and latency =====
+
+All three indexes/scopes search the same 9,724 FishBase identities. Runs are self-written BM25, Lucene using FishBase fields, and Lucene using FishBase plus Wikipedia fields. There is one warm-up followed by 5 repetitions per query/backend. Times are local medians in milliseconds, including index opening and result construction, with JVM startup excluded. Cache state is not controlled; external network time is not mixed with local latency. Analysers, field statistics and phrase scoring differ between the old and new backends.
+
+^ Query ^ Self-written BM25 P@5 ^ Lucene FishBase P@5 ^ Lucene enriched P@5 ^
+| q1 | 0.80 | 0.80 | 1.00 |
+| q2 | 1.00 | 1.00 | 1.00 |
+| q3 | 1.00 | 1.00 | 1.00 |
+| q4 | 1.00 | 1.00 | 1.00 |
+| q5 | 1.00 | 1.00 | 1.00 |
+| Macro mean | 0.96 | 0.96 | 1.00 |
+
+The observed difference is limited to this small pooled sample. Wikipedia enrichment changes the ranking and improves the q1 top-five score here; most other queries already have a fully relevant top five. These measurements do not establish a general advantage over other search systems.
+
+==== q1: Which marine fish descriptions refer to the tropical or subtropical Western Pacific? ====
+
+<code text>
+marine "Western Pacific" (tropical OR subtropical) -freshwater
+</code>
+
+Explore a region and climate together. The text must contain marine, the exact phrase Western Pacific, and tropical or subtropical. The standalone word freshwater excludes the document, including descriptions of species that also occur in fresh water.
+
+Relevance criterion: The saved description explicitly places this marine species in the western Pacific and identifies its climate or range as tropical/subtropical. A word inside another geographic feature, reference or an unrelated species is insufficient.
+
+^ Engine ^ Matches ^ P@5 ^ Median ms ^ Ordered top five (FishBase ID; relevance 1/0) ^
+| self-written BM25 | 528 | 0.80 | 179.476 | 1. Echiodon anchipterus (62014; 1); 2. Odontanthias rhodopeplus (10631; 1); 3. Odontanthias unimaculatus (24847; 1); 4. Scopelosaurus mauli (22977; 1); 5. Symbolophorus boops (7298; 0) |
+| Lucene FishBase | 530 | 0.80 | 5.375 | 1. Symphurus thermophilus (64628; 1); 2. Argyropelecus lychnus (11549; 0); 3. Ostichthys spiniger (69072; 1); 4. Etrumeus micropus (60868; 1); 5. Ostorhinchus doederleini (8587; 1) |
+| Lucene enriched | 622 | 1.00 | 4.976 | 1. Symphurus thermophilus (64628; 1); 2. Ophichthus woosuitingi (59379; 1); 3. Tomiyamichthys russus (59828; 1); 4. Paracaesio caerulea (189; 1); 5. Ophichthus roseus (59376; 1) |
+
+^ Species / source ^ Relevant ^ Evidence-based reason ^
+| [[https://www.fishbase.se/summary/62014|Echiodon anchipterus (62014)]] | 1 | FishBase Environment classifies the species as marine/subtropical; Distribution lists Japan, the Philippines and Australia in the western Pacific. |
+| [[https://www.fishbase.se/summary/10631|Odontanthias rhodopeplus (10631)]] | 1 | FishBase Environment is marine/subtropical and Distribution explicitly gives the western Pacific, Japan to Celebes. |
+| [[https://www.fishbase.se/summary/24847|Odontanthias unimaculatus (24847)]] | 1 | FishBase Environment is marine/subtropical and Distribution gives southern Japan, Taiwan and the Philippines in the western Pacific. |
+| [[https://www.fishbase.se/summary/SpeciesSummary.php?id=22977&lang=English|Scopelosaurus mauli (22977)]] | 1 | FishBase Distribution explicitly describes tropical and subtropical waters of the western Indian and western Pacific oceans; the Environment section is marine. |
+| [[https://www.fishbase.se/summary/7298|Symbolophorus boops (7298)]] | 0 | The saved source does not establish a tropical/subtropical climate for this species. Subtropical Convergence is a geographic boundary, and tropical also occurs in a reference title; these token matches do not establish the requested climate. |
+| [[https://www.fishbase.se/summary/64628|Symphurus thermophilus (64628)]] | 1 | FishBase Environment is marine/tropical and Distribution places the species at western Pacific hydrothermal vents. |
+| [[https://www.fishbase.se/summary/SpeciesSummary.php?id=11549&lang=English|Argyropelecus lychnus (11549)]] | 0 | Tropical occurs in the common name Tropical hatchetfish. Environment instead says deep-water, and the saved description gives no explicit tropical/subtropical climate statement; the vernacular name alone is insufficient. |
+| [[https://www.fishbase.se/summary/SpeciesSummary.php?id=69072&lang=English|Ostichthys spiniger (69072)]] | 1 | FishBase Environment is marine/tropical and Distribution explicitly gives Papua New Guinea in the western Pacific. |
+| [[https://www.fishbase.se/summary/60868|Etrumeus micropus (60868)]] | 1 | FishBase Environment is marine/subtropical and Distribution gives the western Pacific from southeast Japan to the South China Sea. |
+| [[https://www.fishbase.se/summary/SpeciesSummary.php?id=8587&lang=English|Ostorhinchus doederleini (8587)]] | 1 | FishBase Environment and Distribution explicitly identify subtropical marine waters of the western Pacific; the Wikipedia lead corroborates the range. |
+| [[https://www.fishbase.se/summary/SpeciesSummary.php?id=59379&lang=English|Ophichthus woosuitingi (59379)]] | 1 | FishBase Environment is marine/subtropical and Distribution is western Pacific; the Wikipedia lead independently repeats these conditions. |
+| [[https://www.fishbase.se/summary/59828|Tomiyamichthys russus (59828)]] | 1 | FishBase Environment is marine/tropical and Distribution is the South China Sea, western Pacific. |
+| [[https://www.fishbase.se/summary/SpeciesSummary.php?id=189&lang=English|Paracaesio caerulea (189)]] | 1 | FishBase Environment is marine/subtropical and Distribution explicitly places the species in the western Pacific. |
+| [[https://www.fishbase.se/summary/SpeciesSummary.php?id=59376&lang=English|Ophichthus roseus (59376)]] | 1 | FishBase Environment is marine/tropical and Distribution is western Pacific; the Wikipedia lead corroborates both. |
+
+==== q2: Which freshwater fish descriptions mention threatened species in the Mekong or Chao Phraya basins? ====
+
+<code text>
+freshwater (Mekong OR "Chao Phraya") (Endangered OR Vulnerable)
+</code>
+
+Find regional conservation candidates. The text must contain freshwater, either Mekong or the exact phrase Chao Phraya, and Endangered or Vulnerable. Endangered also matches the word in Critically Endangered. A mention of either river is sufficient; the query does not require both.
+
+Relevance criterion: The species has freshwater occurrence, occurs in the Mekong or Chao Phraya basin, and a saved FishBase or accepted Wikipedia conservation assessment is CR, EN or VU. A generic use of vulnerable in prose is insufficient.
+
+^ Engine ^ Matches ^ P@5 ^ Median ms ^ Ordered top five (FishBase ID; relevance 1/0) ^
+| self-written BM25 | 17 | 1.00 | 24.618 | 1. Oxygaster pointoni (27041; 1); 2. Ambastaia sidthimunki (10910; 1); 3. Oreoglanis siamensis (6194; 1); 4. Pangasianodon hypophthalmus (14154; 1); 5. Probarbus jullieni (5422; 1) |
+| Lucene FishBase | 17 | 1.00 | 2.888 | 1. Oxygaster pointoni (27041; 1); 2. Ambastaia sidthimunki (10910; 1); 3. Oreoglanis siamensis (6194; 1); 4. Pangasianodon hypophthalmus (14154; 1); 5. Probarbus jullieni (5422; 1) |
+| Lucene enriched | 17 | 1.00 | 3.187 | 1. Pangasianodon hypophthalmus (14154; 1); 2. Oreoglanis siamensis (6194; 1); 3. Oxygaster pointoni (27041; 1); 4. Ambastaia sidthimunki (10910; 1); 5. Aaptosyax grypus (16239; 1) |
+
+^ Species / source ^ Relevant ^ Evidence-based reason ^
+| [[https://www.fishbase.se/summary/27041|Oxygaster pointoni (27041)]] | 1 | FishBase lists freshwater occurrence, the Mekong and Chao Phraya basins, and a Vulnerable assessment (VU). |
+| [[https://www.fishbase.se/summary/SpeciesSummary.php?id=10910&lang=English|Ambastaia sidthimunki (10910)]] | 1 | FishBase lists freshwater occurrence, the Chao Phraya and Mekong basins, and an Endangered assessment (EN). |
+| [[https://www.fishbase.se/summary/SpeciesSummary.php?id=6194&lang=English|Oreoglanis siamensis (6194)]] | 1 | FishBase lists freshwater occurrence, the Chao Phraya and Mekong basins, and an Endangered assessment (EN). |
+| [[https://www.fishbase.se/summary/14154|Pangasianodon hypophthalmus (14154)]] | 1 | FishBase lists freshwater occurrence in the Mekong, Chao Phraya and Maeklong basins, with an Endangered assessment (EN). |
+| [[https://www.fishbase.se/summary/SpeciesSummary.php?id=5422&lang=English|Probarbus jullieni (5422)]] | 1 | FishBase lists freshwater/brackish occurrence in the Mekong and Chao Phraya basins, with a Critically Endangered assessment (CR). |
+| [[https://www.fishbase.se/summary/16239|Aaptosyax grypus (16239)]] | 1 | FishBase lists freshwater occurrence in the Mekong and a Critically Endangered assessment (CR); the Wikipedia lead also states the threat status. |
+
+==== q3: Which marine descriptions combine reef habitats with crustacean or mollusk feeding terms? ====
+
+<code text>
+marine ("coral reefs" OR "rocky reefs") (crustaceans OR mollusks OR molluscs)
+</code>
+
+Explore habitat and diet vocabulary together. The text must contain marine, either exact phrase coral reefs or rocky reefs, and at least one of crustaceans, mollusks or molluscs. Both spellings of mollusks are explicit alternatives. Read the returned description to check the feeding relationship.
+
+Relevance criterion: The species is marine, inhabits coral/rocky reefs, and its own diet explicitly includes crustaceans or mollusks/molluscs. Mere co-occurrence of feeding words, prey names in references, or mollusk shells used as shelter is insufficient.
+
+^ Engine ^ Matches ^ P@5 ^ Median ms ^ Ordered top five (FishBase ID; relevance 1/0) ^
+| self-written BM25 | 54 | 1.00 | 75.161 | 1. Choerodon robustus (6926; 1); 2. Polyamblyodon gibbosum (7934; 1); 3. Paraplotosus albilabris (12097; 1); 4. Symphorichthys spilurus (214; 1); 5. Pateobatis fai (12587; 1) |
+| Lucene FishBase | 54 | 1.00 | 2.851 | 1. Polyamblyodon gibbosum (7934; 1); 2. Choerodon robustus (6926; 1); 3. Pateobatis fai (12587; 1); 4. Balistes polylepis (4276; 1); 5. Lactophrys triqueter (1109; 1) |
+| Lucene enriched | 62 | 1.00 | 3.125 | 1. Pateobatis fai (12587; 1); 2. Balistes polylepis (4276; 1); 3. Caranx heberi (1898; 1); 4. Bothus lunatus (978; 1); 5. Polyamblyodon gibbosum (7934; 1) |
+
+^ Species / source ^ Relevant ^ Evidence-based reason ^
+| [[https://www.fishbase.se/summary/6926|Choerodon robustus (6926)]] | 1 | FishBase Biology places the species on coral/rocky reefs and explicitly says it feeds on crustaceans, mollusks and sea urchins; Environment is marine. |
+| [[https://www.fishbase.se/summary/7934|Polyamblyodon gibbosum (7934)]] | 1 | FishBase Biology describes rocky-reef occurrence and feeding mainly on crustaceans and mollusks; Environment is marine. |
+| [[https://www.fishbase.se/summary/12097|Paraplotosus albilabris (12097)]] | 1 | FishBase Biology describes coral-reef habitat and feeding on gastropod mollusks and crustaceans; Environment includes marine occurrence. |
+| [[https://www.fishbase.se/summary/214|Symphorichthys spilurus (214)]] | 1 | FishBase Biology describes adults near coral reefs feeding on fishes, crustaceans and mollusks; Environment is marine. |
+| [[https://www.fishbase.se/summary/12587|Pateobatis fai (12587)]] | 1 | FishBase Biology describes habitat near coral reefs and a diet including crustaceans and molluscs; Environment is marine. |
+| [[https://www.fishbase.se/summary/4276|Balistes polylepis (4276)]] | 1 | FishBase Biology explicitly describes rocky reefs and feeding on small crustaceans and mollusks; Environment is marine. |
+| [[https://www.fishbase.se/summary/1109|Lactophrys triqueter (1109)]] | 1 | FishBase Biology explicitly describes coral reefs and feeding on bottom invertebrates including mollusks and crustaceans; Environment is marine. |
+| [[https://www.fishbase.se/summary/1898|Caranx heberi (1898)]] | 1 | FishBase Biology describes adults over rocky reefs feeding on fishes and crustaceans; Environment includes marine occurrence. Wikipedia also describes the diet. |
+| [[https://www.fishbase.se/summary/978|Bothus lunatus (978)]] | 1 | FishBase Biology places the species around coral reefs and says it feeds on small fishes, crustaceans and octopuses; Environment is marine. |
+
+==== q4: Which freshwater fish descriptions connect cave habitats with blindness? ====
+
+<code text>
+freshwater (cave OR caves OR subterranean) (blind OR eyeless)
+</code>
+
+Find candidates for studying cave-related loss of vision. The text must contain freshwater, at least one of cave, caves or subterranean, and blind or eyeless. Singular and plural forms are written explicitly because the search does not perform stemming.
+
+Relevance criterion: The species inhabits freshwater caves/subterranean waters and its own blindness or absence of eyes is explicitly supported by the saved description/name. A comparison with another blind species is insufficient.
+
+^ Engine ^ Matches ^ P@5 ^ Median ms ^ Ordered top five (FishBase ID; relevance 1/0) ^
+| self-written BM25 | 14 | 1.00 | 14.577 | 1. Oxyeleotris caeca (47647; 1); 2. Ophisternon candidum (6305; 1); 3. Barbodes klapanunggalensis (70951; 1); 4. Typhliasina pearsei (6213; 1); 5. Astyanax jordani (6181; 1) |
+| Lucene FishBase | 15 | 1.00 | 1.945 | 1. Barbodes klapanunggalensis (70951; 1); 2. Ophisternon candidum (6305; 1); 3. Typhliasina pearsei (6213; 1); 4. Pimelodella kronei (48472; 1); 5. Oxyeleotris caeca (47647; 1) |
+| Lucene enriched | 16 | 1.00 | 1.994 | 1. Barbodes klapanunggalensis (70951; 1); 2. Ophisternon candidum (6305; 1); 3. Neolissochilus pnar (71133; 1); 4. Oxyeleotris caeca (47647; 1); 5. Astyanax jordani (6181; 1) |
+
+^ Species / source ^ Relevant ^ Evidence-based reason ^
+| [[https://www.fishbase.se/summary/47647|Oxyeleotris caeca (47647)]] | 1 | FishBase Biology describes limestone caves and sinkholes. The accepted Wikipedia lead explicitly states loss of external eyes; FishBase records freshwater occurrence. |
+| [[https://www.fishbase.se/summary/SpeciesSummary.php?id=6305&lang=English|Ophisternon candidum (6305)]] | 1 | FishBase describes subterranean waters and no externally visible eyes, and records freshwater/brackish occurrence. Its common name and Wikipedia lead also identify a blind cave eel. |
+| [[https://www.fishbase.se/summary/70951|Barbodes klapanunggalensis (70951)]] | 1 | FishBase Short description explicitly states absent eyes; the accepted Wikipedia lead describes an eyeless freshwater cavefish. |
+| [[https://www.fishbase.se/summary/6213|Typhliasina pearsei (6213)]] | 1 | FishBase describes caves/sinkholes, eyes not visible, and lack of reaction to flashlights. The evidence concerns this species, not merely the other blind species mentioned nearby. |
+| [[https://www.fishbase.se/summary/6181|Astyanax jordani (6181)]] | 1 | FishBase Biology explicitly identifies this species as a blind cave fish; freshwater occurrence is recorded. |
+| [[https://www.fishbase.se/summary/SpeciesSummary.php?id=48472&lang=English|Pimelodella kronei (48472)]] | 1 | FishBase records freshwater cave habitat and the common name Blind catfish, supporting this species identification. Wikipedia corroborates troglobitic habitat. |
+| [[https://www.fishbase.se/summary/71133|Neolissochilus pnar (71133)]] | 1 | Although the Wikipedia blind-cave-eel phrase refers to another species, FishBase Short description independently states atrophied eyes and absence of externally visible eyes in adults. Its Biology and Environment establish freshwater cave habitat. |
+
+==== q5: Which freshwater fish descriptions mention migration in Europe or the Danube without marine references? ====
+
+<code text>
+freshwater (migratory OR potamodromous) (Europe OR Danube) -marine
+</code>
+
+Explore freshwater migration with European distribution terms. The text must contain freshwater, migratory or potamodromous, and Europe or Danube. The standalone word marine excludes the document. Danube is an alternative to Europe, so a description need not contain the broader region's name.
+
+Relevance criterion: The species occurs in freshwater in Europe or the Danube and has a potamodromous classification or explicit migration/spawning movements. A non-migratory token alone is insufficient. Brackish occurrence is allowed; marine habitat is excluded.
+
+^ Engine ^ Matches ^ P@5 ^ Median ms ^ Ordered top five (FishBase ID; relevance 1/0) ^
+| self-written BM25 | 33 | 1.00 | 29.211 | 1. Leuciscus leuciscus (4662; 1); 2. Leuciscus aspius (4783; 1); 3. Barbus barbus (4472; 1); 4. Alburnus chalcoides (5473; 1); 5. Alosa saposchnikowii (1585; 1) |
+| Lucene FishBase | 41 | 1.00 | 2.649 | 1. Leuciscus leuciscus (4662; 1); 2. Alburnus chalcoides (5473; 1); 3. Leuciscus aspius (4783; 1); 4. Barbus barbus (4472; 1); 5. Lampetra planeri (4481; 1) |
+| Lucene enriched | 41 | 1.00 | 2.848 | 1. Leuciscus leuciscus (4662; 1); 2. Alburnus chalcoides (5473; 1); 3. Leuciscus idus (2801; 1); 4. Barbus barbus (4472; 1); 5. Leuciscus aspius (4783; 1) |
+
+^ Species / source ^ Relevant ^ Evidence-based reason ^
+| [[https://www.fishbase.se/summary/4662|Leuciscus leuciscus (4662)]] | 1 | FishBase records freshwater/brackish, potamodromous occurrence and European/Danube distribution, with explicit spawning migration. |
+| [[https://www.fishbase.se/summary/4783|Leuciscus aspius (4783)]] | 1 | FishBase records freshwater/brackish, potamodromous occurrence and European/Danube distribution, with upstream spawning migration. No marine habitat is listed. |
+| [[https://www.fishbase.se/summary/4472|Barbus barbus (4472)]] | 1 | FishBase records freshwater potamodromy, European/Danube distribution, and upriver migration before spawning. |
+| [[https://www.fishbase.se/summary/5473|Alburnus chalcoides (5473)]] | 1 | FishBase records freshwater/brackish potamodromy, European distribution, and upstream spawning migration. Brackish occurrence is permitted by this criterion. |
+| [[https://www.fishbase.se/summary/1585|Alosa saposchnikowii (1585)]] | 1 | FishBase records freshwater/brackish potamodromy, Europe/Central Asia in the Caspian area, and explicit seasonal migrations. Marine habitat is not listed. |
+| [[https://www.fishbase.se/summary/4481|Lampetra planeri (4481)]] | 1 | FishBase records freshwater potamodromy and European/Danube distribution, with upstream reproduction. The criterion permits potamodromous spawning movements. |
+| [[https://www.fishbase.se/summary/2801|Leuciscus idus (2801)]] | 1 | FishBase records freshwater/brackish potamodromy and northern European distribution, with migration to spawning tributaries. |
+
+===== Comparison with Google and native FishBase =====
+
+Browser observations, signed out, Google Web mode (udm=web), Dutch interface and Netherlands region displayed by Google. First five linked organic result titles were recorded, excluding answer panels/images. Native FishBase used genus/species fields with default matching and Advanced Match off. Identity at rank one is assessed from visible identification; destination accessibility is recorded separately. Corpora, dates and interfaces differ. Five controls were fixed from the first submission examples, not selected for favourable results.
+
+FishBase's inspected entry page offers scientific/common-name forms and specialised territory/ecosystem/topic controls. It does not expose an equivalent arbitrary Boolean full-text form for these five discovery queries. An unsupported discovery query is marked not comparable, rather than scored as zero. The following five separate name controls provide an actual native-domain comparison. These are lookup results, not substitutes for the discovery P@5 experiment.
+
+^ Control / exact query ^ Old BM25 first ID ^ Lucene FishBase first ID ^ Lucene enriched first ID ^
+| Gadus macrocephalus | 308 (Hit@1=1) | 308 (Hit@1=1) | 308 (Hit@1=1) |
+| Rhincodon typus | 2081 (Hit@1=1) | 2081 (Hit@1=1) | 2081 (Hit@1=1) |
+| Plectrochilus wieneri | 48782 (Hit@1=1) | 48782 (Hit@1=1) | 48782 (Hit@1=1) |
+| Ophthalmolebias ilheusensis | 65918 (Hit@1=1) | 65918 (Hit@1=1) | 65918 (Hit@1=1) |
+| Myliobatis freminvillei | 1251 (Hit@1=1) | 1251 (Hit@1=1) | 1251 (Hit@1=1) |
+
+^ Exact query ^ Google first organic result ^ Native FishBase result ^ Identification at rank one (Google / FishBase) ^
+| Gadus macrocephalus | [[https://www.google.com/search?q=Gadus%20macrocephalus&udm=web|Gadus macrocephalus - European Commission commercial names]] | [[https://www.fishbase.se/summary/Gadus_macrocephalus.html|Gadus macrocephalus, Pacific cod]] | 1 / 1 |
+| Rhincodon typus | [[https://en.wikipedia.org/wiki/Whale_shark|Whale shark - Wikipedia]] | [[https://www.fishbase.se/summary/Rhincodon_typus.html|Rhincodon typus, Whale shark]] | 1 / 1 |
+| Plectrochilus wieneri | [[https://www.google.com/search?q=Plectrochilus%20wieneri&udm=web|Plectrochilus wieneri (Pellegrin, 1909) - GBIF]] | [[https://www.fishbase.se/summary/Plectrochilus_wieneri.html|Plectrochilus wieneri]] | 1 / 1 |
+| Ophthalmolebias ilheusensis | [[https://fishbase.se/summary/65918|Ophthalmolebias ilheusensis - FishBase]] | [[https://www.fishbase.se/summary/Ophthalmolebias_ilheusensis.html|Ophthalmolebias ilheusensis]] | 1 / 1 |
+| Myliobatis freminvillei | [[https://www-fishbase-se.translate.goog/summary/1251?_x_tr_sl=en&_x_tr_tl=nl&_x_tr_hl=nl&_x_tr_pto=sc|Myliobatis freminvillei, Bullnose eagle ray - FishBase]] | [[https://www.fishbase.se/summary/Myliobatis_freminvillei.html|Myliobatis freminvillei, Bullnose eagle ray]] | 1 / 1 |
+
+^ System ^ Mean Hit@1 over five name controls ^
+| self-written BM25 | 1.00 |
+| Lucene FishBase | 1.00 |
+| Lucene enriched | 1.00 |
+| Google | 1.00 |
+| Fishbase | 1.00 |
+
+Google's first destination for Gadus macrocephalus (European Commission) and Plectrochilus wieneri (GBIF) presented security challenges. Their names were identifiable in the search results, but the destination contents were not inspected and no challenges were solved. The Myliobatis result opened a translated FishBase page. These observations distinguish result identification from source accessibility.
+
+^ Control ^ First five Google organic result titles, in observed order ^
+| c1 | 1. Gadus macrocephalus; 2. Gadus macrocephalus, Pacific cod : fisheries, gamefish; 3. Pacific cod; 4. Pacific cod / Washington Department of Fish & Wildlife; 5. Pacific Cod (Gadus macrocephalus) / U.S. Geological Survey |
+| c2 | 1. Whale shark; 2. Rhincodon typus; 3. Rhincodon typus, Whale shark : fisheries; 4. Whale shark Rhincodon typus foraging on small schooling fish ...; 5. The whale shark (Rhincodon typus) is the largest living fish ... |
+| c3 | 1. Plectrochilus wieneri (Pellegrin, 1909); 2. Plectrochilus wieneri; 3. Plectrochilus wieneri - Wikipedia, la enciclopedia libre; 4. Canero (Plectrochilus wieneri); 5. Plectrochilus wieneri |
+| c4 | 1. Ophthalmolebias ilheusensis; 2. Ophthalmolebias ilheusensis; 3. Ophthalmolebias; 4. Ophtalmolebias; 5. Genus Ophthalmolebias |
+| c5 | 1. Myliobatis freminvillei, Bullnose eagle ray - FishBase; 2. Myliobatis freminvillei Lesueur, 1824; 3. Myliobatis freminvillii Lesueur, 1824; 4. Myliobatis freminvillei; 5. Myliobatis freminvillei |
+
+===== Interpretation and remaining limitations =====
+
+The five known-item queries succeed at rank one in all systems in this run. They do not prove equal discovery quality: Google searches the Web, FishBase searches its current catalogue, and our system searches a frozen partial collection. No external latency benchmark is claimed. The self-written index is particularly inexpensive for these tiny name lookups; Lucene's local medians are lower for the five longer discovery queries. Performance depends on query, implementation and cache state.
+
+Two q1 results illustrate semantic false positives: Symbolophorus boops matches a geographic boundary/reference wording rather than an established tropical climate; Argyropelecus lychnus matches Tropical in its common name. For q4, Neolissochilus pnar mentions another blind fish in Wikipedia, but its own FishBase short description independently confirms absent external eyes in adults. Reading the source changes the assessment; token matches alone are insufficient.
+
+Entity-linking limitations remain separate from retrieval relevance. All 5,157 accepted links have family_check=not_available: inherited Wikipedia taxonomy templates are not resolved. There are 116 unequal non-empty conservation-code pairs; both sources' values are retained. The labels here do not certify every entity link. Automatic taxonomic synonym reconciliation, numerical range filters and natural-language question answering are not implemented.
+
+===== Reproduction and deliverables =====
+
+The recorded complete suite passed 32 tests. The refreshed native audit checked all 9,724 FishBase records, all 5,157 Wikipedia enrichments and Lucene CheckIndex without errors. Test/audit logs are included in the evidence archive.
+
+<code bash>
+uv run vinf spark status
+uv run vinf lucene status
+uv run vinf lucene query 'source_id:16239 AND wiki_authority:Rainboth' --limit 1 --explain
+uv run vinf evaluate collect
+uv run vinf evaluate report
+</code>
+
+collect reads the full saved indexes and source snapshots, executes the fixed local queries, and writes a new result snapshot plus compressed evidence. It does not query Google or FishBase. External observations and relevance labels are explicit JSON inputs, never fabricated by the metric calculator. New results outside the judged pool stop reporting until their judgments are supplied. Reporting from the included frozen snapshot/context/evidence needs no JVM or external network after Python dependencies are installed.
+
+Frozen files: 43 query/species judgments; 49 distinct source records including name-control results. Protocol SHA-256: ''1979e47ccd55f26b02539550292ad0656388ac78433ebc2914216df62a77c186''. Evidence SHA-256: ''a4f6a1153c8a02d32d7e2f0a89d65c6e1b98ba17435fb2965c6fec72634c25a1''.
+
+  * [[https://github.com/ic-it/fiit-vinf|Current GitHub repository]]
+  * {{user:icit:vinf_source_20261201.zip|Current source, documentation and tests}}
+  * {{user:icit:vinf_evaluation_evidence_20261201.zip|Evaluation snapshots, judgments, source evidence and offline example}}
+
+The full raw corpus and full indexes remain local. FishBase source extracts retain their attribution and non-commercial licence; Wikipedia extracts retain their CC BY-SA attribution and revision provenance. The source-code archive excludes the full datasets and native build cache.

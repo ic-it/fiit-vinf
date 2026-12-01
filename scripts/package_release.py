@@ -24,7 +24,7 @@ ROOT_FILES = (
     "queries.example.json",
     "project.example.json",
 )
-DIRECTORIES = ("packages", "src", "tests", "scripts", "schemas", "wiki")
+DIRECTORIES = ("packages", "src", "tests", "scripts", "schemas", "wiki", "evaluation")
 SUFFIXES = {".py", ".toml", ".json", ".txt", ".svg", ".png", ".md", ".zip", ".xml"}
 
 

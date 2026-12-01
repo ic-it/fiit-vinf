@@ -613,7 +613,8 @@ supported. Regenerate parsed/indexed outputs after a format change.
 
 The first-submission corpus is a deliberately stopped partial crawl, not a complete
 FishBase mirror. The third-consultation extension adds Spark extraction and a
-Wikipedia join; PyLucene and judged relevance evaluation remain outstanding.
+Wikipedia join. The fourth consultation adds native PyLucene; the final evaluation
+is described in the evaluation section below.
 See [requirements](https://vi2026.ui.sav.sk/doku.php?id=projekty.pre.rok.2026)
 and [technology rules](https://vi2026.ui.sav.sk/doku.php?id=nepovolene.odporucane.a.neodporucane.ramce.a.technologie).
 The first-stage extractor and URL discovery use Python re; search uses our positional
@@ -871,3 +872,44 @@ per-field scoring differ from the original engine; Wikipedia also changes search
 text. These observations do not establish relevance quality without human judgments.
 
 Current code: https://github.com/ic-it/fiit-vinf
+
+## Search evaluation and final submission
+
+The December evaluation has two separate tasks. Five unchanged discovery queries
+compare self-written BM25, Lucene FishBase-only and enriched Lucene on the same
+9,724 identities. Explicit, evidence-based labels cover every unique species in
+the pooled top-five results. P@5 uses a fixed denominator of five; missing or
+duplicate judgments stop reporting. Labels address the information need rather
+than merely the presence of query words. They are an exploratory assessment,
+without independent assessors or a complete relevance set.
+
+Five additional known-item scientific-name controls compare our backends with
+Google Web results and the native FishBase genus/species form. They come from
+the five published first-submission examples. Hit@1 records whether the first
+result identifies the target. Google destination accessibility is recorded
+separately: two destinations presented security challenges. The native FishBase
+interface does not expose our arbitrary Boolean full-text discovery language;
+unsupported queries are not scored as zero. The controls do not establish
+general discovery quality or equal coverage across corpora.
+
+    uv run vinf evaluate collect
+    uv run vinf evaluate report
+
+collect reads the full saved indexes and Spark source snapshots, runs one warm-up
+and five repetitions per query/backend, and writes reports/evaluation/local.json,
+evidence.jsonl.gz and context.json. It requires current Spark/Lucene audits.
+It never contacts Google/FishBase or generates relevance labels. Explicit inputs
+live in evaluation/protocol.json, judgments.json and external.json. A changed
+result pool requires reviewed labels before reporting.
+
+report checks the frozen hashes, evidence identities and judgment coverage, then
+writes metrics.json plus wiki/konzultacia5.dokuwiki.txt and
+wiki/odovzdanie2.dokuwiki.txt. Reporting from the included evidence snapshot works
+without Java or network after dependency installation. The second-submission
+report is self-contained: architecture, dump extraction, join/conflicts, schema,
+query types, actual result tables and downloads.
+
+Inherited Wikipedia families remain unresolved in the submitted implementation;
+all 5,157 accepted links have family_check=not_available. Source conservation
+values are retained separately. The evaluation does not certify every entity
+link and does not add numeric filters or arbitrary question answering.

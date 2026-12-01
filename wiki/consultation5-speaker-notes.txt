@@ -1,0 +1,73 @@
+Fifth consultation and final submission - 1 December 2026
+
+WHAT CHANGED
+
+The application still has separate collection, REGEX extraction, indexing and
+search stages. The final addition freezes evaluation runs and calculates metrics
+from explicit relevance judgments. It does not generate labels or external hits.
+
+There are two tasks, deliberately kept separate:
+
+1. Five established discovery queries on the same 9,724 FishBase identities.
+   Compare self-written BM25, Lucene FishBase-only, and enriched Lucene.
+   Forty-three distinct query/species pairs in the pooled top-five results have
+   written reasons. P@5 means relevant species in the first five divided by five.
+   The exploratory macro scores are 0.96, 0.96 and 1.00 respectively.
+
+2. Five scientific-name controls taken from the first submission examples.
+   They can be expressed in Google, native FishBase and both local backends.
+   Every system identifies the intended species at rank one in these controls.
+   This is an easy positive lookup test, not proof of equal discovery quality.
+   Google's EC and GBIF destinations presented security challenges: their visible
+   result names were checked, but their contents were not inspected.
+
+The comparison also reports local median latency after one warm-up and five
+repetitions. Native startup is excluded. External network times are not compared.
+The old index is faster on these tiny name controls; Lucene is faster on the five
+longer discovery queries. Neither observation is a general speed guarantee.
+
+EXPLAIN ONE NON-RELEVANT RESULT
+
+Symbolophorus boops matched q1 because Subtropical occurs in the geographic name
+Subtropical Convergence and tropical also occurs in a bibliography title. That
+does not establish the requested climate. Argyropelecus lychnus matched Tropical
+in its common name. Query-word presence alone is insufficient evidence.
+
+CHECK SOURCE CONTEXT BEFORE REJECTING A RESULT
+
+Neolissochilus pnar mentions another blind fish in Wikipedia. However, its own
+FishBase Short description explicitly states the absence of externally visible
+eyes in adults. It is therefore relevant to the cave/blindness query.
+
+JOIN AND CONFLICT LIMITATIONS
+
+There are 5,157 accepted links to 5,157 unique Wikipedia pages. The rule is exact
+normalised scientific name, rejecting ambiguous candidates. All accepted links
+still have family_check=not_available: inherited taxonomy was discussed but not
+implemented. Zero family conflicts does not prove agreement. There are 116 pairs
+of unequal non-empty conservation codes; both sources' values are preserved.
+The evaluation does not certify every entity link or prove complete recall.
+
+DEMONSTRATION
+
+    uv run vinf spark status
+    uv run vinf lucene status
+    uv run vinf lucene query 'source_id:16239 AND wiki_authority:Rainboth' --limit 1 --explain
+    uv run vinf lucene query 'scientific_name:Aaptosyaz~1' --limit 3
+    uv run vinf evaluate report
+
+Open the fifth-consultation page for the criteria, actual ranked results, reasons,
+P@5 and Google/FishBase text tables. Open the second-submission page for the full
+architecture, source statistics, join policy, Lucene schema and evaluation.
+
+evaluate report reproduces text tables from frozen evidence without Java/network
+after Python dependencies are installed. evaluate collect reruns local retrieval
+against the full saved inputs; newly returned species require reviewed labels.
+The evidence archive also provides a four-record native index/search example.
+
+DO NOT CLAIM
+
+Do not claim the full English Wikipedia XML was processed, that the whole FishBase
+website was crawled, that taxonomy was fully verified, that Google destinations
+behind challenges were inspected, or that five positive name controls establish
+general superiority. Report the scope, actual observations and limits directly.

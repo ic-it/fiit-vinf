@@ -4,20 +4,25 @@ Search fish descriptions from [[https://www.fishbase.se/|FishBase]] by words, ex
 
 On 27 October 2026 I stopped collection at 15,543 HTML pages: 886,852,136 original bytes, stored as 190,003,691 bytes of gzip. The parser accepted 15,260 pages and rejected 283, with no extraction errors. Deduplication by FishBase ID produced 9,724 indexed source records. The remaining frontier is preserved; this is a partial corpus.
 
-The first submission includes a self-written positional TF index, two TF-IDF variants and BM25, comparison on five described queries, five extraction examples and five observed question/query examples. Bonus evidence includes 20 real species-page extraction cases and tiktoken counts. The third consultation adds Spark extraction and Wikipedia linking. The fourth consultation adds native PyLucene indexing and a measured old/new search comparison; judged relevance evaluation remains for the final stage.
+The first submission includes a self-written positional TF index, two TF-IDF variants and BM25, comparison on five described queries, five extraction examples and five observed question/query examples. Bonus evidence includes 20 real species-page extraction cases and tiktoken counts. The third consultation adds Spark extraction and Wikipedia linking. The fourth consultation adds native PyLucene indexing. The fifth consultation evaluates five discovery queries with explicit relevance judgments and compares five separate scientific-name controls with Google and native FishBase search. The second submission consolidates architecture, integration, indexing and the measured evaluation.
 
   * [[user:icit:konzultacia1|First consultation: sources and initial questions]]
   * [[user:icit:konzultacia2|Second consultation: crawler and collection policy]]
   * [[user:icit:odovzdanie1|First submission: report and measured results]]
   * [[user:icit:konzultacia3|Third consultation: Spark extraction and Wikipedia join]]
   * [[user:icit:konzultacia4|Fourth consultation: PyLucene index and comparison]]
+  * [[user:icit:konzultacia5|Fifth consultation: relevance evaluation and external comparison]]
+  * [[user:icit:odovzdanie2|Second submission: complete report and results]]
   * [[https://github.com/ic-it/fiit-vinf|Current source on GitHub]]
   * [[user:icit:implementation|Executable REGEX source and full extracted records]]
   * [[https://vi2026.ui.sav.sk/doku.php?id=projekty.pre.rok.2026|Course requirements and deadlines]]
 
 ===== Downloads =====
 
-  * {{:user:icit:vinf_source_20261124.zip|Current source: PyLucene, Spark, original search, documentation and tests}}
+  * {{:user:icit:vinf_source_20261201.zip|Current source: all stages, evaluation, reports and tests}}
+  * {{:user:icit:vinf_evaluation_evidence_20261201.zip|Final evaluation: observations, labels, source evidence and offline example}}
+
+  * {{:user:icit:vinf_source_20261124.zip|Fourth consultation: PyLucene, Spark, original search and tests}}
   * {{:user:icit:vinf_lucene_evidence_20261124.zip|Fourth consultation: measured comparison, native audit and offline subset}}
 
   * {{:user:icit:vinf_spark_source_20261110.zip|Spark extension: current code, environment, documentation and tests}}
@@ -27,11 +32,21 @@ The first submission includes a self-written positional TF index, two TF-IDF var
   * {{:user:icit:vinf_evidence_20261027.zip|Full-corpus measurements, checks, ranking comparison and small offline demo}}
   * {{:user:icit:vinf_gold_tests_20261027.zip|20 real species extraction cases, two negative pages and expected fields}}
 
-The full raw corpus and crawl frontier remain local. The evidence archive contains a small reproducible subset, not the complete collection. Downloaded FishBase pages retain their original ownership; the wiki's text license does not relicense source data.
+The full raw corpus, crawl frontier and full indexes remain local. The final evidence archive contains frozen evaluation results, selected source records and a separate four-record Lucene example. Historical evidence archives retain their original examples. Source data retain their original attribution and licences.
+
+===== Final evaluation demo =====
+
+<code bash>
+uv run vinf lucene status
+uv run vinf lucene query 'source_id:16239 AND wiki_authority:Rainboth' --limit 1 --explain
+uv run vinf evaluate report
+</code>
+
+For frozen report reproduction, unzip the current source archive and copy the final evidence archive's reports directory into it. After Python dependency installation, evaluate report does not need Java, full datasets or external search access. The included lucene-demo directory provides a separate four-record native index/search example. The full-corpus collection command is documented in README.md.
 
 ===== Two-to-five-minute demo =====
 
-Unzip the source archive into a new directory. Unzip the evidence archive and copy its ''demo'' directory into the source directory. From the source directory:
+The following is the historical first-submission demo. Use the 27 October source and evidence archives and copy the evidence archive's ''demo'' directory into the source directory. From that checkout:
 
 <code bash>
 uv sync --locked

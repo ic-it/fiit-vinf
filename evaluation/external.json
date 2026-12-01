@@ -1,0 +1,106 @@
+{
+  "observed_on": "2026-12-01",
+  "method": "Browser observations, signed out, Google Web mode (udm=web), Dutch interface and Netherlands region displayed by Google. First five linked organic result titles were recorded, excluding answer panels/images. Native FishBase used genus/species fields with default matching and Advanced Match off. Identity at rank one is assessed from visible identification; destination accessibility is recorded separately. Corpora, dates and interfaces differ. Five controls were fixed from the first submission examples, not selected for favourable results.",
+  "controls": [
+    {
+      "case_id": "c1",
+      "query": "Gadus macrocephalus",
+      "google_search_url": "https://www.google.com/search?q=Gadus%20macrocephalus&udm=web",
+      "google_top_five_titles": ["Gadus macrocephalus", "Gadus macrocephalus, Pacific cod : fisheries, gamefish", "Pacific cod", "Pacific cod | Washington Department of Fish & Wildlife", "Pacific Cod (Gadus macrocephalus) | U.S. Geological Survey"],
+      "google": {
+        "title": "Gadus macrocephalus - European Commission commercial names",
+        "url": "https://fish-commercial-names.ec.europa.eu/fish-names/security-check_en",
+        "identified": true,
+        "basis": "The first Google title and snippet identify Gadus macrocephalus, Tilesius, 1810. Opening it led to a security challenge; the target article was not inspected. The URL records the observed landing page, not a verified article URL.",
+        "destination_access": "security_challenge"
+      },
+      "fishbase": {
+        "title": "Gadus macrocephalus, Pacific cod",
+        "url": "https://www.fishbase.se/summary/Gadus_macrocephalus.html",
+        "identified": true,
+        "basis": "The native genus/species form opened a summary displaying the requested scientific and common name.",
+        "destination_access": "opened"
+      }
+    },
+    {
+      "case_id": "c2",
+      "query": "Rhincodon typus",
+      "google_search_url": "https://www.google.com/search?q=Rhincodon%20typus&udm=web",
+      "google_top_five_titles": ["Whale shark", "Rhincodon typus", "Rhincodon typus, Whale shark : fisheries", "Whale shark Rhincodon typus foraging on small schooling fish ...", "The whale shark (Rhincodon typus) is the largest living fish ..."],
+      "google": {
+        "title": "Whale shark - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Whale_shark",
+        "identified": true,
+        "basis": "The first result snippet identifies Rhincodon typus; opening it reached the Whale shark article.",
+        "destination_access": "opened"
+      },
+      "fishbase": {
+        "title": "Rhincodon typus, Whale shark",
+        "url": "https://www.fishbase.se/summary/Rhincodon_typus.html",
+        "identified": true,
+        "basis": "The native genus/species form opened the requested species summary.",
+        "destination_access": "opened"
+      }
+    },
+    {
+      "case_id": "c3",
+      "query": "Plectrochilus wieneri",
+      "google_search_url": "https://www.google.com/search?q=Plectrochilus%20wieneri&udm=web",
+      "google_top_five_titles": ["Plectrochilus wieneri (Pellegrin, 1909)", "Plectrochilus wieneri", "Plectrochilus wieneri - Wikipedia, la enciclopedia libre", "Canero (Plectrochilus wieneri)", "Plectrochilus wieneri"],
+      "google": {
+        "title": "Plectrochilus wieneri (Pellegrin, 1909) - GBIF",
+        "url": "https://www.gbif.org/taxon/4K56N",
+        "identified": true,
+        "basis": "The first result names the requested species and authority. The destination displayed a security challenge and was not inspected. A suggested alternative spelling was not selected.",
+        "destination_access": "security_challenge"
+      },
+      "fishbase": {
+        "title": "Plectrochilus wieneri",
+        "url": "https://www.fishbase.se/summary/Plectrochilus_wieneri.html",
+        "identified": true,
+        "basis": "The native genus/species form opened a summary displaying the requested scientific name and classification.",
+        "destination_access": "opened"
+      }
+    },
+    {
+      "case_id": "c4",
+      "query": "Ophthalmolebias ilheusensis",
+      "google_search_url": "https://www.google.com/search?q=Ophthalmolebias%20ilheusensis&udm=web",
+      "google_top_five_titles": ["Ophthalmolebias ilheusensis", "Ophthalmolebias ilheusensis", "Ophthalmolebias", "Ophtalmolebias", "Genus Ophthalmolebias"],
+      "google": {
+        "title": "Ophthalmolebias ilheusensis - FishBase",
+        "url": "https://fishbase.se/summary/65918",
+        "identified": true,
+        "basis": "The first Google result opened the FishBase summary for this species.",
+        "destination_access": "opened"
+      },
+      "fishbase": {
+        "title": "Ophthalmolebias ilheusensis",
+        "url": "https://www.fishbase.se/summary/Ophthalmolebias_ilheusensis.html",
+        "identified": true,
+        "basis": "The native genus/species form opened the requested species summary.",
+        "destination_access": "opened"
+      }
+    },
+    {
+      "case_id": "c5",
+      "query": "Myliobatis freminvillei",
+      "google_search_url": "https://www.google.com/search?q=Myliobatis%20freminvillei&udm=web",
+      "google_top_five_titles": ["Myliobatis freminvillei, Bullnose eagle ray - FishBase", "Myliobatis freminvillei Lesueur, 1824", "Myliobatis freminvillii Lesueur, 1824", "Myliobatis freminvillei", "Myliobatis freminvillei"],
+      "google": {
+        "title": "Myliobatis freminvillei, Bullnose eagle ray - FishBase",
+        "url": "https://www-fishbase-se.translate.goog/summary/1251?_x_tr_sl=en&_x_tr_tl=nl&_x_tr_hl=nl&_x_tr_pto=sc",
+        "identified": true,
+        "basis": "The first result opened a translated FishBase summary for the requested species. The observed translation URL is retained.",
+        "destination_access": "opened"
+      },
+      "fishbase": {
+        "title": "Myliobatis freminvillei, Bullnose eagle ray",
+        "url": "https://www.fishbase.se/summary/Myliobatis_freminvillei.html",
+        "identified": true,
+        "basis": "The native genus/species form opened the requested species summary.",
+        "destination_access": "opened"
+      }
+    }
+  ]
+}

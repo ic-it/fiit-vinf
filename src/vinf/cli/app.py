@@ -7,6 +7,7 @@ from vinf import __version__
 from vinf.cli.common import configure_project
 from vinf.cli.crawl import app as crawl_app
 from vinf.cli.doctor import app as doctor_app
+from vinf.cli.evaluate import app as evaluate_app
 from vinf.cli.index import app as index_app
 from vinf.cli.lucene import app as lucene_app
 from vinf.cli.parse import app as parse_app
@@ -28,6 +29,7 @@ for name, command in (
     ("report", report_app),
     ("spark", spark_app),
     ("lucene", lucene_app),
+    ("evaluate", evaluate_app),
 ):
     app.add_typer(command, name=name)
 

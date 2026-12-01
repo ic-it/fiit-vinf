@@ -1,0 +1,264 @@
+{
+  "assessed_on": "2026-12-01",
+  "method": "Exploratory evidence-based binary assessment of the union of the three local top-five lists per discovery query. The same species receives the same label across engines. A positive label requires the explicit criterion to be supported by saved FishBase facts or accepted Wikipedia text. Unsupported is not a claim that the biological property is false. Explanations identify the relevant sections. No independent assessors, blind annotation, agreement statistic, complete relevance set or statistical significance test are claimed.",
+  "labels": [
+    {
+      "case_id": "q1",
+      "source_id": "62014",
+      "relevant": true,
+      "reason": "FishBase Environment classifies the species as marine/subtropical; Distribution lists Japan, the Philippines and Australia in the western Pacific."
+    },
+    {
+      "case_id": "q1",
+      "source_id": "10631",
+      "relevant": true,
+      "reason": "FishBase Environment is marine/subtropical and Distribution explicitly gives the western Pacific, Japan to Celebes."
+    },
+    {
+      "case_id": "q1",
+      "source_id": "24847",
+      "relevant": true,
+      "reason": "FishBase Environment is marine/subtropical and Distribution gives southern Japan, Taiwan and the Philippines in the western Pacific."
+    },
+    {
+      "case_id": "q1",
+      "source_id": "22977",
+      "relevant": true,
+      "reason": "FishBase Distribution explicitly describes tropical and subtropical waters of the western Indian and western Pacific oceans; the Environment section is marine."
+    },
+    {
+      "case_id": "q1",
+      "source_id": "7298",
+      "relevant": false,
+      "reason": "The saved source does not establish a tropical/subtropical climate for this species. Subtropical Convergence is a geographic boundary, and tropical also occurs in a reference title; these token matches do not establish the requested climate."
+    },
+    {
+      "case_id": "q1",
+      "source_id": "64628",
+      "relevant": true,
+      "reason": "FishBase Environment is marine/tropical and Distribution places the species at western Pacific hydrothermal vents."
+    },
+    {
+      "case_id": "q1",
+      "source_id": "11549",
+      "relevant": false,
+      "reason": "Tropical occurs in the common name Tropical hatchetfish. Environment instead says deep-water, and the saved description gives no explicit tropical/subtropical climate statement; the vernacular name alone is insufficient."
+    },
+    {
+      "case_id": "q1",
+      "source_id": "69072",
+      "relevant": true,
+      "reason": "FishBase Environment is marine/tropical and Distribution explicitly gives Papua New Guinea in the western Pacific."
+    },
+    {
+      "case_id": "q1",
+      "source_id": "60868",
+      "relevant": true,
+      "reason": "FishBase Environment is marine/subtropical and Distribution gives the western Pacific from southeast Japan to the South China Sea."
+    },
+    {
+      "case_id": "q1",
+      "source_id": "8587",
+      "relevant": true,
+      "reason": "FishBase Environment and Distribution explicitly identify subtropical marine waters of the western Pacific; the Wikipedia lead corroborates the range."
+    },
+    {
+      "case_id": "q1",
+      "source_id": "59379",
+      "relevant": true,
+      "reason": "FishBase Environment is marine/subtropical and Distribution is western Pacific; the Wikipedia lead independently repeats these conditions."
+    },
+    {
+      "case_id": "q1",
+      "source_id": "59828",
+      "relevant": true,
+      "reason": "FishBase Environment is marine/tropical and Distribution is the South China Sea, western Pacific."
+    },
+    {
+      "case_id": "q1",
+      "source_id": "189",
+      "relevant": true,
+      "reason": "FishBase Environment is marine/subtropical and Distribution explicitly places the species in the western Pacific."
+    },
+    {
+      "case_id": "q1",
+      "source_id": "59376",
+      "relevant": true,
+      "reason": "FishBase Environment is marine/tropical and Distribution is western Pacific; the Wikipedia lead corroborates both."
+    },
+    {
+      "case_id": "q2",
+      "source_id": "27041",
+      "relevant": true,
+      "reason": "FishBase lists freshwater occurrence, the Mekong and Chao Phraya basins, and a Vulnerable assessment (VU)."
+    },
+    {
+      "case_id": "q2",
+      "source_id": "10910",
+      "relevant": true,
+      "reason": "FishBase lists freshwater occurrence, the Chao Phraya and Mekong basins, and an Endangered assessment (EN)."
+    },
+    {
+      "case_id": "q2",
+      "source_id": "6194",
+      "relevant": true,
+      "reason": "FishBase lists freshwater occurrence, the Chao Phraya and Mekong basins, and an Endangered assessment (EN)."
+    },
+    {
+      "case_id": "q2",
+      "source_id": "14154",
+      "relevant": true,
+      "reason": "FishBase lists freshwater occurrence in the Mekong, Chao Phraya and Maeklong basins, with an Endangered assessment (EN)."
+    },
+    {
+      "case_id": "q2",
+      "source_id": "5422",
+      "relevant": true,
+      "reason": "FishBase lists freshwater/brackish occurrence in the Mekong and Chao Phraya basins, with a Critically Endangered assessment (CR)."
+    },
+    {
+      "case_id": "q2",
+      "source_id": "16239",
+      "relevant": true,
+      "reason": "FishBase lists freshwater occurrence in the Mekong and a Critically Endangered assessment (CR); the Wikipedia lead also states the threat status."
+    },
+    {
+      "case_id": "q3",
+      "source_id": "6926",
+      "relevant": true,
+      "reason": "FishBase Biology places the species on coral/rocky reefs and explicitly says it feeds on crustaceans, mollusks and sea urchins; Environment is marine."
+    },
+    {
+      "case_id": "q3",
+      "source_id": "7934",
+      "relevant": true,
+      "reason": "FishBase Biology describes rocky-reef occurrence and feeding mainly on crustaceans and mollusks; Environment is marine."
+    },
+    {
+      "case_id": "q3",
+      "source_id": "12097",
+      "relevant": true,
+      "reason": "FishBase Biology describes coral-reef habitat and feeding on gastropod mollusks and crustaceans; Environment includes marine occurrence."
+    },
+    {
+      "case_id": "q3",
+      "source_id": "214",
+      "relevant": true,
+      "reason": "FishBase Biology describes adults near coral reefs feeding on fishes, crustaceans and mollusks; Environment is marine."
+    },
+    {
+      "case_id": "q3",
+      "source_id": "12587",
+      "relevant": true,
+      "reason": "FishBase Biology describes habitat near coral reefs and a diet including crustaceans and molluscs; Environment is marine."
+    },
+    {
+      "case_id": "q3",
+      "source_id": "4276",
+      "relevant": true,
+      "reason": "FishBase Biology explicitly describes rocky reefs and feeding on small crustaceans and mollusks; Environment is marine."
+    },
+    {
+      "case_id": "q3",
+      "source_id": "1109",
+      "relevant": true,
+      "reason": "FishBase Biology explicitly describes coral reefs and feeding on bottom invertebrates including mollusks and crustaceans; Environment is marine."
+    },
+    {
+      "case_id": "q3",
+      "source_id": "1898",
+      "relevant": true,
+      "reason": "FishBase Biology describes adults over rocky reefs feeding on fishes and crustaceans; Environment includes marine occurrence. Wikipedia also describes the diet."
+    },
+    {
+      "case_id": "q3",
+      "source_id": "978",
+      "relevant": true,
+      "reason": "FishBase Biology places the species around coral reefs and says it feeds on small fishes, crustaceans and octopuses; Environment is marine."
+    },
+    {
+      "case_id": "q4",
+      "source_id": "47647",
+      "relevant": true,
+      "reason": "FishBase Biology describes limestone caves and sinkholes. The accepted Wikipedia lead explicitly states loss of external eyes; FishBase records freshwater occurrence."
+    },
+    {
+      "case_id": "q4",
+      "source_id": "6305",
+      "relevant": true,
+      "reason": "FishBase describes subterranean waters and no externally visible eyes, and records freshwater/brackish occurrence. Its common name and Wikipedia lead also identify a blind cave eel."
+    },
+    {
+      "case_id": "q4",
+      "source_id": "70951",
+      "relevant": true,
+      "reason": "FishBase Short description explicitly states absent eyes; the accepted Wikipedia lead describes an eyeless freshwater cavefish."
+    },
+    {
+      "case_id": "q4",
+      "source_id": "6213",
+      "relevant": true,
+      "reason": "FishBase describes caves/sinkholes, eyes not visible, and lack of reaction to flashlights. The evidence concerns this species, not merely the other blind species mentioned nearby."
+    },
+    {
+      "case_id": "q4",
+      "source_id": "6181",
+      "relevant": true,
+      "reason": "FishBase Biology explicitly identifies this species as a blind cave fish; freshwater occurrence is recorded."
+    },
+    {
+      "case_id": "q4",
+      "source_id": "48472",
+      "relevant": true,
+      "reason": "FishBase records freshwater cave habitat and the common name Blind catfish, supporting this species identification. Wikipedia corroborates troglobitic habitat."
+    },
+    {
+      "case_id": "q4",
+      "source_id": "71133",
+      "relevant": true,
+      "reason": "Although the Wikipedia blind-cave-eel phrase refers to another species, FishBase Short description independently states atrophied eyes and absence of externally visible eyes in adults. Its Biology and Environment establish freshwater cave habitat."
+    },
+    {
+      "case_id": "q5",
+      "source_id": "4662",
+      "relevant": true,
+      "reason": "FishBase records freshwater/brackish, potamodromous occurrence and European/Danube distribution, with explicit spawning migration."
+    },
+    {
+      "case_id": "q5",
+      "source_id": "4783",
+      "relevant": true,
+      "reason": "FishBase records freshwater/brackish, potamodromous occurrence and European/Danube distribution, with upstream spawning migration. No marine habitat is listed."
+    },
+    {
+      "case_id": "q5",
+      "source_id": "4472",
+      "relevant": true,
+      "reason": "FishBase records freshwater potamodromy, European/Danube distribution, and upriver migration before spawning."
+    },
+    {
+      "case_id": "q5",
+      "source_id": "5473",
+      "relevant": true,
+      "reason": "FishBase records freshwater/brackish potamodromy, European distribution, and upstream spawning migration. Brackish occurrence is permitted by this criterion."
+    },
+    {
+      "case_id": "q5",
+      "source_id": "1585",
+      "relevant": true,
+      "reason": "FishBase records freshwater/brackish potamodromy, Europe/Central Asia in the Caspian area, and explicit seasonal migrations. Marine habitat is not listed."
+    },
+    {
+      "case_id": "q5",
+      "source_id": "4481",
+      "relevant": true,
+      "reason": "FishBase records freshwater potamodromy and European/Danube distribution, with upstream reproduction. The criterion permits potamodromous spawning movements."
+    },
+    {
+      "case_id": "q5",
+      "source_id": "2801",
+      "relevant": true,
+      "reason": "FishBase records freshwater/brackish potamodromy and northern European distribution, with migration to spawning tributaries."
+    }
+  ]
+}
